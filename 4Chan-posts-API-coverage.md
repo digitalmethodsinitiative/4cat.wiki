@@ -39,6 +39,6 @@
 |capcode_replies||Nee|
 |last_modified|`thread.timestamp_modified`||
 |tag||Nee|
-|semantic_url|Ja||
+|semantic_url|`thread.semantic_url`||
 |since4pass||Nee|
-|unique_ips|Ja||
+|unique_ips|`thread.num_unique_ips`||
