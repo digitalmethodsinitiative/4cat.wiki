@@ -2,42 +2,42 @@
 
 |Veld|Gebruikt|Niet gebruikt|
 |:--|:--|:--|
-|no|Ja, post en thread ID|  |
-|resto|Ja, thread ID|  |
-|sticky|Ja||
-|closed|Ja||
+|no|`id`|  |
+|resto|`thread`|  |
+|sticky|`thread.is_sticky`||
+|closed|`thread.is_closed`||
 |archived||Nee|
 |archived_on||Nee|
 |now||Nee, overlapt met time|
-|time|Ja||
-|name|Ja||
+|time|`timestamp`||
+|name|`author`||
 |trip||Nee|
 |id||Nee|
 |capcode||Nee|
 |country||Nee|
 |country_name||Nee|
 |sub||Nee|
-|com|Ja||
-|tim|Ja, bestandsnaam||
-|filename|Ja||
-|ext|Ja||
-|fsize|Ja||
-|md5|Ja||
-|w|Ja||
-|h|Ja||
-|tn_w|Ja||
-|tn_h|Ja||
+|com|`body`||
+|tim|Deel van `image_4chan`||
+|filename|`image_file`||
+|ext|Deel van `image_4chan` en `image_file`||
+|fsize|`image_filesize`||
+|md5|`image_md5`||
+|w|Deel van `image_dimensions`||
+|h|Deel van `image_dimensions`||
+|tn_w|Deel van `image_dimensions`||
+|tn_h|Deel van `image_dimensions`||
 |filedeleted||Nee|
 |spoiler||Nee|
 |custom_spoiler||Nee|
 |omitted_posts||Nee|
 |omitted_images||Nee|
-|replies|Ja||
-|images|Ja||
-|bumplimit|Ja||
-|imagelimit|Ja||
+|replies|`thread.num_replies`||
+|images|`thread.num_images`||
+|bumplimit|`thread.limit_bump`||
+|imagelimit|`thread.limit_image`||
 |capcode_replies||Nee|
-|last_modified|Ja||
+|last_modified|`thread.timestamp_modified`||
 |tag||Nee|
 |semantic_url|Ja||
 |since4pass||Nee|
