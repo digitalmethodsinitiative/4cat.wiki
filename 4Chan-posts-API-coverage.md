@@ -23,10 +23,10 @@
 |ext|Ja||
 |fsize|Ja||
 |md5|Ja||
-|w||Nee|
-|h||Nee|
-|tn_w||Nee|
-|tn_h||Nee|
+|w|Ja||
+|h|Ja||
+|tn_w|Ja||
+|tn_h|Ja||
 |filedeleted||Nee|
 |spoiler||Nee|
 |custom_spoiler||Nee|
