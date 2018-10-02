@@ -1,6 +1,6 @@
 ## API post fields
 
-|Veld|Gebruikt|Niet gebruikt|
+|Veld|Gebruikt als|Niet gebruikt|
 |:--|:--|:--|
 |no|`id`|  |
 |resto|`thread`|  |
