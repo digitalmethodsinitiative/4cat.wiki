@@ -1,6 +1,4 @@
-Benchmark over 10.000 posts
-
-## MacBook-SSD
+## Benchmark over 10.000 posts
 
 | Segment | MacBook SSD | OILab SSD | OILab BigStorage | Stijn PC |
 |---------|------|------|------|------|
