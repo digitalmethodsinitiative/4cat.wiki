@@ -1,0 +1,28 @@
+# 4CAT API
+
+## 4CAT endpoints
+All 4CAT API endpoints are formatted as JSON and contain the following items:
+
+|Key|Value|
+|---|-----|
+|`status`|Numeric identifier indicating whether the API request was successful. `200` on success.
+|`items`|API response.
+
+#### `/api/status.json`
+
+|Item|Value|
+|----|-----|
+|`backend`|`live`: Boolean, is the backend up and running?<br>`queued`: Number of jobs queued, with a `type -> amount` style mapping. Always contains a `total` element containing the total number of queued jobs.
+|`frontend`|`live`: Boolean, is the frontend up and running?
+
+## 4chan API emulation endpoints
+4CAT supports a subset of the endpoints exposed by the [official 4chan API](https://github.com/4chan/4chan-API). Below is a list of endpoints and their availability. Please refer to 4chan's documentation for information on the response's format. Endpoint URLs are identical between 4CAT and 4chan: in other words, `http://a.4cdn.org/pol/catalog.json` becomes `http://4cat.website/api/pol/catalog.json`.
+
+|4chan endpoint|4CAT endpoint|
+|--------------|-------------|
+|`/<board>/thread/<thread>.json`|✅|
+|`/<board>/<page>.json`|✅|
+|`/<board>/catalog.json`|✅|
+|`/<board>/threads.json`|❌|
+|`/<board>/archive.json`|❌|
+|`/boards.json`|❌|
