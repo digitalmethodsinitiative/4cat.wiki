@@ -18,7 +18,7 @@ All 4CAT API endpoints are formatted as JSON and contain the following items:
 ## 4chan API emulation endpoints
 4CAT supports all of the endpoints exposed by the [official 4chan API](https://github.com/4chan/4chan-API). Below is a list of endpoints and their availability. Please refer to 4chan's documentation for information on the response's format. Endpoint URLs are identical between 4CAT and 4chan: in other words, `http://a.4cdn.org/pol/catalog.json` becomes `http://[4cat-website]/api/pol/catalog.json`.
 
-There is a rate limit of one request per second for 4chan API requests.
+There is a rate limit of one request per second for 4chan API requests. You can set specific requester host names to be exempt from this limit in `config.py`.
 
 |4chan endpoint|4CAT endpoint|
 |--------------|-------------|
