@@ -25,6 +25,6 @@ There is a rate limit of one request per second for 4chan API requests.
 |`/<board>/thread/<thread>.json`|✅|
 |`/<board>/<page>.json`|✅|
 |`/<board>/catalog.json`|✅|
-|`/<board>/threads.json`|❌|
-|`/<board>/archive.json`|❌|
+|`/<board>/threads.json`|✅|
+|`/<board>/archive.json`|✅|
 |`/boards.json`|❌|
