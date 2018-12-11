@@ -5,12 +5,20 @@
 of code and a configuration file but apart from that they run independently.
 Communication between the two happens via a PostgreSQL database.
 
-
 ## Installation
 ### Requirements
 It is recommended that you run 4CAT on a UNIX-like system (e.g. Linux or
 MacOS). 4CAT further requires Python 3.7 (lower versions may work but are not
 supported) and PostgreSQL 9.5.
+
+4CAT uses [Sphinx](https://www.sphinxsearch.com) as its search backend. This
+guide assumes you have a local instance of Sphinx running. Refer to the Sphinx
+website for further instructions on how to set this up.
+
+Hardware-wise, it is recommended that you store both the database and Sphinx
+indexes on a reasonably fast SSD disk. Furthermore, it is recommended that your
+server has about 8GB RAM per 100 million posts stored (this is a rule of thumb;
+your mileage may vary).
 
 ### Instructions
 Clone the repository somewhere:
@@ -33,10 +41,10 @@ not handled by 4CAT. Upon first running the backend, it will create new tables
 and indices in the database specified in `config.py`, so make sure the
 configured database user has the rights to do so.
 
-Next, install the dependencies. While in the 4CAT root folder, run pip:
+Next, install the dependencies. While in the 4CAT root folder, run:
 
 ```
-pip3 install -r requirements.txt
+pip3 -r requirements.txt
 ```
 
 You should now be set up to run 4CAT. It is recommended that you next run the
@@ -57,6 +65,16 @@ Ran 43 tests in 9.837s
 
 OK (skipped=2, expected failures=2)
 ```
+
+Next, you should set up the Sphinx indexes and data sources. An example
+configuration file is provided in `backend/extras/4cat-sphinx.conf`.
+Adjust the file paths and other settings to your needs, then copy the
+configuration file to `etc/sphinx.conf` in your Sphinx folder (this is
+the default configuration location; change according to your setup).
+
+You should set up Sphinx to rotate indexes at least daily. Note that 
+depending on your setup, generating indexes for your full corpus could
+take multiple hours.
 
 You can now run 4CAT.
 
