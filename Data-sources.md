@@ -72,4 +72,4 @@ queues a job of the type `[platform]-board` every n seconds, where n is equal to
 for the platform in `config.py`.
 
 Take a look at the default data sources to see how this works in practice. The `fourchan` data source implements
-all of the above and contains comments to explain what's going on.
+all of the above and contains comments to explain what's going on. `eightchan` furthermore is a good example of a data source that takes most of its functionality from another, similar data source.
