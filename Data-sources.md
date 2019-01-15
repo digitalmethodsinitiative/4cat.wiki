@@ -62,11 +62,11 @@ The data source is defined as a folder within the `datasources` folder in the 4C
     dictionaries representing their database records)
   - `fetch_threads(thread_ids)`: Similar to `fetch_posts`, but should return all posts for the given Thread IDs.
   - `fetch_sphinx(where, replacements)`: Gets a list of matching posts from Sphinx, returning a list of posts 
-    (each as a dictionary with the `thread_id` and `id` keys). `where` contains a drop-in WHERE clause (minus the
-    `WHERE` keyword itself) for the SphinxQL query; `replacements` contains values for any parameters in `where`
-    that should be parsed by the SphinxQL database handler.
+    (each as a dictionary with the `thread_id` and `post_id` keys). `where` contains a drop-in WHERE clause 
+    (minus the `WHERE` keyword itself) for the SphinxQL query; `replacements` contains values for any parameters
+    in `where` that should be parsed by the SphinxQL database handler.
 
-You may further define scrapers. You can inherit from `backend.lib.scraper.BasicJSONScraper` if your data can be
+You may also define scrapers. You can inherit from `backend.lib.scraper.BasicJSONScraper` if your data can be
 scraped as JSON. Scrapes may be initially queued via `init_datasource`; the default implementation of that method
 queues a job of the type `[platform]-board` every n seconds, where n is equal to the `interval` setting configured
 for the platform in `config.py`.
