@@ -68,8 +68,8 @@ The data source is defined as a folder within the `datasources` folder in the 4C
 
 You may also define scrapers. You can inherit from `backend.lib.scraper.BasicJSONScraper` if your data can be
 scraped as JSON. Scrapes may be initially queued via `init_datasource`; the default implementation of that method
-queues a job of the type `[platform]-board` every n seconds, where n is equal to the `interval` setting configured
-for the platform in `config.py`.
+queues a job of the type `[platform]-board` that repeats every n seconds, where n is equal to the `interval` 
+setting configured for the platform in `config.py`.
 
 Take a look at the default data sources to see how this works in practice. The `fourchan` data source implements
 all of the above and contains comments to explain what's going on. `eightchan` furthermore is a good example of a data source that takes most of its functionality from another, similar data source.
