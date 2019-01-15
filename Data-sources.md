@@ -31,6 +31,7 @@ These fields are required; depending on the affordances of the data source, othe
 |id_seq   |Sequential ID (internal)          |
 |timestamp|When the post was created         |
 |author   |Name or identifier of post author |
+|subject  |Post subject (may be empty)       |
 |body     |Post contents                     |
 
 Again, these are the fields 4CAT expects, but other fields may be added depending on the data source's affordances.
