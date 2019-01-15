@@ -68,14 +68,14 @@ The data source is defined as a folder within the `datasources` folder in the 4C
     (minus the `WHERE` keyword itself) for the SphinxQL query; `replacements` contains values for any parameters
     in `where` that should be parsed by the SphinxQL database handler.
 
-- You may also define scrapers. You can inherit from `backend.lib.scraper.BasicJSONScraper` if your data can be
+- You may also define scrapers. You can inherit from `backend.scraper.BasicJSONScraper` if your data can be
 scraped as JSON. Scrapes may be initially queued via `init_datasource`; the default implementation of that method
 queues a job of the type `[platform]-board` that repeats every n seconds, where n is equal to the `interval` 
 setting configured for the platform in `config.py`.
 
-- Furthermore you can add workers inherting from `backend.lib.abstract.postprocessor`. These will be available as
-analysis options in the web interface, like any workers in the `backend/postprocessors` folder, but only for 
-datasets that were extracted from this particular data source.
+- Furthermore you can add workers inheriting from `backend.abstract.postprocessor.BasicPostProcessor`. These will 
+be available as analysis options in the web interface, like any workers in the `backend/postprocessors` folder, 
+but only for datasets that were extracted from this particular data source.
 
 Take a look at the default data sources to see how this works in practice. The `fourchan` data source implements
 all of the above and contains comments to explain what's going on. `eightchan` furthermore is a good example of a data source that takes most of its functionality from another, similar data source.
