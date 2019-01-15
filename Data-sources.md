@@ -28,10 +28,11 @@ These fields are required; depending on the affordances of the data source, othe
 |---------|----------------------------------|
 |id       |Post ID.                          |
 |thread_id|ID of thread this post belongs to |
+|id_seq   |Sequential ID (internal)          |
 |timestamp|When the post was created         |
 |body     |Post contents                     |
 
-Again, these are the fields 4CAT expects, but other fields may be added depending on the data source's affordances
+Again, these are the fields 4CAT expects, but other fields may be added depending on the data source's affordances.
 
 ## Files
 
