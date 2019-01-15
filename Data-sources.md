@@ -1,6 +1,6 @@
 # Data sources
 
-4CAT is built on the idea of data sources. A data source represents a searchable forum, where a forum can mean
+4CAT is built on the concept of data sources. A data source represents a searchable forum, where a forum can mean
 anything from an imageboard to a traditional phpBB or vBulletin forum to a weblog or a Facebook page. The 
 unifying characteristic of these web entities is that they can be represented as data structures built around
 threads that have posts attached to them:
