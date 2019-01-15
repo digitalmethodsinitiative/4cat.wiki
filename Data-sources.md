@@ -30,6 +30,7 @@ These fields are required; depending on the affordances of the data source, othe
 |thread_id|ID of thread this post belongs to |
 |id_seq   |Sequential ID (internal)          |
 |timestamp|When the post was created         |
+|author   |Name or identifier of post author |
 |body     |Post contents                     |
 
 Again, these are the fields 4CAT expects, but other fields may be added depending on the data source's affordances.
