@@ -50,6 +50,10 @@ The data source is defined as a folder within the `datasources` folder in the 4C
   queue initial scrapes, for example. A default method which you may import for this purpose is available from
   `backend.lib.helpers.init_datasource`.
 
+  This file should also define a constant `PLATFORM` that contains the internal identifier for this platform. This
+  is used (among other things) to look up further platform settings defined in `config.py`; the key used for the
+  platform's settings in there should be equal to the value of this constant.
+
 - `search.py`: The search query handler. Will usually inherit from the abstract class
   `backend.abstract.string_query.StringQuery`. The following three methods need to be defined to fit with the rest
   of your data source configuration:
