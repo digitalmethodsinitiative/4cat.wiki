@@ -1,3 +1,9 @@
+```
+This page is obsolete; refer to the auto-generated API documentation for up-to-date information 
+on the 4CAT API. This is available via [4cat-host]/api.
+```
+
+
 # 4CAT API
 
 ## 4CAT endpoints
