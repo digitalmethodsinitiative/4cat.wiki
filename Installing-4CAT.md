@@ -34,6 +34,7 @@ explained in the file itself:
 ```
 cd 4cat
 cp config.py-example config.py
+nano config.py
 ```
 
 Note that you need to create a database and database user yourself: this is
@@ -66,15 +67,15 @@ Ran 43 tests in 9.837s
 OK (skipped=2, expected failures=2)
 ```
 
-Next, you should set up the Sphinx indexes and data sources. An example
-configuration file is provided in `backend/extras/4cat-sphinx.conf`.
-Adjust the file paths and other settings to your needs, then copy the
-configuration file to `etc/sphinx.conf` in your Sphinx folder (this is
-the default configuration location; change according to your setup).
+Next, you should set up the Sphinx indexes and data sources. An 
+configuration file can be generated via 
+`backend/extras/generate-sphinx.py`. Copy the configuration file to 
+`etc/sphinx.conf` in your Sphinx folder (this is the default 
+configuration location; change according to your setup).
 
 You should set up Sphinx to rotate indexes at least daily. Note that 
 depending on your setup, generating indexes for your full corpus could
-take multiple hours.
+take multiple hours. 
 
 You can now run 4CAT.
 
@@ -94,7 +95,7 @@ changes to take effect.
 **Note:** The 4CAT was made to run on a UNIX-like system and the above will not 
 work on Windows. Instead, running 4cat-daemon.py on Windows will start the 
 4CAT backend in the terminal window, regardless of the argument given. The 
-backend can then be quit by pressing CTRL+C twice.
+backend can then be quit by entering `q`, followed by `enter`.
 
 ### Running the web tool
 The web tool is a Flask app. It is recommended that you run the web tool as a
@@ -103,7 +104,7 @@ for more details. For testing and development, you can run the Flask app
 locally from the command line:
 
 ```
-FLASK_APP=webtool/fourcat flask run
+FLASK_APP=webtool flask run
 ```
 
 With the default configuration, you can now navigate to 
