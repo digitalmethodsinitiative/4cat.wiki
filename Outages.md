@@ -10,4 +10,4 @@ During these outages, some posts may not have been scraped.
 ## Smaller outages
 During the following outages, a smaller subset of data was not captured.
 
-* 16 Jan xx:xx - 17 Apr 2019 12:19 - Deletion timestamps for posts were not saved
+* 16 Jan xx:xx - 17 Apr 2019 12:19 - Deletion timestamps for posts were not saved properly
