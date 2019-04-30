@@ -1,7 +1,13 @@
 All times in CET.
 
+
+## No data
 During these outages, some posts may not have been scraped.
 
-## 2019
 * 15 Apr 2019 15:xx - 17 Apr 2019 09:50 (Due to repeated crashing, possibly because of a faulty search query)
 * 17 Feb 2019 17:59 - 18 Feb 2019 08:56
+
+## Smaller outages
+During the following outages, a smaller subset of data was not captured.
+
+* 16 Jan xx:xx - 17 Apr 2019 12:19 - Deletion timestamps for posts were not saved
