@@ -4,9 +4,9 @@ All times in CET.
 ## No data
 During these outages, posts may not have been scraped.
 
+* 1 May 2019 09:09 - ?? (Due to maintenance, database needed to be rebuilt)
 * 15 Apr 2019 15:xx - 17 Apr 2019 09:50 (Due to repeated crashing, possibly because of a faulty search query)
 * 17 Feb 2019 17:59 - 18 Feb 2019 08:56
-* 1 May 2019 09:09 - ??
 
 ## Smaller outages
 During the following outages, a smaller subset of data was not captured.
