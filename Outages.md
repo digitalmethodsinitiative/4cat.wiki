@@ -4,6 +4,7 @@ All times in CET.
 ## No data
 During these outages, no posts were scraped. Note that this does not mean all data from this period is missing. Especially for shorter outages (in the order of hours), data will likely be picked up once scraping is resumed. 
 
+* 9 Jun 2019 08:00 - 10 Jun 2019 2019 (Due to a full disk)
 * 3 Jun 2019 02:00 - 10:00 (Large full-thread query crashed 4CAT)
 * 6 May 2019 14:40 - 7 May 10:55 (Due to a full disk)
 * 1 May 2019 09:55 - 12:31 (Due to maintenance, database needed to be rebuilt)
