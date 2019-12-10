@@ -10,6 +10,26 @@ Processors are bits of code that produce a dataset. Typically, their input is an
 This is a minimal example of a 4CAT processor:
 
 ```
+from backend.abstract.processor import BasicProcessor
+
+class ExampleProcessor(BasicProcessor):
+	type = "example-processor"
+	category = "Examples"
+	title = "A simple example"
+	description = "This doesn't do much"
+	extension = "csv"
+
+	input = "csv:body"
+	output = "csv:value"
+
+	def process(self):
+		data = {"value": "Hello world!"}
+		self.write_csv_and_finish(data)
+```
+
+Or, annotated:
+
+```
 """
 A minimal example 4CAT processor
 """
