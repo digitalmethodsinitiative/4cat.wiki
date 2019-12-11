@@ -56,3 +56,18 @@ class ExampleProcessor(BasicProcessor):
 		data = {"value": "Hello world!"}
 		self.write_csv_and_finish(data)
 ```
+
+# Processor properties
+Processor settings and metadata is stored as a class property. The following properties are available and can be set:
+
+* `type` (string) - A unique identifier for this processor type. Used internally to queue jobs, store results, et cetera. Should be a string without any spaces in it.
+* `category` (string) - A category for this processor, used in the 4CAT web interface to group processors thematically. Displayed as-is in the web interface.
+* `title` (string) - Processor title, displayed as-is in the web interface.
+* `description` (string) - Description, displayed in the web interface. Markdown in the description will be parsed.
+* `extension` (string) - Extension for files produced by this processor, e.g. `csv` or `json`.
+* `input` (string) - Simple schema for the input files required by this processor, in the format `type[:fields]`. For example, `csv:column1,column2` means the processor requires a CSV file with at least the columns `column1` and `column2` as input. The field definition is optional, i.e. just `csv` is also valid.
+* `output` (string) - Simple schema for the files produced by this processor.
+* `option` (dictionary) - A dictionary of configurable parameters for this processor. These will be displayed in the web interface as an HTML form so users can configure output. This takes
+
+# Processor API
+The full API available to processors is as follows. All of these are members of the processor object, i.e. they are accessed via `self.property` within the processor code
