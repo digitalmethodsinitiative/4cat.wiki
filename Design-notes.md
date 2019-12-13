@@ -1,4 +1,4 @@
-#4CAT design issues
+# 4CAT design issues
 
 ## Bugs
 - Split by thread folder overload
