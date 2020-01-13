@@ -1,5 +1,9 @@
 # Install and run 4CAT
 
+You can create your own 4CAT instance! While a user-friendly install script
+is still on the todo list, the instructions below should help you setting up
+your own instance of the tool.
+
 ## Overview
 4CAT has two components, the backend and the web tool. These share some bits
 of code and a configuration file but apart from that they run independently.
