@@ -37,45 +37,25 @@ cp config.py-example config.py
 nano config.py
 ```
 
-Note that you need to create a database and database user yourself: this is
-not handled by 4CAT. Upon first running the backend, it will create new tables
-and indices in the database specified in `config.py`, so make sure the
-configured database user has the rights to do so.
-
 Next, install the dependencies. While in the 4CAT root folder, run:
 
 ```
-pip3 -r requirements.txt
+pip3 install -r requirements.txt
 ```
 
-You should now be set up to run 4CAT. It is recommended that you next run the
-included test suite to make sure everything has been set up correctly and that
-you can reach the 4chan API:
+This should take care of installing the required third-party libraries.
+
+Next, you should make sure a database is available for 4CAT. 4CAT requires a
+PostgreSQL database to store dataset metadata, the job queue and other assorted
+data. You should create the database yourself, and add the database login 
+details to `config.py`. After doing so, run the following command to create the
+tables, indices, et cetera, required by 4CAT:
 
 ```
-python3 -m unittest discover test
+psql --user=[username] --dbname=[database name] < backend/database.sql
 ```
 
-If everything tested successfully, you will see a message similar to the 
-following:
-
-```
-.........ss..............x.x...............
-----------------------------------------------------------------------
-Ran 43 tests in 9.837s
-
-OK (skipped=2, expected failures=2)
-```
-
-Next, you should set up the Sphinx indexes and data sources. An 
-configuration file can be generated via 
-`backend/extras/generate-sphinx.py`. Copy the configuration file to 
-`etc/sphinx.conf` in your Sphinx folder (this is the default 
-configuration location; change according to your setup).
-
-You should set up Sphinx to rotate indexes at least daily. Note that 
-depending on your setup, generating indexes for your full corpus could
-take multiple hours. 
+Replace `[username]` and `[database name]` with the relevant values.
 
 You can now run 4CAT.
 
@@ -112,40 +92,15 @@ With the default configuration, you can now navigate to
 the database and create datasets.
 
 ## Acquiring data
-4CAT is not very useful with an empty database. To fill it with 4chan data,
-you can either import data from elsewhere or scrape 4chan yourself (or do 
-both).
+4CAT requires one or more data sources to function. By default, all data sources that
+acquire data from third parties are enabled, and these should work out-of-the-box.
+Others may be enabled on demand. Notably, the `fourchan` data source allows 
+interfacing with a locally stored 4chan archive that can be searched with the
+Sphinx full-text search engine. 
 
-### Import 4chan data dumps from elsewhere
-Included in the `backend` folder is `import_dump.py`. You can use this script
-to import dumps from 4plebs (e.g. 
-[these](https://archive.org/details/4plebs-org-data-dump-2018-01)). Run the
-script without arguments for more information on its syntax. Note that for
-larger boards, imports can take a long time to finish (multiple days). This is
-due to the sheer size of the data sets, and because 4CAT needs full text 
-indices to search through the data, which take relatively long to generate. A
-faster hard drive helps.
-
-### Scrape 4chan yourself
-The 4CAT backend comes with a 4chan API scraper that can capture new posts
-on 4chan as they are posted. You can configure which boards are to be scraped
-in `config.py`. Note that the 4chan API has a rate limit and scraping too many
-boards will probably make you hit that limit quite quickly. It is recommended
-that you keep an eye on the backend log files when you first start scraping to
-make sure you're getting all the data you want. You may add a list of proxies
-in the configuration file: 4CAT will use a random proxy while scraping, which
-will likely allow for more requests before you hit the rate limit.
-
-If you decide to scrape 4chan, **it is recommended that you run the 4chan API
-compatibility test regularly** to remain aware of any changes in the API
-response. The test is located at `test/test_4chan_api.py`. If the 4chan API
-response is compatible with 4CAT, the tests within will pass: if not, pay close
-attention to *which* tests fail, and read the failure messages for more info
-on what to do next.
-
-```
-python3 -m unittest test/test_4chan_api.py
-```
+Data sources may be enabled by adding them to the `DATASOURCES` configuration
+variable in `config.py`. Refer to the data sources' own `README.md`s for more
+information on how to configure individual data sources.
 
 ## Separating the backend and web tool
 While by default the web tool and backend run on the same server, you could set
