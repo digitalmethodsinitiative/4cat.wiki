@@ -15,14 +15,9 @@ It is recommended that you run 4CAT on a UNIX-like system (e.g. Linux or
 MacOS). 4CAT further requires Python 3.7 (lower versions may work but are not
 supported) and PostgreSQL 9.5.
 
-4CAT uses [Sphinx](https://www.sphinxsearch.com) as its search backend. This
-guide assumes you have a local instance of Sphinx running. Refer to the Sphinx
-website for further instructions on how to set this up.
-
-Hardware-wise, it is recommended that you store both the database and Sphinx
-indexes on a reasonably fast SSD disk. Furthermore, it is recommended that your
-server has about 8GB RAM per 100 million posts stored (this is a rule of thumb;
-your mileage may vary).
+Hardware-wise, it is recommended that you store both the database on a 
+reasonably fast SSD disk. Furthermore, it is recommended that your server is 
+configured with at least 8GB of RAM (but more is better).
 
 ### Instructions
 Clone the repository somewhere:
@@ -59,7 +54,8 @@ tables, indices, et cetera, required by 4CAT:
 psql --user=[username] --dbname=[database name] < backend/database.sql
 ```
 
-Replace `[username]` and `[database name]` with the relevant values.
+Replace `[username]` and `[database name]` with the relevant values. You may be
+prompted for a password.
 
 You can now run 4CAT.
 
@@ -80,6 +76,8 @@ changes to take effect.
 work on Windows. Instead, running 4cat-daemon.py on Windows will start the 
 4CAT backend in the terminal window, regardless of the argument given. The 
 backend can then be quit by entering `q`, followed by `enter`.
+
+4CAT logs to `4cat.log` in the root folder by default.
 
 ### Running the web tool
 The web tool is a Flask app. It is recommended that you run the web tool as a
