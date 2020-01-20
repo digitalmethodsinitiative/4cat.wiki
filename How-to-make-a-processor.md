@@ -48,6 +48,7 @@ Processor settings and metadata is stored as a class property. The following pro
 * `input` (string) - Simple schema for the input files required by this processor, in the format `type[:fields]`. For example, `csv:column1,column2` means the processor requires a CSV file with at least the columns `column1` and `column2` as input. The field definition is optional, i.e. just `csv` is also valid.
 * `output` (string) - Simple schema for the files produced by this processor.
 * `option` (dictionary) - A dictionary of configurable parameters for this processor. See the section on 'processor options' for more details.
+* `interrupted` (bool) - `false` by default. This may be set to `true` by 4CAT's scheduler. Once it is `true`, the processor should return as soon as possible, even if processing is not complete yet. If processing has not finished yet, the result so far (if any) should be discarded and the dataset status updated to reflect that it has been interrupted. Since abort procedures are different per processor, this is the processor's responsibility. The simplest way of addressing this is returning `self.abort()` as soon as `interrupted` is `True`.
 
 # Processor API
 The full API available to processors is as follows. All of these are members of the processor object, i.e. they are accessed via `self.property` within the processor code. While other methods or classes may be available within processors, relying on them is discouraged and unsupported; when possible, use only the API documented here.
