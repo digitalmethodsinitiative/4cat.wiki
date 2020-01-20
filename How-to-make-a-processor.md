@@ -34,7 +34,7 @@ class ExampleProcessor(BasicProcessor):
 		world") and marks the dataset as finished.
 		"""
 		data = {"value": "Hello world!"}
-		self.write_csv_and_finish(data)
+		self.write_csv_items_and_finish(data)
 ```
 
 # Processor properties
@@ -56,7 +56,7 @@ The full API available to processors is as follows. All of these are members of 
 ## Methods
 * `process() -> void`: This method should contain the processor's logic. Other methods may be defined, but this one will be called when an analysis with this processor is queued.
 * `iterate_csv_items(pathlib.Path source_file) -> Generator`: This yields one row of the provided CSV file per call and raises a `ProcessorInterruptedException` if the processor has been interrupted while iterating.
-* `write_csv_items__and_finish(list data) -> void`: Writes a list of dictionaries as a CSV as the result of this processor, and finishes processing. Raises a `ProcessorInterruptedException` if the processor has been interrupted while writing.
+* `write_csv_items_and_finish(list data) -> void`: Writes a list of dictionaries as a CSV as the result of this processor, and finishes processing. Raises a `ProcessorInterruptedException` if the processor has been interrupted while writing.
 
 ## Objects
 * `dataset` (`DataSet`): The dataset produced by this processor
