@@ -48,21 +48,22 @@ Processor settings and metadata is stored as a class property. The following pro
 * `input` (string) - Simple schema for the input files required by this processor, in the format `type[:fields]`. For example, `csv:column1,column2` means the processor requires a CSV file with at least the columns `column1` and `column2` as input. The field definition is optional, i.e. just `csv` is also valid.
 * `output` (string) - Simple schema for the files produced by this processor.
 * `option` (dictionary) - A dictionary of configurable parameters for this processor. See the section on 'processor options' for more details.
-* `interrupted` (bool) - `false` by default. This may be set to `true` by 4CAT's scheduler. Once it is `true`, the processor should return as soon as possible, even if processing is not complete yet. If processing has not finished yet, the result so far (if any) should be discarded and the dataset status updated to reflect that it has been interrupted. Since abort procedures are different per processor, this is the processor's responsibility. The simplest way of addressing this is returning `self.abort()` as soon as `interrupted` is `True`.
+* `interrupted` (bool) - `false` by default. This may be set to `true` by 4CAT's scheduler. Once it is `true`, the processor should return as soon as possible, even if processing is not complete yet. If processing has not finished yet, the result so far (if any) should be discarded and the dataset status updated to reflect that it has been interrupted. Since abort procedures are different per processor, this is the processor's responsibility. The simplest way of addressing this is raising a `ProcessorInterruptedException` (found in `backend.lib.exceptions`); this will gracefully stop the processor and clean up so it may be attempted again later.
 
 # Processor API
 The full API available to processors is as follows. All of these are members of the processor object, i.e. they are accessed via `self.property` within the processor code. While other methods or classes may be available within processors, relying on them is discouraged and unsupported; when possible, use only the API documented here.
 
 ## Methods
 * `process() -> void`: This method should contain the processor's logic. Other methods may be defined, but this one will be called when an analysis with this processor is queued.
+* `iterate_csv_items(pathlib.Path source_file) -> Generator`: This yields one row of the provided CSV file per call and raises a `ProcessorInterruptedException` if the processor has been interrupted while iterating.
+* `write_csv_items__and_finish(list data) -> void`: Writes a list of dictionaries as a CSV as the result of this processor, and finishes processing. Raises a `ProcessorInterruptedException` if the processor has been interrupted while writing.
 
 ## Objects
 * `dataset` (`DataSet`): The dataset produced by this processor
-  * `dataset.write_csv_and_finish(list data) -> void`: Writes a list of dictionaries as a CSV as the result of this processor, and finishes processing.
   * `dataset.finish(int num_items_in_result) -> void`: Manually mark the dataset as finished. Either this method or `write_csv_and_finish()` should always be called at the end of `process()`.
-  * `dataset.get_result_path() -> Path`: Returns a `Path` object referencing the location the processor result should be saved to.
+  * `dataset.get_result_path() -> pathlib.Path`: Returns a `Path` object referencing the location the processor result should be saved to.
   * `dataset.update_status() -> void`: Updates the dataset status. This can be used to indicate processor progress to the user through the web interface. Note that updates the database, which is relatively expensive, and you should not call it too often (for example, not every iteration of a loop, but only every 500 iterations).
-* `source_file` (`Path`): The file to be processed as input
+* `source_file` (`pathlib.Path`): The file to be processed as input
 * `parent` (`DataSet`): The dataset used as input by this processor
 * `parameters` (`dict`): Options set by the user for this processor
 
