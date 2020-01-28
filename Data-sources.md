@@ -40,12 +40,10 @@ Again, these are the fields 4CAT expects, but other fields may be added dependin
 
 The data source is defined as a folder within the `datasources` folder in the 4CAT root. This folder can contain any worker definition (see `backend/README.md`) but *should* contain the following files:
 
-- `database.sql`: Definitions for the data source's database tables. Should define at least two tables, one for
+- `database.sql`: Definitions for the data source's database tables, if applicable. If you store data locally and want to use the `backend.abstract.search` search class, this should define at least two tables, one for
   threads and one for posts, ideally following the `posts_[platform]` and `threads_[platform]` naming convention.
 
-- `sphinx.conf`: Definitions for post and thread sources for this data source to be used by Sphinx for searching.
-  Should follow the `[platform]_posts` and `[platform]_threads` naming conventions. Usually these are the only two
-  sources you need to configure.
+- `sphinx.conf`: Definitions for post and thread sources for this data source to be used by Sphinx for searching, if applicable. Should follow the `[platform]_posts` and `[platform]_threads` naming conventions. Usually these are the only two sources you need to configure.
 
 - `__init__.py`: Should contain an `init_datasource` function that is called with `database`, `logger`, `queue`
   and `name` as arguments when the data source is registered when the 4CAT backend starts. You can use this to
