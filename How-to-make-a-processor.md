@@ -72,6 +72,9 @@ The full API available to processors is as follows. All of these are members of 
 It may be useful to offer a user options through which they can configure a processor, e.g. to set the language to use for text analysis or the resolution of a visualisation. This is possible with the `options` property of the processor class. This option, if set, should be a dictionary, each item having its option identifier as a key and the option definition as a value, e.g.:
 
 ```
+from backend.lib.helpers import UserInput
+from backend.abstract.process import BasicProcessor
+
 def SomeProcessor(BasicProcessor):
     options = {
         "graph-title": {
