@@ -63,6 +63,7 @@ The full API available to processors is as follows. All of these are members of 
   * `dataset.finish(int num_items_in_result) -> void`: Manually mark the dataset as finished. Either this method or `write_csv_and_finish()` should always be called at the end of `process()`. If `num_items_in_result` is 0 or less, no download link is displayed for the result in the web interface. If it is 0, "No results" is additionally displayed in the interface.
   * `dataset.get_result_path() -> pathlib.Path`: Returns a `Path` object referencing the location the processor result should be saved to.
   * `dataset.update_status() -> void`: Updates the dataset status. This can be used to indicate processor progress to the user through the web interface. Note that updates the database, which is relatively expensive, and you should not call it too often (for example, not every iteration of a loop, but only every 500 iterations).
+  * `dataset.get_temporary_path() -> pathlib.Path`: Returns a `Path` object referencing a folder that can be used as a staging area; files can be stored here while the processor is active. After the processor finishes, files here may be deleted and cannot be relied on. You should nevertheless take care of this within the processor, and delete the path (e.g. with `shutil.rmtree()`) after it is no longer needed.
 * `source_file` (`pathlib.Path`): The file to be processed as input
 * `parent` (`DataSet`): The dataset used as input by this processor
 * `parameters` (`dict`): Options set by the user for this processor
