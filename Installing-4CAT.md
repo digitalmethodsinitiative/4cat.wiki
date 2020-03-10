@@ -42,7 +42,13 @@ Next, install the dependencies. While in the 4CAT root folder, run:
 pip3 install -r requirements.txt
 ```
 
-This should take care of installing the required third-party libraries.
+This should take care of installing the required third-party libraries. One
+dependency cannot be installed this way; the web interface uses the Font Awesome
+icon library, which is a commercial product that cannot be included (it has a 
+free version however, though its license also prevents inclusion). You should get
+a [copy fo Font Awesome](https://fontawesome.com/download) and unpack it into
+`/webtool/static/fontawesome`. The web interface is useable without the icons, but
+may look odd in a few places.
 
 Next, you should make sure a database is available for 4CAT. 4CAT requires a
 PostgreSQL database to store dataset metadata, the job queue and other assorted
