@@ -4,6 +4,8 @@
 
 Data sources are a collection of workers, processors and interface elements that extend 4CAT to allow scraping, processing and/or retrieving data for a given platform (such as Instagram, Reddit or Telegram). 4CAT has an API that can do most of the scaffolding around this for you so processors can be quite lightweight and mostly focus on the analysis while 4CAT's back-end takes care of the scheduling, determining where the output should go, et cetera.
 
+Data sources are defined as an arbitrarily-named folder in the `datasources` folder in the 4CAT root. It is recommended to use the datasource ID (see below) as the data source folder name. However, since Python files included in the folder will be included as modules by 4CAT, folder names should be allowed as module names. Concretely this means (among other things) that data source folder names cannot start with a number (hence the `fourchan` data source).
+
 *WARNING:* Data sources in multiple ways can define arbitrary code that will be run by either the 4CAT server and client-side browsers. Be careful when running a data source supplied by someone else.
 
 A data source will at least contain the following:
