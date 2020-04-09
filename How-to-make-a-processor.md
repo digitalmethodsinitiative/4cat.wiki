@@ -58,7 +58,7 @@ The full API available to processors is as follows. All of these are members of 
 * `iterate_csv_items(pathlib.Path source_file) -> Generator`: This yields one row of the provided CSV file per call and raises a `ProcessorInterruptedException` if the processor has been interrupted while iterating.
 * `write_csv_items_and_finish(list data) -> void`: Writes a list of dictionaries as a CSV as the result of this processor, and finishes processing. Raises a `ProcessorInterruptedException` if the processor has been interrupted while writing.
 
-## Objects
+## Properties
 * `dataset` (`DataSet`): The dataset produced by this processor
   * `dataset.finish(int num_items_in_result) -> void`: Manually mark the dataset as finished. Either this method or `write_csv_and_finish()` should always be called at the end of `process()`. If `num_items_in_result` is 0 or less, no download link is displayed for the result in the web interface. If it is 0, "No results" is additionally displayed in the interface.
   * `dataset.get_result_path() -> pathlib.Path`: Returns a `Path` object referencing the location the processor result should be saved to.
