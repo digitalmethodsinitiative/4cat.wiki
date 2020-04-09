@@ -46,7 +46,7 @@ The search worker is run when a dataset is created by a user, and collects the d
 * `get_post_complex(self, query) -> list`: Equivalent to `get_posts_simple()`, but will be called if `get_search_mode()` returns `complex`.
 * `after_search(posts) -> list`: Optional. If defined, this will be called after all posts have been retrieved with the methods listed above and, if appropriate, any sampling or such. This method should return a list of posts, like `get_posts_*`. You can use it to e.g. perform additional post filtering or processing should your data source require it.
 
-The standard data source allows for various methods of retrieving posts; simply per post, or all posts in a thread containing a matching post, or a random sample. The following three methods allow this to happen. If your data source does not allow for these retrieval modes, you can define these as stubs (i.e. `pass`).
+The standard data source allows for various methods of retrieving posts; simply per post, or all posts in a thread containing a matching post, or a random sample (see e.g. `/datasources/fourchan/webool/query-form.html`). The following three methods allow this to happen. If your data source does not allow for these retrieval modes, you can define these as stubs (i.e. `pass`).
 * `fetch_posts(post_ids) -> list`: Should be used by `get_posts_*()` to retrieve the actual item data. Takes a list of `post_ids` and retrieves data for those post IDs, e.g. via an API or a local database.
 * `fetch_threads(thread_ids) -> list`: Retrieves all posts for the given `thread_ids`.
 * `get_thread_lengths(thread_ids, min_length) -> dict`: Should return a dictionary with thread IDs as keys and amount of posts per thread as values, for all threads with at least `min_length` posts.
