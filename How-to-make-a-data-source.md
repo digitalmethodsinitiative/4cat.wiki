@@ -11,7 +11,7 @@ Data sources are defined as an arbitrarily-named folder in the `datasources` fol
 A data source will at least contain the following:
 * An `__init__.py` containing data source metadata and initialisation code
 * A *search worker*, which can collect data according to provided parameters and format it as a CSV file that 4CAT can work with.
-* A *web tool interface*, which will be loaded as part of the 'Create dataset' page to allow a user to set data source-specific parameters before creating a dataset with the search worker.
+* A *web tool interface*, which will be loaded as part of the 'Create dataset' page to allow someone to set data source-specific parameters before creating a dataset with the search worker.
 
 It may contain additional components:
 * Any [processors](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor) that are specific to datasets created by this data source
@@ -37,12 +37,12 @@ from backend.lib.helpers import init_datasource
 ```
 
 ## Search workers
-The search worker is run when a dataset is created by a user, and collects the data for that dataset (i.e. the posts from the platform matching the given dataset parameters), writing it to the dataset result file. It is contained in an arbitrarily named Python file in the data source root (we recommend `search_[datasource].py`). The file should define a class that extends `backend.abstract.search.Search`. This class should define the following attributes and methods:
+The search worker is run when a dataset is created by someone, and collects the data for that dataset (i.e. the posts from the platform matching the given dataset parameters), writing it to the dataset result file. It is contained in an arbitrarily named Python file in the data source root (we recommend `search_[datasource].py`). The file should define a class that extends `backend.abstract.search.Search`. This class should define the following attributes and methods:
 
 * `type`: Identifier used by the scheduler to know what code to run for jobs for this data source. Should be `[datasource-id]-search`, `datasource-id` being equal to the ID defined in `__init__.py`.
 * `max_workers`: Optional, default 1. The amount of search workers that may run in parallel for this data source. Usually, you want to keep this at 1, unless you are confident your server can handle multiple parallel workers of this type.
 
-* `validate_query(query, request, user) -> dict`: Called statically by the web tool whenever a new dataset is created by the user. `query` contains the form fields as set in the web interface; this method should return a sanitised version of that query, containing only fields and values relevant to this search worker. On invalid input, a `backend.lib.exceptions.QueryParametersException` should be raised which will prompt a user to change their input and resubmit.
+* `validate_query(query, request, user) -> dict`: Called statically by the web tool whenever a new dataset is created by someone. `query` contains the form fields as set in the web interface; this method should return a sanitised version of that query, containing only fields and values relevant to this search worker. On invalid input, a `backend.lib.exceptions.QueryParametersException` should be raised which will prompt the one creating the dataset to change their input and resubmit.
 * `get_search_mode(self, query) -> str`: Optional. Should return `simple` or `complex`, determining what method will be called to actually retrieve data for a query. The `query` parameter is equivalent to the return value of `validate_query()`. By default, returns `complex` if `query` contains either `body_match` or `subject_match` query.
 * `get_posts_simple(self, query) -> list`: Takes a set of `query` parameters (equivalent to the return value of `validate_query()` and uses that to retrieve a list of items. The method should return a list of dictionaries, each dictionary being a field -> value map where each field corresponds to a column in the final csv file for the dataset.
 * `get_post_complex(self, query) -> list`: Equivalent to `get_posts_simple()`, but will be called if `get_search_mode()` returns `complex`.
@@ -53,7 +53,7 @@ The standard data source allows for various methods of retrieving posts; simply 
 * `fetch_threads(self, thread_ids) -> list`: Retrieves all posts for the given `thread_ids`.
 * `get_thread_lengths(self, thread_ids, min_length) -> dict`: Should return a dictionary with thread IDs as keys and amount of posts per thread as values, for all threads with at least `min_length` posts.
 
-Additionally, because search workers are (after a fashion) architecturally equivalent to processors, they have access to all the attributes a processor has access to, e.g. `dataset` and `job`. See the page for [processors](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor) for more information on these.
+Additionally, because search workers are (after a fashion) architecturally equivalent to processors, they have access to all the attributes a processor has access to, e.g. `dataset`. See the page for [processors](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor) for more information on these.
 
 ## Web Tool Interface
 People can use 4CAT to create new datasets with your data source. To this end, the data source should define an interface through which dataset parameters may be set. Data sources should contain a folder `webtool` with the following files:
