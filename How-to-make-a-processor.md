@@ -56,14 +56,16 @@ The full API available to processors is as follows. All of these are members of 
 ## Methods
 * `process() -> void`: This method should contain the processor's logic. Other methods may be defined, but this one will be called when an analysis with this processor is queued.
 * `iterate_csv_items(pathlib.Path source_file) -> Generator`: This yields one row of the provided CSV file per call and raises a `ProcessorInterruptedException` if the processor has been interrupted while iterating.
+* `iterate_archive_contents(Path source_file) -> Generator`: This yields `Path` objects for each file in the given archive. Files are temporarily uncompressed so they can be worked with, and then the temporary file is deleted afterwards.
 * `write_csv_items_and_finish(list data) -> void`: Writes a list of dictionaries as a CSV as the result of this processor, and finishes processing. Raises a `ProcessorInterruptedException` if the processor has been interrupted while writing.
+* `write_archive_and_finish(list|Path files) -> void`: Compresses all files in list `files`, or all files in folder `files`, into a zip archive and saves that as the dataset result. Files are deleted after adding them, and if `files` is a folder the folder is deleted too. Useful when processor output cannot be conveniently saved into one file.
 
 ## Properties
 * `dataset` (`DataSet`): The dataset produced by this processor
   * `dataset.finish(int num_items_in_result) -> void`: Manually mark the dataset as finished. Either this method or `write_csv_and_finish()` should always be called at the end of `process()`. If `num_items_in_result` is 0 or less, no download link is displayed for the result in the web interface. If it is 0, "No results" is additionally displayed in the interface.
   * `dataset.get_result_path() -> pathlib.Path`: Returns a `Path` object referencing the location the processor result should be saved to.
   * `dataset.update_status() -> void`: Updates the dataset status. This can be used to indicate processor progress to the user through the web interface. Note that updates the database, which is relatively expensive, and you should not call it too often (for example, not every iteration of a loop, but only every 500 iterations).
-  * `dataset.get_temporary_path() -> pathlib.Path`: Returns a `Path` object referencing a folder that can be used as a staging area; files can be stored here while the processor is active. After the processor finishes, files here may be deleted and cannot be relied on. You should nevertheless take care of this within the processor, and delete the path (e.g. with `shutil.rmtree()`) after it is no longer needed.
+  * `dataset.get_staging_area() -> pathlib.Path`: Returns a `Path` object referencing a newly created folder that can be used as a staging area; files can be stored here while the processor is active. After the processor finishes, files here may be deleted and cannot be relied on. You should nevertheless take care of this within the processor, and delete the path (e.g. with `shutil.rmtree()`) after it is no longer needed, or use the `processor.write_archive_and_finish()` method with the staging area Path as an argument, which will also delete it.
 * `source_file` (`pathlib.Path`): The file to be processed as input
 * `parent` (`DataSet`): The dataset used as input by this processor
 * `parameters` (`dict`): Options set by the user for this processor
