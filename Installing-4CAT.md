@@ -44,8 +44,7 @@ pip3 install -r requirements.txt
 
 This should take care of installing the required third-party libraries. Note that
 you may be asked to install some other dependencies. For instance, on Windows the
-`pyahocorasick` library needs to [Microsoft Visual C++ Build Tools](https://visual
-studio.microsoft.com/visual-cpp-build-tools/) to be installed.
+`pyahocorasick` library needs to [Microsoft Visual C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) to be installed.
 
 One other dependency cannot be installed through requirements.txt: the web interface
 uses the Font Awesome icon library, which is a commercial product that cannot be
