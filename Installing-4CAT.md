@@ -43,7 +43,7 @@ pip3 install -r requirements.txt
 ```
 
 This should take care of installing the required third-party libraries. Note that
-you may be asked to install some other dependencies . For instance, on Windows the
+you may be asked to install some other dependencies. For instance, on Windows the
 `pyahocorasick` library needs to Microsoft Visual C++ to be installed.
 
 One other dependency cannot be installed through requirements.txt: the web interface
