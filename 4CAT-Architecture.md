@@ -1,140 +1,44 @@
 # Architecture
 
-4CAT consists of a number of separate components that together make it work. In 
-the interest of maintainability, this document describes the high- to mid-level 
-components of the 4CAT software.
+4CAT is a tool built around a set of three objects that capture, process and describe the data. These are high-level concepts that are core to 4CAT's architecture, but also map quite precisely to specific data structures within 4CAT's code. Links to such code are given below.
 
-## Backend
-This is the 'heart' of 4CAT, which collects data, processes it, and saves it
-for later retrieval.
+## Data source
+A data source is a collection of files that define a way to consistently get data from a given source in such a way that 4CAT understands it. Data sources define a *search worker* which is a special type of *processor* that has no dataset as input, but produces a dataset as output from an external data source based on the given parameters. For example, the Reddit datasource uses the given parameters to query the Pushshift API and saves the data Pushshift sends in return as a CSV file with a standardised format with the following columns:"
 
-### The manager
-The manager (dispatcher, scheduler) maintains an overview of *worker* types
-that are available, as well as a *queue* that it takes *jobs* from to hand
-over to the workers for execution. This is the 'main loop' of the backend;
-until a `SIGTERM` is received by the manager, it will infinitely loop, checking
-the queue for jobs to hand to workers.
+* `id`: A unique identifier for the item
+* `thread_id`: A unique identifier for a collection of items. In practice, this will often be a 'thread'; e.g. a Reddit thread (with all posts in it as items); an Instagram post (with all comments to it as items); a Telegram channel (with all messages in it).
+* `timestamp`: The timestamp at which the item was created.
+* `author`: Author of the item. Optionally, this will be pseudonymised.
+* `subject`
+* `body`
 
-### The queue
-The queue is, practically speaking, a database table in which jobs are 
-stored. It also keeps track of the status of jobs; whether they have been
-claimed for execution, how often execution has been attempted, and the time
-at which they have been interacted with.
+These columns are provided by all data sources (for some they may be empty) so that the data can subsequently be processed in a standardised way. Some data sources may provide additional columns (e.g. `subreddit` for Reddit datasets). Next to the code that produces this result, data sources also contain a definition for a user-facing form that is used within the web interface to allow users to create new data sets.
 
-### The job
-A job is a set of data that describes a 'unit of work'; some sort of task that
-4CAT should execute, such as scraping a site, running an analysis, or starting
-an API server. Jobs can be claimed by a worker, which marks them as such in
-the queue. Jobs can only be claimed by one worker at a time. The data of a
-job in practice corresponds to the parameters a worker of the same type as 
-the job is run with.
+* [Example](https://github.com/digitalmethodsinitiative/4cat/tree/master/datasources/usenet).
+* [More on how data sources work on a technical level](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source).
 
-After a job has been claimed, it can be released, which basically resets it, 
-making it available for claiming again, and increasing the attempt counter of 
-the job by one. It can also be finished, which removes it from the job queue
-altogether, leaving no trace.
+## Data sets
 
-There is one exception to this. Jobs can have an 'interval' set; if this is the
-case, they are not removed from the queue when finished, but the time at which
-they were last claimed is marked, and they will only be considered eligible for
-claiming again when the interval runs out, i.e. when the current time is 
-greater than the time it was last claimed, plus the interval.
+4CAT is, when it comes down to it, a machine for turning one dataset into another. An initial dataset is created from a data source. The dataset in practice consists of a file (the data) and a database record (the metadata). The file is often a CSV file, but some processors also produce other files such as SVGs or zip archives. The metadata provides the 'provenance' of the dataset. Notably, it contains the following information:
 
-### The worker
-The worker takes a job's data and runs some kind of code based on those 
-parameters. What it does with it is undefined; it also has a connection to the
-database, so it may query the database and output data, or transform an
-existing data file into another, or loop infinitely and listen for incoming
-connections on a given port. The manager retains an overview of all running
-workers and will tell them to stop executing when it itself is told to shut
-down.
+* `software_version`: The git commit ID of the commit that was checked out when the dataset was created.
+* `software_file`: The python file responsible for creating the dataset
+* `parameters`: Input parameters provided by a user that created the dataset
 
-Workers have a type, an identifier that corresponds to a job's type. This 
-determines which jobs a given worker will be assigned. Each worker type has
-an upper limit to the amount of instances of it that may run simultaneously.
-Workers extend a base class, configure themselves via class attributes, and
-contain at least one method `work()` that is called when 4CAT is read to
-execute a job.
+Together with a number of miscellaneous other bits of metadata, this in principle makes the dataset reproducible; it becomes possible to identify the exact version of 4CAT and the exact Python code that generated the data file. In the 4CAT interface, a link to the relevant file on Github is included, so that this code can easily be looked up.
 
-### The data set
-A data set is a set of metadata for a data set that has been built or generated 
-by 4CAT. Data sets have a unique identifier based on their parameters, and 
-correspond to a given file on the disk that contains the data. When a data
-set is first instantiated, that file does not exist yet. A worker, through 
-a job, will take the  metadata to construct the file with, and then save it
-to disk.
+## Processors
 
-Data sets differ from jobs in that they are persistent: while a job's data 
-is deleted when finished, a data set remains on file, with all its metadata, so 
-that next to the raw data set there is a record of the parameters through which
-it was constructed. 
+Processors are the code that turns one dataset (or in the case of data sources, some input parameters) into another. These are Python files that use a 4CAT Python API. A set of class properties and required methods are defined and they are then detected by the 4CAT backend and made available in the interface. Importantly, processor files indicate what type of dataset they can be used on. The type of a dataset is determined by the processor that produces it. So a 'hashtag co-tag network' processor can only be used on the output of the 'instagram search' processor; the 'create RankFlow diagram' processor works on the output of both the 'top usernames per month' and 'most-occurring words per month' processors, and so on. Alternatively (this is work in progress) processors can indicate their compatibility on a schema level, i.e. they are made available for CSV files that contain a particular set of columns.
 
-Data sets are constructed when someone uses the 4CAT web interface to queue a
-search. In most cases, simultaneously a job will be queued to run the query,
-containing the unique query key as metadata through which to fetch the query
-parameters. In this way, one of their purposes is a 'bridge' between the 4CAT
-back-end and front-end. Data sets are also created when a processor is run.
+There are three 'special' types of processors. 
+* The first - search processors - belong to data sources, and do not require an input dataset; these produce the initial 'root' dataset. [Example](https://github.com/digitalmethodsinitiative/4cat/blob/master/datasources/parliaments/search_parliaments.py).
+* The second - filter processors - have the distinction of producing new 'root' datasets as output. This has the advantage of making them available via a distinct page in the web interface, which makes sense in certain cases (one application is filtering a dataset for only items containing a particular word, giving a new, filtered dataset). [Example](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/filtering/lexical_filter.py).
+* The third - presets - define a 'chain' of processors to be run in sequence. This type of processor does not do anything itself, but instead provides a 'recipe'; for example, first break each item in the dataset into separate tokens; then count how often each individual token occurs per month; then visualise the frequencies as a histogram. Each of these steps is done by a separate processor. The preset makes it easy to provide established research protocols to users without obscuring what happens within that protocol; the outcome of each intermediate step is available in full detail. [Example](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/presets/neologisms.py).
 
-### The data source
-A data source is a set of parameters and scrapers to collect and query data 
-with. Usually, a data source will correspond to a given forum or site, e.g.
-4chan or 8chan. It will contain a number of scrapers - which are workers -
-that collect data from the source, and store it in the database.
+* [More about how processors work on a Python code level](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor)
 
-The data source also contains a database definition which should be run prior
-to activating the data source, so its data can be stored properly, as well as
-a configuration file for the Sphinx search daemon that is used by 4CAT to run
-data sets.
+## Summary
+A data source defines a special type of processor that can be used to make an initial dataset with. The resulting dataset can be processed further, and potentially again and again, the available processors each time depending on the type of the data. This way each initial dataset branches out into a potentially infinite tree of derivative datasets.
 
-Finally, the data source contains a file defining methods through which the
-data may be searched for a given search query. It also defines a web form that
-will be used in the front-end to show users how the data source may be
-subsetted. Optionally, an accompanying JavaScript file is provided for more
-advanced configuration of queries.
-
-### Processors
-Processors are a special type of worker that take an existing data set and 
-process it to produce a new one. As such, they always require a *data set*
-to do their work. That data set can then contain a reference to an earlier 
-data set, (the 'parent') which will be used as input. 
-
-Processors are classes extending a base class that set a number of class
-attributes for configuration, and contain at least one method `process()` that
-is called when 4CAT is ready to run the processor. Usually, the method will 
-read the result file of an earlier data set, then process that data somehow, 
-writing the result to the result file of its own data set. Like other
-workers, they have a type and can set how many instances may be run
-simultaneously.
-
-## Front-end
-4CAT serves a web interface via the Python-based Flask framework that can be
-used to view, manipulate and download the data it scrapes and processes.
-
-### The API
-4CAT contains an API, which configures a number of endpoints that can be called
-with various parameters to - in a nutshell - make the backend do things and
-retrieve the results of those things. 4CAT automatically generates an OpenAPI-
-compatible specification of its API, which may be called from the endpoint
-`/api/openapi.json`.
-
-### The tool
-4CAT also serves a web tool, containing a query window, a result overview and 
-an interface to download results through and run further analyses with. This
-requires little further configuration, and is mostly straightforward in usage.
-It is a Flask app, so ideally one would run it via a WSGI-compatible server
-such as Apache.
-
-### The access to the tool and API
-Parts of 4CAT are by default not accessible without logging in. You can set it
-to allow access from particular hostnames (e.g. your university's VPN) without
-login; people accessing 4CAT from this hostname are identified as a general
-'autologin' user. 
-
-Some API endpoints require authentication with an access token. Tokens may be
-generated by any user and by default are valid for one year after generation. 
-The precise method of authentication is described in the OpenAPI specification.
-
-Furthermore, many API endpoints are rate-limited. This rate limit may be 
-ignored by people accessing the API from a whitelisted hostname; like the
-'autologin', this can be used to lift restrictions from anyone using your 
-university's VPN, for example.
+Importantly, data sources and processors are made to be as modular as possible. Besides the data properties mandatory to each initial data set, both data sources and processors are in principle free to decide for themselves what data to include and not to include in the data sets they produce. As such they can be tailored to the research object or interest at hand; some processors may only make sense for a given type of data, e.g. those dealing with hashtags, which do not appear on all platforms.
