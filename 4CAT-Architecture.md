@@ -95,8 +95,8 @@ advanced configuration of queries.
 ### Processors
 Processors are a special type of worker that take an existing data set and 
 process it to produce a new one. As such, they always require a *data set*
-to do their work. That data set then contains a reference to an earlier 
-data set, (the 'parent') which will be used as input.
+to do their work. That data set can then contain a reference to an earlier 
+data set, (the 'parent') which will be used as input. 
 
 Processors are classes extending a base class that set a number of class
 attributes for configuration, and contain at least one method `process()` that
