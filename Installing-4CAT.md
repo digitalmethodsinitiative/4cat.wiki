@@ -13,7 +13,8 @@ Communication between the two happens via a PostgreSQL database.
 ### Requirements
 It is recommended that you run 4CAT on a UNIX-like system (e.g. Linux or
 MacOS). 4CAT further requires Python 3.7 (lower versions may work but are not
-supported) and PostgreSQL 9.5.
+supported) and PostgreSQL 9.5. For Windows, we recommend installing Python via
+[Anaconda](https://www.anaconda.com/).
 
 Hardware-wise, it is recommended that you store both the database on a 
 reasonably fast SSD disk. Furthermore, it is recommended that your server is 
