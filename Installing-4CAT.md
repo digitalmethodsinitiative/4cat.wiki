@@ -117,7 +117,9 @@ Sphinx full-text search engine.
 
 Data sources may be enabled by adding them to the `DATASOURCES` configuration
 variable in `config.py`. Refer to the data sources' own `README.md`s for more
-information on how to configure individual data sources.
+information on how to configure individual data sources. If you add or make changes
+to a data source but they don't show up, you can delete the file `module_cache.pb`
+file in the `backend` folder to start fresh.
 
 ## Separating the backend and web tool
 While by default the web tool and backend run on the same server, you could set
