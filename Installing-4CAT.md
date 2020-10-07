@@ -93,10 +93,15 @@ backend can then be quit by entering `q`, followed by `enter`.
 The web tool is a Flask app. It is recommended that you run the web tool as a
 WSGI module: see the [Flask documentation](http://flask.pocoo.org/docs/1.0/deploying/) 
 for more details. For testing and development, you can run the Flask app 
-locally from the command line:
-
+locally from the command line.
+For Mac:
 ```
 FLASK_APP=webtool flask run
+```
+For Windows:
+```
+set FLASK_APP=webtool
+flask run
 ```
 
 With the default configuration, you can now navigate to 
