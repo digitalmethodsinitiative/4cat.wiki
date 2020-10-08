@@ -8,3 +8,8 @@ Installing and running Sphinx:
 3. Add a configuration file. You can generate one by running the `generate_sphinx_config.py` script in the folder `helper-scripts.py`. After running it, a file called `sphinx.conf` will appear in the `helper-scripts` directory. Copy-paste this file to the `bin` folder in your Sphinx directory (in the case of the example above: `4cat/sphinx/bin/sphinx.conf`).
 4. Generate indexes for the posts that you already collected (if you haven't run any scrape yet, you can do this later). Generating indexes means Sphinx will create fast lookup tables so words can be searched quickly. In your command line interface, navigate to the `bin` directory of your Sphinx installation and run the command `indexer.exe --all`. This should generate the indexes.
 5. Finally, before executing any searches, make sure Sphinx is active by running `searchd.exe` in your command line interface (once again within the `bin` folder).
+
+On Windows, you might encounter the error `The code execution cannot proceed because ssleay32.dll was not found` ([see also this page](https://www.sqlshack.com/getting-started-with-sphinx-search-engine/)). This can be solved by downloading Sphinx version 3.1.1. and copy-pasting the following files from the 3.1.1. `bin` directory to your 3.3.1 `bin` directory:
+- libeay32.dll
+- msvcr120.dll
+- ssleay32.dll
