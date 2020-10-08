@@ -113,7 +113,7 @@ the database and create datasets.
 acquire data from third parties are enabled, and these should work out-of-the-box.
 Others may be enabled on demand. Notably, the `fourchan` data source allows 
 interfacing with a locally stored 4chan archive that [can be searched with the
-Sphinx full-text search engine](digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources).
+Sphinx full-text search engine](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources).
 
 Data sources may be enabled by adding them to the `DATASOURCES` configuration
 variable in `config.py`. Refer to the data sources' own `README.md`s for more
