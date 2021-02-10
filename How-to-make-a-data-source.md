@@ -39,9 +39,13 @@ from backend.lib.helpers import init_datasource
 ## Search workers
 The search worker is run when a dataset is created by someone, and collects the data for that dataset (i.e. the posts from the platform matching the given dataset parameters), writing it to the dataset result file. It is contained in an arbitrarily named Python file in the data source root (we recommend `search_[datasource].py`). The file should define a class that extends `backend.abstract.search.Search`. This class should define the following attributes and methods:
 
+### Attributes
+
 * `str type`: Identifier used by the scheduler to know what code to run for jobs for this data source. Should be `[datasource-id]-search`, `datasource-id` being equal to the ID defined in `__init__.py`.
 * `str extension`: Optional. The extension (format) of the output data file. If omitted, `csv` is assumed; the other format currently supported is `ndjson`. Using any other extension will result in a `NotImplementedError` being raised.
 * `int max_workers`: Optional, default 1. The amount of search workers that may run in parallel for this data source. Usually, you want to keep this at 1, unless you are confident your server can handle multiple parallel workers of this type.
+
+### Methods
 
 * `validate_query(dict query, Request request, User user) -> dict`: Called statically by the web tool whenever a new dataset is created by someone. `query` contains the form fields as set in the web interface; this method should return a sanitised version of that query, containing only fields and values relevant to this search worker. On invalid input, a `backend.lib.exceptions.QueryParametersException` should be raised which will prompt the one creating the dataset to change their input and resubmit.
 * `get_search_mode(self, dict query) -> str`: Optional. Should return `simple` or `complex`, determining what method will be called to actually retrieve data for a query. The `query` parameter is equivalent to the return value of `validate_query()`. By default, returns `complex` if `query` contains either `body_match` or `subject_match` parameters.
