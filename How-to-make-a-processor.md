@@ -44,7 +44,7 @@ Processor settings and metadata is stored as a class property. The following pro
 * `category` (string) - A category for this processor, used in the 4CAT web interface to group processors thematically. Displayed as-is in the web interface.
 * `title` (string) - Processor title, displayed as-is in the web interface.
 * `description` (string) - Description, displayed in the web interface. Markdown in the description will be parsed.
-* `extension` (string) - Extension for files produced by this processor, e.g. `csv` or `json`.
+* `extension` (string) - Extension for files produced by this processor, e.g. `csv` or `ndjson`.
 * `input` (string) - Simple schema for the input files required by this processor, in the format `type[:fields]`. For example, `csv:column1,column2` means the processor requires a CSV file with at least the columns `column1` and `column2` as input. The field definition is optional, i.e. just `csv` is also valid.
 * `output` (string) - Simple schema for the files produced by this processor.
 * `option` (dictionary) - A dictionary of configurable parameters for this processor. See the section on 'processor options' for more details.
@@ -55,10 +55,11 @@ The full API available to processors is as follows. All of these are members of 
 
 ## Methods
 * `process() -> void`: This method should contain the processor's logic. Other methods may be defined, but this one will be called when an analysis with this processor is queued.
-* `iterate_csv_items(pathlib.Path source_file) -> Generator`: This yields one row of the provided CSV file per call and raises a `ProcessorInterruptedException` if the processor has been interrupted while iterating.
+* `iterate_items(pathlib.Path source_file) -> Generator`: This yields one item from the dataset's data file per call and raises a `ProcessorInterruptedException` if the processor has been interrupted while iterating. Can be used on datasets that are CSV or NDJSON files. If the `map_item()` method (see below) is defined, the result of that method called with the item as an argument will be yielded instead.
 * `iterate_archive_contents(Path source_file) -> Generator`: This yields `Path` objects for each file in the given archive. Files are temporarily uncompressed so they can be worked with, and then the temporary file is deleted afterwards.
 * `write_csv_items_and_finish(list data) -> void`: Writes a list of dictionaries as a CSV as the result of this processor, and finishes processing. Raises a `ProcessorInterruptedException` if the processor has been interrupted while writing.
 * `write_archive_and_finish(list|Path files) -> void`: Compresses all files in list `files`, or all files in folder `files`, into a zip archive and saves that as the dataset result. Files are deleted after adding them, and if `files` is a folder the folder is deleted too. Useful when processor output cannot be conveniently saved into one file.
+* `map_item(item) -> dict`: Optional. If defined, any item yielded by `iterate_items()` (see above) will be passed through this method first, and the result of this method will be passed instead. This is especially useful for datasets that are stored as NDJSON, as items may be stored as nested objects with arbitrary depth in that format, and `map_item()` can be used to reduce them to 'flat' dictionaries before processing.
 
 ## Properties
 * `dataset` (`DataSet`): The dataset produced by this processor
