@@ -5,7 +5,6 @@
 
 ## Suggestions
 - Make queries private(?)
-- Killing postprocessors
 - Give datasets a name?
 - Clicking anywhere on the results page entries should take you to its postprocessors
 - Highlight colour in header shoudl change
