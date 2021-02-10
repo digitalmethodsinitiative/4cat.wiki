@@ -10,7 +10,7 @@ Data sources are defined as an arbitrarily-named folder in the `datasources` fol
 
 A data source will at least contain the following:
 * An `__init__.py` containing data source metadata and initialisation code
-* A *search worker*, which can collect data according to provided parameters and format it as a CSV file that 4CAT can work with.
+* A *search worker*, which can collect data according to provided parameters and format it as a CSV or NDJSON file that 4CAT can work with.
 * A *web tool interface*, which will be loaded as part of the 'Create dataset' page to allow someone to set data source-specific parameters before creating a dataset with the search worker.
 
 It may contain additional components:
@@ -40,11 +40,12 @@ from backend.lib.helpers import init_datasource
 The search worker is run when a dataset is created by someone, and collects the data for that dataset (i.e. the posts from the platform matching the given dataset parameters), writing it to the dataset result file. It is contained in an arbitrarily named Python file in the data source root (we recommend `search_[datasource].py`). The file should define a class that extends `backend.abstract.search.Search`. This class should define the following attributes and methods:
 
 * `str type`: Identifier used by the scheduler to know what code to run for jobs for this data source. Should be `[datasource-id]-search`, `datasource-id` being equal to the ID defined in `__init__.py`.
+* `str extension`: Optional. The extension (format) of the output data file. If omitted, `csv` is assumed; the other format currently supported is `ndjson`. Using any other extension will result in a `NotImplementedError` being raised.
 * `int max_workers`: Optional, default 1. The amount of search workers that may run in parallel for this data source. Usually, you want to keep this at 1, unless you are confident your server can handle multiple parallel workers of this type.
 
 * `validate_query(dict query, Request request, User user) -> dict`: Called statically by the web tool whenever a new dataset is created by someone. `query` contains the form fields as set in the web interface; this method should return a sanitised version of that query, containing only fields and values relevant to this search worker. On invalid input, a `backend.lib.exceptions.QueryParametersException` should be raised which will prompt the one creating the dataset to change their input and resubmit.
 * `get_search_mode(self, dict query) -> str`: Optional. Should return `simple` or `complex`, determining what method will be called to actually retrieve data for a query. The `query` parameter is equivalent to the return value of `validate_query()`. By default, returns `complex` if `query` contains either `body_match` or `subject_match` parameters.
-* `get_posts_simple(self, dict query) -> list`: Takes a set of `query` parameters (equivalent to the return value of `validate_query()` and uses that to retrieve a list of items. The method should return a list of dictionaries, each dictionary being a field -> value map where each field corresponds to a column in the final csv file for the dataset.
+* `get_posts_simple(self, dict query) -> list`: Takes a set of `query` parameters (equivalent to the return value of `validate_query()` and uses that to retrieve a list of items. The method should return a list of dictionaries, each dictionary being a field -> value map where each field corresponds to a column in the final csv file for the dataset. Alternatively, if the output format for the search worker is set to `ndjson`, items can be objects of arbitrary structure as long as they can be serialised as JSON.
 * `get_post_complex(self, dict query) -> list`: Equivalent to `get_posts_simple()`, but will be called if `get_search_mode()` returns `complex`.
 * `after_search(self, list posts) -> list`: Optional. If defined, this will be called after all posts have been retrieved with the methods listed above and, if appropriate, any sampling or such. This method should return a list of posts, like `get_posts_*`. You can use it to e.g. perform additional post filtering or processing should your data source require it.
 
