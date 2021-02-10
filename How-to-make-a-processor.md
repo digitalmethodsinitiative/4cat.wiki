@@ -113,3 +113,5 @@ Next to these type-specific option properties, the following properties may be s
 * `help`: The label for the option as displayed in the web interface (required)
 * `default`: The default value for this option (required)
 * `tooltip`: Further information on the option may be added through a tooltip which can be displayed through a tooltip anchor displayed next to the option in the interface (option).
+
+By default, processor parameters will be shown in the web tool interface. Parameters starting with `api_` will not be shown in the interface, so you can use this to hide sensitive information, e.g. API keys. Note that the parameter is still stored elsewhere as plain text and you should not rely on this alone to ensure the security of any data therein.
