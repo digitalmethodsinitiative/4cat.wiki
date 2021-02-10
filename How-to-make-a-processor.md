@@ -2,7 +2,11 @@
 
 4CAT is a modular tool. Its modules come in two varietes: data sources and processors. This article covers the latter.
 
-Processors are bits of code that produce a dataset. Typically, their input is another dataset. As such they can be used to analyse data; for example, a processor can take a csv file containing posts as input, count how many posts occur per month, and produce another csv file with the amount of posts per month (one month per row) as output.
+Processors are bits of code that produce a dataset. Typically, their input is another dataset. As such they can be used to analyse data; for example, a processor can take a csv file containing posts as input, count how many posts occur per month, and produce another csv file with the amount of posts per month (one month per row) as output. Processors always produce the following things:
+
+* A set of metadata for the Dataset the processor will produce. This is stored in 4CAT's PostgreSQL database. The record for the database is created when the processor's job is first queued, and updated by the processor.
+* A result file, which may have an arbitrary format. This file contains whatever the processor produces, e.g. a list of frequencies, an image wall or a zip archive containing word embedding models.
+* A log file, with the same file name as the result file but with a '.log' extension. This documents any output from the processor while it was producing the result file.
 
 4CAT has an API that can do most of the scaffolding around this for you so processors can be quite lightweight and mostly focus on the analysis while 4CAT's back-end takes care of the scheduling, determining where the output should go, et cetera.
 
@@ -67,8 +71,8 @@ The full API available to processors is as follows. All of these are members of 
   * `dataset.get_result_path() -> pathlib.Path`: Returns a `Path` object referencing the location the processor result should be saved to.
   * `dataset.update_status(bool is_final=False) -> void`: Updates the dataset status. This can be used to indicate processor progress to the user through the web interface. Note that this updates the database, which is relatively expensive, and you should not call it too often (for example, not every iteration of a loop, but only every 500 iterations). If `is_final` is set, subsequent calls to this method have no effect.
   * `dataset.get_staging_area() -> pathlib.Path`: Returns a `Path` object referencing a newly created folder that can be used as a staging area; files can be stored here while the processor is active. After the processor finishes, files here may be deleted and cannot be relied on. You should nevertheless take care of this within the processor, and delete the path (e.g. with `shutil.rmtree()`) after it is no longer needed, or use the `processor.write_archive_and_finish()` method with the staging area Path as an argument, which will also delete it.
-* `source_file` (`pathlib.Path`): The file to be processed as input
-* `parent` (`DataSet`): The dataset used as input by this processor
+* `parent` (`DataSet`): The Dataset used as input by this processor
+* `source_file` (`pathlib.Path`): The file to be processed as input, i.e. the data file corresponding to the `parent` Dataset
 * `parameters` (`dict`): Options set by the user for this processor
 
 # Processor options
