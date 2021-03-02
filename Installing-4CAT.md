@@ -47,12 +47,14 @@ This should take care of installing the required third-party libraries. Note tha
 you may be asked to install some other dependencies. For instance, on Windows the
 `pyahocorasick` library needs to [Microsoft Visual C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) to be installed.
 
-One other dependency cannot be installed through requirements.txt: the web interface
-uses the Font Awesome icon library, which is a commercial product that cannot be
-included (it has a free version however, though its license also prevents inclusion).
+Two other dependencies cannot be installed through requirements.txt:
+- The web interface uses the Font Awesome icon library, which is a commercial product
+that cannot be included (it has a free version however, though its license also prevents inclusion).
 You should get a [copy of Font Awesome](https://fontawesome.com/download) and unpack
 it into `/webtool/static/fontawesome`. The web interface is mostly useable without the 
 icons, but may look odd in a few places.
+- The sigma.js network module requires [sigma.js version 1.2.1](https://github.com/jacomyal/sigma.js/releases/).
+Just extract the`/sigma.js-1.2.1` folder from the zip to the `webtool/static/js` directory of your 4CAT instance.
 
 Next, you should make sure a database is available for 4CAT. 4CAT requires a
 PostgreSQL database to store dataset metadata, the job queue and other assorted
