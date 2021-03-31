@@ -83,7 +83,7 @@ python3 4cat-daemon.py start
 Other valid arguments are `stop`, `restart` and `status`. Note that if you
 change any configuration options, you will need to `restart` the daemon for the
 changes to take effect. For development/testing it may be helpful to run 
-4cat-daemon.py interactively with the -i switch (i.e., python3 4cat-daemon.py -i start).
+4cat-daemon.py interactively with the -i switch (i.e., `python3 4cat-daemon.py -i start`).
 This will log output to the terminal as well.
 
 **Note:** The 4CAT was made to run on a UNIX-like system and the above will not 
