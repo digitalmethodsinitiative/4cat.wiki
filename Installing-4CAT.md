@@ -42,6 +42,7 @@ Next, install the dependencies. While in the 4CAT root folder, run:
 ```
 pip3 install -r requirements.txt
 ```
+Note: `pg_config` is required and may need to be installed. [For example, on Ubuntu you would need `apt-get install libpq-devel`.](https://stackoverflow.com/a/12037133)
 
 This should take care of installing the required third-party libraries. Note that
 you may be asked to install some other dependencies. For instance, on Windows the
