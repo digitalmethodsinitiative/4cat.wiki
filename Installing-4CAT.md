@@ -1,26 +1,34 @@
 # Install and run 4CAT
 
-You can create your own 4CAT instance! While a user-friendly install script
-is still on the todo list, the instructions below should help you setting up
-your own instance of the tool.
+You can install 4CAT on your local machine or a server. This can be useful if you want to capture data from various online platforms, or analyse data you've captured previously. This page describes how you can install 4CAT and run it.
 
-## Overview
-4CAT has two components, the backend and the web tool. These share some bits
-of code and a configuration file but apart from that they run independently.
-Communication between the two happens via a PostgreSQL database.
+## Install 4CAT via Docker
+The recommended method is to use [Docker](https://www.docker.com/).
 
-## Installation
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop), and start it. Note that on Windows, you may need to ensure that WSL (Windows Subsystem for Linux) integration is enabled in Docker. You can find this in the Docker setting in Settings -> Resources-> WSL Integration -> Enable integration with required distros.
+3. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it somewhere.
+4. In a terminal, navigate to the folder in which you just installed 4CAT
+5. Optionally, if you know what you are doing, you can copy `config.py-example` to `config.py` and edit 4CAT's configuration before building it. The default configuration will be sufficient in most cases.
+6. Run the command `docker-compose up`
+7. If this is the first time you're starting the Docker container, it will take a while for all components to be built. Keep an eye on the output: the login data for the 4CAT interface will be displayed here.
+8. Once this is done, you can access the 4CAT interface via `http://localhost:5000`.
+
+## Install 4CAT manually
+
+If you cannot or don't want to use Docker, you can run 4CAT directly from the
+code rather than via Docker. This requires more set-up and the manual 
+installation of various dependencies, but can be useful if you want to develop
+data sources or processors for 4CAT.
+
 ### Requirements
 It is recommended that you run 4CAT on a UNIX-like system (e.g. Linux or
-MacOS). 4CAT further requires Python 3.7 (lower versions may work but are not
-supported) and PostgreSQL 9.5. For Windows, we recommend installing Python via
-[Anaconda](https://www.anaconda.com/).
+MacOS). It will also run under Windows, but the instructions below are 
+written with a UNIX-like in mind. 4CAT further requires 
+[Python](https://www.python.org/downloads/) 3.8 and 
+[PostgreSQL](https://www.postgresql.org/download/) 9.5. Lower versions of 
+either may work, but are not officially supported.
 
-Hardware-wise, it is recommended that you store both the database on a 
-reasonably fast SSD disk. Furthermore, it is recommended that your server is 
-configured with at least 8GB of RAM (but more is better).
-
-### Instructions
+### Installation
 Clone the repository somewhere:
 
 ```
@@ -37,25 +45,36 @@ cp config.py-example config.py
 nano config.py
 ```
 
-Next, install the dependencies. While in the 4CAT root folder, run:
+Next, install the dependencies. On Linux systems that use `apt`, the following 
+should suffice:
+
+```
+apt install python3-pip libpq-dev python3-dev postgresql-server-dev-all unzip postgresql-client
+```
+
+Adapt these to your own package manager (e.g. `yum` or `brew`) as necessary. 
+Then, while in the 4CAT root folder, install the required Python packages:
 
 ```
 pip3 install -r requirements.txt
 ```
-Note: `pg_config` is required and may need to be installed. [For example, on Ubuntu you would need `apt-get install libpq-devel`.](https://stackoverflow.com/a/12037133)
 
-This should take care of installing the required third-party libraries. Note that
-you may be asked to install some other dependencies. For instance, on Windows the
-`pyahocorasick` library needs to [Microsoft Visual C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) to be installed.
+Some of the dependencies may have their own dependencies. For instance, on 
+Windows the `pyahocorasick` library needs to [Microsoft Visual C++ Build 
+Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) to be installed.
+If you encounter similar issues, please file an 
+[issue](https://github.com/digitalmethodsinitiative/4cat/issues)!
 
-Two other dependencies cannot be installed through requirements.txt:
+Two other dependencies cannot be installed directly:
 - The web interface uses the Font Awesome icon library, which is a commercial product
-that cannot be included (it has a free version however, though its license also prevents inclusion).
-You should get a [copy of Font Awesome](https://fontawesome.com/download) and unpack
-it into `/webtool/static/fontawesome`. The web interface is mostly useable without the 
-icons, but may look odd in a few places.
-- The sigma.js network module requires [sigma.js version 1.2.1](https://github.com/jacomyal/sigma.js/releases/).
-Just extract the`/sigma.js-1.2.1` folder from the zip to the `webtool/static/js` directory of your 4CAT instance.
+  that cannot be included. You can get a [copy of the free version of Font 
+  Awesome](https://fontawesome.com/download) and unpack it into 
+  `/webtool/static/fontawesome`. The web interface is mostly useable without the 
+  icons, but may look odd in a few places.
+- The sigma.js network module requires [sigma.js version 
+  1.2.1](https://github.com/jacomyal/sigma.js/releases/). Just extract the
+  `/sigma.js-1.2.1` folder from the zip to the `webtool/static/js` directory of your 
+  4CAT instance.
 
 Next, you should make sure a database is available for 4CAT. 4CAT requires a
 PostgreSQL database to store dataset metadata, the job queue and other assorted
@@ -70,9 +89,15 @@ psql --user=[username] --dbname=[database name] < backend/database.sql
 Replace `[username]` and `[database name]` with the relevant values. You may be
 prompted for a password.
 
-You can now run 4CAT.
+Finally, to make sure everything is in working order, run the following command
+and follow the instructions:
 
-## Running 4CAT
+```
+python3 helper-scripts/migrate.py
+```
+
+You can now run 4CAT!
+
 ### Running the backend
 The backend is run as a daemon that can be started and stopped using the
 included `4cat-daemon.py` script:
@@ -87,10 +112,9 @@ changes to take effect. For development/testing it may be helpful to run
 4cat-daemon.py interactively with the -i switch (i.e., `python3 4cat-daemon.py -i start`).
 This will log output to the terminal as well.
 
-**Note:** The 4CAT was made to run on a UNIX-like system and the above will not 
-work on Windows. Instead, running 4cat-daemon.py on Windows will start the 
-4CAT backend in the terminal window, regardless of the argument given. The 
-backend can then be quit by entering `q`, followed by `enter`.
+**Note:** The 4CAT daemon was made to run on a UNIX-like system and the above will not 
+work on Windows. On Windows, the 4CAT daemon will always run interactively, and can
+be quit by entering 'q' and pressing Enter.
 
 4CAT logs to `4cat.log` in the root folder by default.
 
@@ -112,23 +136,3 @@ flask run
 With the default configuration, you can now navigate to 
 `http://localhost:5000` where you'll find the web tool that allows you to query
 the database and create datasets.
-
-## Acquiring data
-4CAT requires one or more data sources to function. By default, all data sources that
-acquire data from third parties are enabled, and these should work out-of-the-box.
-Others may be enabled on demand. Notably, the `fourchan` data source allows 
-interfacing with a locally stored 4chan archive that [can be searched with the
-Sphinx full-text search engine](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources).
-
-Data sources may be enabled by adding them to the `DATASOURCES` configuration
-variable in `config.py`. Refer to the data sources' own `README.md`s for more
-information on how to configure individual data sources. If you add or make changes
-to a data source but they don't show up, you can delete the file `module_cache.pb`
-file in the `backend` folder to start fresh.
-
-## Separating the backend and web tool
-While by default the web tool and backend run on the same server, you could set
-things up so that they run on separate servers instead. Simply only start the 
-backend on one server, and the frontend on the other. If you configure the
-front end to connect to the database on another server (or vice versa), the 
-backend and front end will be able to communicate.
