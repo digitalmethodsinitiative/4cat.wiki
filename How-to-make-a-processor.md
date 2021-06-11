@@ -106,17 +106,34 @@ This would, in the web interface, show these two options to a user. The value se
         height = self.parameters.get("graph-height", self.options["graph-height"]["default"])
 ```
 
-Currently, four types of options are available:
+Currently, the following types of options are available:
 
+* `OPTION_INFO`, shown as a paragraph of text, using the `help` value as content. May contain Markdown.
+* `OPTION_DIVIDER`, purely visual, shows a horizontal separator in the interface
 * `OPTION_TEXT`, shown as a simple text field. Optionally, `min` and `max` may be set for this option to parse the value as a (clamped) integer.
+* `OPTION_TEXT_LARGE`, identical to OPTION_TEXT, but shows a larger input field
 * `OPTION_TOGGLE`, a checkbox. Will be either `true` or `false`.
 * `OPTION_CHOICE`, a select box. Select options are to be provided via `options` in the option definition, containing a dictionary with possible values as keys and labels for those values as values.
 * `OPTION_MULTI`, a list of several checkboxes. Requires an `options` value like `OPTION_CHOICE`, but the parsed value of the option will be a list of selected values rather than a single value.
+* `OPTION_DATE`, a date selector, which will be stored as a Unix timestamp
+* `OPTION_DATERANGE`, a selector for a start and end date, stored as a tuple of two Unix timestamps.
+* `OPTION_FILE`, a file upload element. To access and properly store/delete uploaded files later, use the `request.files` variable in `validate_query()` or `after_create()` methods of the processor.
 
-Next to these type-specific option properties, the following properties may be set for all options:
+Next to type-specific option properties, the following properties may (and in some cases should) be set for all options:
 
 * `help`: The label for the option as displayed in the web interface (required)
 * `default`: The default value for this option (required)
-* `tooltip`: Further information on the option may be added through a tooltip which can be displayed through a tooltip anchor displayed next to the option in the interface (option).
+* `tooltip`: Further information on the option may be added through a tooltip which can be displayed through a tooltip anchor displayed next to the option in the interface (optional).
+* `sensitive`: If set, the property value is deleted from the 4CAT database after the processor has started, and will never be shown in the web interface. To be used for e.g. API keys that should not be shared (optional).
+* `requires`: If set, the option will only be available to users whose `userdata` field contains the value of this setting as a key. Can be used to e.g. limit options for non-privileged users (optional).
 
-The values set for these options will be stored in the metadata of the created Dataset, and can be retrieved with `Dataset.parameters`. By default, dataset parameters will be shown in the web tool interface. Parameters starting with `api_` will not be shown in the interface, so you can use this to hide sensitive information, e.g. API keys. Note that the parameter is still stored elsewhere as plain text and you should not rely on this alone to ensure the security of any data therein.
+The values set for these options will be stored in the metadata of the created Dataset, and can be retrieved with `Dataset.parameters`. In some cases, it may be necessary to dynamically change the available options depending on the dataset the processor is to be run on. For example, maybe a processor retrieves data from an API, and whether the subsequent processor only works if a specific type of API key was used. In those cases, you can use the `get_options()` class method:
+
+```
+    @classmethod
+    def get_options(cls, dataset):
+        default_options = cls.options
+        if dataset.parameters.get("api_level") == "basic":
+            del default_options["advanced_option"]
+        return default_options
+```
