@@ -18,11 +18,11 @@ In order to deploy 4CAT and allow external access, you will need to modify the F
 
 Modify SERVER_NAME, HOSTNAME_WHITELIST, and HOSTNAME_WHITELIST_API to include your domain/IP address.
 ```
-SERVER_NAME = "4cat.oilab.nl:5000" # You could also use an IP Address
+SERVER_NAME = "4cat.oilab.nl:5000" # You could also use your server's IP address
 HOSTNAME_WHITELIST = ["*.oilab.nl"]
 HOSTNAME_WHITELIST_API = ["*.oilab.nl"]
 
-# This example allow you to navigate to http://4cat.oilab.nl:5000 and access your version of 4CAT
+# This example would allow you to navigate to http://4cat.oilab.nl:5000 and access your version of 4CAT
 ```
 
 ## Install 4CAT manually
