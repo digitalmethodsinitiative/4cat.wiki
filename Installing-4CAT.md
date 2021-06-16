@@ -13,6 +13,18 @@ The recommended method is to use [Docker](https://www.docker.com/).
 7. If this is the first time you're starting the Docker container, it will take a while for all components to be built. Keep an eye on the output: the login data for the 4CAT interface will be displayed here.
 8. Once this is done, you can access the 4CAT interface via `http://localhost:5000`.
 
+### Install 4CAT via Docker onto a server
+In order to deploy 4CAT and allow external access, you will need to modify the FlaskConfig class in the config.py-example file (Step 4 above).
+
+Modify SERVER_NAME, HOSTNAME_WHITELIST, and HOSTNAME_WHITELIST_API to include your domain/IP address.
+```
+SERVER_NAME = "4cat.oilab.nl:5000" # You could also use an IP Address
+HOSTNAME_WHITELIST = ["*.oilab.nl"]
+HOSTNAME_WHITELIST_API = ["*.oilab.nl"]
+
+# This example allow you to navigate to http://4cat.oilab.nl:5000 and access your version of 4CAT
+```
+
 ## Install 4CAT manually
 
 If you cannot or don't want to use Docker, you can run 4CAT directly from the
