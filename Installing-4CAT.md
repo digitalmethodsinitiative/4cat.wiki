@@ -11,18 +11,20 @@ The recommended method is to use [Docker](https://www.docker.com/).
 5. Optionally, if you know what you are doing, you can copy `config.py-example` to `config.py` and edit 4CAT's configuration before building it. The default configuration will be sufficient in most cases.
 6. Run the command `docker-compose up`
 7. If this is the first time you're starting the Docker container, it will take a while for all components to be built. Keep an eye on the output: the login data for the 4CAT interface will be displayed here.
-8. Once this is done, you can access the 4CAT interface via `http://localhost:5000`.
+8. Once this is done, you can access the 4CAT interface via `http://localhost:80`.
+
+Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses.
 
 ### Install 4CAT via Docker onto a server
-In order to deploy 4CAT and allow external access, you will need to modify the FlaskConfig class in the config.py-example file (Step 4 above).
+With Docker, 4CAT is set to host itself on localhost:80 by default. This can be modified in the `.env` file located in the main directory. If you would like to make 4CAT externally accessible, it is necessary to change `SERVER_NAME` to your domain or IP address. This will add it to the whitelists in config.py-example file. You could also redirect to 4CAT via another service such as Apache or Nginx.
 
-Modify SERVER_NAME, HOSTNAME_WHITELIST, and HOSTNAME_WHITELIST_API to include your domain/IP address.
 ```
-SERVER_NAME = "4cat.oilab.nl:5000" # You could also use your server's IP address
-HOSTNAME_WHITELIST = ["*.oilab.nl"]
-HOSTNAME_WHITELIST_API = ["*.oilab.nl"]
+# Modify SERVER_NAME and/or PUBLIC_PORT to make 4CAT available externally
 
-# This example would allow you to navigate to http://4cat.oilab.nl:5000 and access your version of 4CAT
+SERVER_NAME = "4cat.oilab.nl" # You could also use your server's IP address
+PUBLIC_PORT = 80
+
+# This example would allow you to navigate to http://4cat.oilab.nl (or http://4cat.oilab.nl:80) and access your version of 4CAT
 ```
 
 ## Install 4CAT manually
