@@ -11,9 +11,9 @@ Please note that at this time, scraping 4chan, 8chan, and 8kun require Sphinx wh
 | Telegram | yes | yes | [yes](https://my.telegram.org/auth?to=apps) |
 | Twitter APIv2 | yes | yes | [yes](https://developer.twitter.com/en/docs/apps/overview) |
 | Tumblr | yes | yes | [yes + add to config.py](https://www.tumblr.com/docs/en/api/v2#what-you-need) |
-| 4chan | no | yes |  |
-| 8chan | no | yes |  |
-| 8kun | no | yes |  |
+| 4chan | no | yes | no |
+| 8chan | no | yes | no |
+| 8kun | no | yes | no |
 
 ## Install 4CAT via Docker
 The recommended method is to use [Docker](https://www.docker.com/).
