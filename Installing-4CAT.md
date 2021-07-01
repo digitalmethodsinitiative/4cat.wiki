@@ -37,7 +37,7 @@ With Docker, 4CAT is set to host itself on localhost:80 by default. This can be 
 SERVER_NAME = 4cat.oilab.nl # You could also use your server's IP address
 PUBLIC_PORT = 80
 
-# This example would allow you to navigate to http://4cat.oilab.nl (or http://4cat.oilab.nl:80) and access your version of 4CAT
+# This example would allow you to navigate to http://4cat.example.com (or http://4cat.example.com:80) and access your version of 4CAT
 ```
 
 ## Install 4CAT manually
