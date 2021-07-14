@@ -11,7 +11,9 @@ Installing and running Sphinx:
 
 [See the Sphinx docs for more information](http://sphinxsearch.com/docs/sphinx3.html#getting-started-on-linux-and-macos).
 
-On Windows, you might encounter the error `The code execution cannot proceed because ssleay32.dll was not found` ([see also this page](https://www.sqlshack.com/getting-started-with-sphinx-search-engine/)). This can be solved by downloading Sphinx version 3.1.1. and copy-pasting the following files from the 3.1.1. `bin` directory to your 3.3.1 `bin` directory:
-- libeay32.dll
-- msvcr120.dll
-- ssleay32.dll
+# Known Issues
+- On Windows, you might encounter the error `The code execution cannot proceed because ssleay32.dll was not found` ([see also this page](https://www.sqlshack.com/getting-started-with-sphinx-search-engine/)). This can be solved by downloading Sphinx version 3.1.1. and copy-pasting the following files from the 3.1.1. `bin` directory to your 3.3.1 `bin` directory:
+ - libeay32.dll
+ - msvcr120.dll
+ - ssleay32.dll
+- On Linux, you might run into permission issues. Make sure to execute the scripts with the right user.
