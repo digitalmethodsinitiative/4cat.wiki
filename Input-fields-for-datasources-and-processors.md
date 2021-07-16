@@ -31,11 +31,11 @@ This will show the following input field:
 The general options for the `options` dictionary include:
 - `type`: The type of processor (explained below):
   - `OPTION_TEXT`
+  - `OPTION_TEXT_LARGE`
+  - `OPTION_CHOICE`
   - `OPTION_MULTI`
   - `OPTION_MULTI_SELECT`
   - `OPTION_INFO`
-  - `OPTION_TEXT_LARGE`
-  - `OPTION_DATE`
   - `OPTION_DATERANGE`
   - `OPTION_DIVIDER`
   - `OPTION_FILE`
@@ -68,6 +68,22 @@ The same as `OPTION_TEXT`, but with a larger `textarea`.
 }
 ```
 ![Large text input field for 4CAT](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/screenshot-input7.png)
+
+### OPTION CHOICE
+An input field for a simple dropdown. Create an `options` dictionary to list the options. Example:
+```
+"sample-choice-input": {
+	"type": UserInput.OPTION_CHOICE,
+	"help": "A sample choice input.",
+	"tooltip": "This text will show when hovering over the question mark.",
+	"options": {
+		"option1": "option1",
+		"option2": "option2",
+		"option3": "option3",
+	} 
+}
+```
+![Choice input field for 4CAT](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/screenshot-input10.png)
 
 ### OPTION_MULTI
 An input field for multiple checkmarks. Create an `options` dictionary to list the options. Example:
