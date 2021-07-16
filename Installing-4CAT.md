@@ -92,17 +92,6 @@ Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) to be install
 If you encounter similar issues, please file an 
 [issue](https://github.com/digitalmethodsinitiative/4cat/issues)!
 
-Two other dependencies cannot be installed directly:
-- The web interface uses the Font Awesome icon library, which is a commercial product
-  that cannot be included. You can get a [copy of the free version of Font 
-  Awesome](https://fontawesome.com/download) and unpack it into 
-  `/webtool/static/fontawesome`. The web interface is mostly useable without the 
-  icons, but may look odd in a few places.
-- The sigma.js network module requires [sigma.js version 
-  1.2.1](https://github.com/jacomyal/sigma.js/releases/). Just extract the
-  `/sigma.js-1.2.1` folder from the zip to the `webtool/static/js` directory of your 
-  4CAT instance.
-
 Next, you should make sure a database is available for 4CAT. 4CAT requires a
 PostgreSQL database to store dataset metadata, the job queue and other assorted
 data. You should create the database yourself, and add the database login 
