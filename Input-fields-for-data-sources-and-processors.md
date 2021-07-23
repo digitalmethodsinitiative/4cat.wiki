@@ -1,4 +1,4 @@
-4CAT offers a range of input options you can use when configuring a datasource or processor. Here we outline how to use these.
+4CAT offers a range of input fields you can use when configuring a data source or processor. Here we outline how to use these.
 
 ## Adding an input field
 The input fields should be inserted in with an `options` dictionary in the class definition of your datasource or processor. Make sure to import the UserInput script:
@@ -18,7 +18,7 @@ class SuperCoolProcessor(BasicProcessor):
     options = {
 		"sample-input": {
 			"type": UserInput.OPTION_TEXT,
-			"default": "",
+			"default": "all",
 			"help": "A sample text input",
 			"tooltip": "This text will show when hovering over the question mark."
 		}
@@ -32,20 +32,47 @@ This will show the following input field:
 <p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input1.png"></p>
 </kbd>
 
+The value set for these options, when running the processor, may then be accessed as follows:
+
+```
+    def process():
+        input_text = self.parameters.get("sample-input")
+        input_text = self.parameters.get("sample-input", self.options["sample-input"]["default"]) # Will return "all"
+```
+
+The values set for these options will be stored in the metadata of the created dataset and can be retrieved with `Dataset.parameters`. In some cases, it may be necessary to dynamically change the available values when running a query or a processor. For example, maybe a processor retrieves data from an API, and whether the subsequent processor works depends if a specific type of API key was used. In those cases, you can use the `get_options()` class method:
+
+```
+    @classmethod
+    def get_options(cls, dataset):
+        default_options = cls.options
+        if dataset.parameters.get("api_level") == "basic":
+            del default_options["advanced_option"]
+        return default_options
+```
+
+# Input fields
+Currently, the following types of options are available:
+
+* `OPTION_INFO`, shown as a paragraph of text, using the `help` value as content. May contain Markdown.
+* `OPTION_DIVIDER`, purely visual, shows a horizontal separator in the interface
+* `OPTION_TEXT`, shown as a simple text field. Optionally, `min` and `max` may be set for this option to parse the value as a (clamped) integer.
+* `OPTION_TEXT_LARGE`, identical to OPTION_TEXT, but shows a larger input field
+* `OPTION_TOGGLE`, a checkbox. Will be either `true` or `false`.
+* `OPTION_CHOICE`, a select box. Select options are to be provided via `options` in the option definition, containing a dictionary with possible values as keys and labels for those values as values.
+* `OPTION_MULTI`, a list of several checkboxes. Requires an `options` value like `OPTION_CHOICE`, but the parsed value of the option will be a list of selected values rather than a single value.
+* `OPTION_DATE`, a date selector, which will be stored as a Unix timestamp
+* `OPTION_DATERANGE`, a selector for a start and end date, stored as a tuple of two Unix timestamps.
+* `OPTION_FILE`, a file upload element. To access and properly store/delete uploaded files later, use the `request.files` variable in `validate_query()` or `after_create()` methods of the processor.
+
 The general options for the `options` dictionary include:
-- `type`: The type of processor (explained below):
-  - `OPTION_TEXT`
-  - `OPTION_TEXT_LARGE`
-  - `OPTION_CHOICE`
-  - `OPTION_MULTI`
-  - `OPTION_MULTI_SELECT`
-  - `OPTION_INFO`
-  - `OPTION_DATERANGE`
-  - `OPTION_DIVIDER`
-  - `OPTION_FILE`
-- `default`: The default value if nothing is inserted.
-- `help`: The text to be displayed next to the input field.
-- `tooltip`: Creates a question mark button which will show this text when hovering over it.
+
+* `type`: The type of input field (e.g. `OPTION_MULTI`).
+* `help`: The label for the option as displayed in the web interface (required).
+* `default`: The default value for this option (required, but can be `None` or `""`).
+* `tooltip`: Further information on the option may be added through a tooltip which can be displayed through a tooltip anchor displayed next to the option in the interface (optional).
+* `sensitive`: If set, the property value is deleted from the 4CAT database after the processor has started, and will never be shown in the web interface. To be used for e.g. API keys that should not be shared (optional).
+* `requires`: If set, the option will only be available to users whose `userdata` field contains the value of this setting as a key. Can be used to e.g. limit options for non-privileged users (optional).
 - `min`: The minimum insertable value.
 - `max`: The maximum insertable value.
 
