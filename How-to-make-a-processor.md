@@ -49,7 +49,7 @@ Processor settings and metadata is stored as a class property. The following pro
 * `title` (string) - Processor title, displayed as-is in the web interface.
 * `description` (string) - Description, displayed in the web interface. Markdown in the description will be parsed.
 * `extension` (string) - Extension for files produced by this processor, e.g. `csv` or `ndjson`.
-* `options` (dictionary) - A dictionary of configurable parameters for this processor. See the section on 'processor options' for more details.
+* `options` (dictionary) - A dictionary of configurable input fields for this processor. See the [page on input fields](https://github.com/digitalmethodsinitiative/4cat/wiki/Input-fields-for-datasources-and-processors) for more details.
 * `interrupted` (bool) - `false` by default. This may be set to `true` by 4CAT's scheduler. Once it is `true`, the processor should return as soon as possible, even if processing is not complete yet. If processing has not finished yet, the result so far (if any) should be discarded and the dataset status updated to reflect that it has been interrupted. Since abort procedures are different per processor, this is the processor's responsibility. The simplest way of addressing this is raising a `ProcessorInterruptedException` (found in `backend.lib.exceptions`); this will gracefully stop the processor and clean up so it may be attempted again later.
 * `followups` (list) - Optional. A list of processor type IDs that can be listed in the interface as being possible to run on the result of this processor. This is purely informative to the user - actual compatibility is determined by the `is_compatible_with` method (see below).
 
@@ -75,65 +75,3 @@ The full API available to processors is as follows. All of these are members of 
 * `parent` (`DataSet`): The Dataset used as input by this processor
 * `source_file` (`pathlib.Path`): The file to be processed as input, i.e. the data file corresponding to the `parent` Dataset
 * `parameters` (`dict`): Options set by the user for this processor
-
-# Processor options
-It may be useful to offer a user options through which they can configure a processor, e.g. to set the language to use for text analysis or the resolution of a visualisation. This is possible with the `options` property of the processor class. This option, if set, should be a dictionary, each item having its option identifier as a key and the option definition as a value, e.g.:
-
-```
-from backend.lib.helpers import UserInput
-from backend.abstract.process import BasicProcessor
-
-def SomeProcessor(BasicProcessor):
-    options = {
-        "graph-title": {
-            "type": UserInput.OPTION_TEXT,
-            "default": "Default title"
-        },
-        "graph-height: {
-            "type": UserInput.OPTION_TEXT,
-            "default": 25,
-            "min": 0,
-            "max": 100
-        }
-```
-
-This would, in the web interface, show these two options to a user. The value set for these options, when running the processor, may then be accessed as follows:
-
-```
-    def process():
-        height = self.parameters.get("graph-height", 10)
-        # or, to use the default set before...
-        height = self.parameters.get("graph-height", self.options["graph-height"]["default"])
-```
-
-Currently, the following types of options are available:
-
-* `OPTION_INFO`, shown as a paragraph of text, using the `help` value as content. May contain Markdown.
-* `OPTION_DIVIDER`, purely visual, shows a horizontal separator in the interface
-* `OPTION_TEXT`, shown as a simple text field. Optionally, `min` and `max` may be set for this option to parse the value as a (clamped) integer.
-* `OPTION_TEXT_LARGE`, identical to OPTION_TEXT, but shows a larger input field
-* `OPTION_TOGGLE`, a checkbox. Will be either `true` or `false`.
-* `OPTION_CHOICE`, a select box. Select options are to be provided via `options` in the option definition, containing a dictionary with possible values as keys and labels for those values as values.
-* `OPTION_MULTI`, a list of several checkboxes. Requires an `options` value like `OPTION_CHOICE`, but the parsed value of the option will be a list of selected values rather than a single value.
-* `OPTION_DATE`, a date selector, which will be stored as a Unix timestamp
-* `OPTION_DATERANGE`, a selector for a start and end date, stored as a tuple of two Unix timestamps.
-* `OPTION_FILE`, a file upload element. To access and properly store/delete uploaded files later, use the `request.files` variable in `validate_query()` or `after_create()` methods of the processor.
-
-Next to type-specific option properties, the following properties may (and in some cases should) be set for all options:
-
-* `help`: The label for the option as displayed in the web interface (required)
-* `default`: The default value for this option (required)
-* `tooltip`: Further information on the option may be added through a tooltip which can be displayed through a tooltip anchor displayed next to the option in the interface (optional).
-* `sensitive`: If set, the property value is deleted from the 4CAT database after the processor has started, and will never be shown in the web interface. To be used for e.g. API keys that should not be shared (optional).
-* `requires`: If set, the option will only be available to users whose `userdata` field contains the value of this setting as a key. Can be used to e.g. limit options for non-privileged users (optional).
-
-The values set for these options will be stored in the metadata of the created Dataset, and can be retrieved with `Dataset.parameters`. In some cases, it may be necessary to dynamically change the available options depending on the dataset the processor is to be run on. For example, maybe a processor retrieves data from an API, and whether the subsequent processor only works if a specific type of API key was used. In those cases, you can use the `get_options()` class method:
-
-```
-    @classmethod
-    def get_options(cls, dataset):
-        default_options = cls.options
-        if dataset.parameters.get("api_level") == "basic":
-            del default_options["advanced_option"]
-        return default_options
-```
