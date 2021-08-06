@@ -28,9 +28,7 @@ class SuperCoolProcessor(BasicProcessor):
 ```
 This will show the following input field:
 
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input1.png"></p>
-</kbd>
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input1.jpg"></p>
 
 The value set for these options, when running the processor, may then be accessed as follows:
 
@@ -86,9 +84,9 @@ A simple text input field as shown above. Useful for strings or numbers. Example
 	"tooltip": "This text will show when hovering over the question mark."
 }
 ```
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input2.png"></p>
-</kbd>
+
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input2.jpg"></p>
+
 
 ### OPTION_TEXT_LARGE
 The same as `OPTION_TEXT`, but with a larger `textarea`.
@@ -101,9 +99,7 @@ The same as `OPTION_TEXT`, but with a larger `textarea`.
 }
 ```
 
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input7.png"></p>
-</kbd>
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input7.jpg"></p>
 
 ### OPTION CHOICE
 An input field for a simple dropdown. Create an `options` dictionary to list the options. Example:
@@ -120,9 +116,9 @@ An input field for a simple dropdown. Create an `options` dictionary to list the
 }
 ```
 
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input10.png"></p>
-</kbd>
+
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input10.jpg"></p>
+
 
 ### OPTION_MULTI
 An input field for multiple checkmarks. Create an `options` dictionary to list the options. Example:
@@ -140,9 +136,8 @@ An input field for multiple checkmarks. Create an `options` dictionary to list t
 }
 ```
 
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input3.png"></p>
-</kbd>
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input3.jpg"></p>
+
 
 ### OPTION_MULTI_SELECT
 A scrollable multi-select field. Useful for input fields with a lot of different options. Use an `options` dictionary to list the options. Clicking the checkmarks shows labels below the list. These can be clicked to be deselected.
@@ -166,9 +161,7 @@ A scrollable multi-select field. Useful for input fields with a lot of different
 }
 ```
 
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input4.png"></p>
-</kbd>
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input4.jpg"></p>
 
 ### OPTION_INFO
 Not an input, but can be used to add extra explanation to your processor or dataset.
@@ -191,9 +184,8 @@ An input date for a date range.
 }
 ```
 
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input6.png"></p>
-</kbd>
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input6.jpg"></p>
+
 
 ### OPTION_DIVIDER
 Not an input, but can be used for a horizontal dividing line.
@@ -203,9 +195,8 @@ Not an input, but can be used for a horizontal dividing line.
 }
 ```
 
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input8.png"></p>
-</kbd>
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input8.jpg"></p>
+
 
 ### OPTION_FILE
 A file input field.
@@ -216,6 +207,4 @@ A file input field.
 }
 ```
 
-<kbd>
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input9.png"></p>
-</kbd>
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/screenshot-input9.jpg"></p>
