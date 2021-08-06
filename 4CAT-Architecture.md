@@ -2,6 +2,8 @@
 
 4CAT is a tool built around a set of three objects that capture, process and describe the data. These are high-level concepts that are core to 4CAT's architecture, but also map quite precisely to specific data structures within 4CAT's code. Links to such code are given below.
 
+<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/4CAT-schema.jpg"></p>
+
 ## Data source
 A data source is a collection of files that define a way to consistently get data from a given source in such a way that 4CAT understands it. Data sources define a *search worker* which is a special type of *processor* that has no dataset as input, but produces a dataset as output from an external data source based on the given parameters. For example, the Reddit datasource uses the given parameters to query the Pushshift API and saves the data Pushshift sends in return as a CSV file with a standardised format with the following columns:"
 
