@@ -17,7 +17,7 @@ These columns are provided by all data sources (for some they may be empty) so t
 * [Example](https://github.com/digitalmethodsinitiative/4cat/tree/master/datasources/usenet).
 * [More on how data sources work on a technical level](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source).
 
-## Data sets
+## Datasets
 
 4CAT is, when it comes down to it, a machine for turning one dataset into another. An initial dataset is created from a data source. The dataset in practice consists of a file (the data) and a database record (the metadata). The file is often a CSV file, but some processors also produce other files such as SVGs or zip archives. The metadata provides the 'provenance' of the dataset. Notably, it contains the following information:
 
