@@ -2,6 +2,8 @@ Below is a list of available processors. Depending on when this page was last up
 
 Some of these processors are tried-and-tested, others are more experimental. Always check the code and data if the results seem fishy!
 
+You only find short descriptions here. Make sure to inpect [the code of the processors](https://github.com/digitalmethodsinitiative/4cat/tree/master/processors) if you want to know more - we try our best to add as many comments as possible.
+
 Let us know if you have any processors to add to this list.
 
 
