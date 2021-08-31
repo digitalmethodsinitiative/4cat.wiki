@@ -79,8 +79,14 @@ should suffice:
 apt install python3-pip libpq-dev python3-dev postgresql-server-dev-all unzip postgresql-client
 ```
 
-Adapt these to your own package manager (e.g. `yum` or `brew`) as necessary. 
-Then, while in the 4CAT root folder, install the required Python packages:
+Adapt these to your own package manager (e.g. `yum` or `brew`) as necessary. From 
+here on, we are working within Python, so it is recommended you create a 
+[virtual environment](https://docs.python.org/3/library/venv.html) to install Python 
+packages and run 4CAT in. There are several ways to set up a virtual environment, the 
+link earlier in this paragraph lists the best practices.
+
+Within your virtual environment, while in the 4CAT root folder, install the required 
+Python packages:
 
 ```
 pip3 install -r requirements.txt
