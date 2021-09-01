@@ -1,7 +1,13 @@
-Welcome to the 4CAT wiki! Check the pages on the right.
+Welcome to the 4CAT wiki! 
 
 We try to keep this wiki complete and up-to-date, but certain
 information might be missing or outdated. You can always send
 an email to 4cat [at] oilab.eu with questions.
 
 🐈🐈🐈🐈
+
+* If you want to install 4CAT yourself, check [Installing 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT)
+* If you want to know more about 4CAT's features, check our overview of [available data sources](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources) or [available processors](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-processors)
+* If you want to develop your own 4CAT data sources or processors, check our [developer guide](https://github.com/digitalmethodsinitiative/4cat/wiki/Developer-guide)
+
+Or browse the full list of pages on the right 👉
