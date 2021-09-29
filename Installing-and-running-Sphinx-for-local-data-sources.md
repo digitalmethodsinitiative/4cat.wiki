@@ -46,7 +46,7 @@ docker cp config.py 4cat_frontend:/usr/src/app/config.py
 ```
 
 ## Step 2: create sphinxsearch container
-# https://hub.docker.com/r/macbre/sphinxsearch
+[Docker image here](https://hub.docker.com/r/macbre/sphinxsearch)
 ```
 docker run -it --publish 9306 macbre/sphinxsearch:3.3.1 /bin/sh
 ```
