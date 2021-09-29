@@ -19,3 +19,71 @@ Note: As you add more data from your scrapes, you will need to rerun `indexer` t
  - msvcr120.dll
  - ssleay32.dll
 - On Linux, you might run into permission issues. Make sure to execute the scripts with the right user.
+
+# Sphinx w/ Docker
+Sphinx has been tested to work alongside the Docker setup. Development and testing may be done in the future to incorporate it natively.
+
+## Step 1: set up 4chan, 8chun, and other datasources per individual instructions
+### I.e., set up 4chan database in backend
+```
+docker exec -it 4cat_backend /bin/bash
+cd datasources/fourchan/
+psql --host=db --port=5432 --user=fourcat --dbname=fourcat -f database.sql
+```
+### Also update config.py if not done prior to installation
+```
+# edit config.py
+DATASOURCES = {
+  "4chan": {  # should correspond to PLATFORM in the data source's __init__.py
+            "interval": 60,  # scrape interval for boards
+            "boards": ["pol", "v", "lgbt", "k"],  # boards to scrape (and generally make available)
+            "autoscrape": True,
+            },
+# backend will do scraping
+docker cp config.py 4cat_backend:/usr/src/app/config.py
+# frontend needs to know 4chan is active datasource
+docker cp config.py 4cat_frontend:/usr/src/app/config.py
+```
+
+## Step 2: create sphinxsearch container
+# https://hub.docker.com/r/macbre/sphinxsearch
+```
+docker run -it --publish 9306 macbre/sphinxsearch:3.3.1 /bin/sh
+```
+
+## Step 3: create sphinx.conf
+### Create sphinx.conf file per [above instructions](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources)
+
+## Update sphinx.conf file
+ - change sql_host to 4cat db container name `sql_host = db`
+ - change listen host to 0.0.0.0 (not sure exactly why change is needed TBH)
+ ```
+ listen = 0.0.0.0:9213
+ listen = 0.0.0.0:9306:mysql41
+ ```
+## Step 4: connect sphinx container to existing 4cat network 
+`docker network ls`
+`docker network connect network_id sphinx_container_id`
+
+## Step 5: update datasources/fourchan/search_4chan.py
+- change MySQLDatabase host to docker IP address
+- found via inspecting 4cat docker network `docker network inspect 4cat_default`
+- push to 4cat_backend
+
+## Step 6: [setup sphinx per instructions inside container](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources)
+```
+# copy sphinx.conf file
+docker cp sphinx.conf sphinx_container_id:/path/to/somewhere/
+# connect to container
+docker exec -it sphinx_container_id /bin/bash
+# create data and data/binlog folders
+mkdir data
+mkdir data/binlog
+# run indexer
+./indexer --all
+# start searchd
+./searchd
+
+## Troubleshooting
+- can check what sphinx is listening for  
+`netstat -nlp`
