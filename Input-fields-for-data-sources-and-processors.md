@@ -38,13 +38,13 @@ The value set for these options, when running the processor, may then be accesse
         input_text = self.parameters.get("sample-input", self.options["sample-input"]["default"]) # Will return "all"
 ```
 
-The values set for these options will be stored in the metadata of the created dataset and can be retrieved with `Dataset.parameters`. In some cases, it may be necessary to dynamically change the available values when running a query or a processor. For example, maybe a processor retrieves data from an API, and whether the subsequent processor works depends if a specific type of API key was used. In those cases, you can use the `get_options()` class method:
+The values set for these options will be stored in the metadata of the created dataset and can be retrieved with `Dataset.parameters`. In some cases, it may be necessary to dynamically change the available values when running a query or a processor. For example, maybe a processor retrieves data from an API, and whether the subsequent processor works depends if a specific type of API key was used. In those cases, you can use the `get_options()` class method. It takes `parent_dataset` and `user` arguments that have `None` or respectively a `Dataset` and `User` as values. The options are then to be determined for the processor as run by that `user` on the given `parent_dataset`, like so:
 
 ```
     @classmethod
-    def get_options(cls, dataset):
+    def get_options(cls, parent_dataset, user):
         default_options = cls.options
-        if dataset.parameters.get("api_level") == "basic":
+        if parent_dataset.parameters.get("api_level") == "basic":
             del default_options["advanced_option"]
         return default_options
 ```
