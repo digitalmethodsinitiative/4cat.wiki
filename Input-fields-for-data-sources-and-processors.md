@@ -63,7 +63,7 @@ Currently, the following types of options are available:
 * `OPTION_DATERANGE`, a selector for a start and end date, stored as a tuple of two Unix timestamps.
 * `OPTION_FILE`, a file upload element. To access and properly store/delete uploaded files later, use the `request.files` variable in `validate_query()` or `after_create()` methods of the processor.
 
-The general options for the `options` dictionary include:
+The general options for input field dictionaries include:
 
 * `type`: The type of input field (e.g. `OPTION_MULTI`).
 * `help`: The label for the option as displayed in the web interface (required).
