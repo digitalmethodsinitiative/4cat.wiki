@@ -61,7 +61,7 @@ You can also descend from `SearchWithScope`, which has built-in support for a co
 * `fetch_threads(self, list thread_ids) -> list`: Retrieves all posts for the given `thread_ids`.
 * `get_thread_lengths(self, list thread_ids, int min_length) -> dict`: Should return a dictionary with thread IDs as keys and amount of posts per thread as values, for all threads with at least `min_length` posts.
 
-Additionally, because search workers are (after a fashion) architecturally equivalent to processors, they have access to all the attributes a processor has access to, e.g. `dataset`. See the page for [processors](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor) for more information on these.
+Additionally, because search workers are (after a fashion) architecturally equivalent to processors, they have access to all the attributes a processor has access to, e.g. `dataset`. See the page for [processors](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor) for more information on these. In particular, the `map_item` method can be useful to define for data sources that return complex (e.g. multi-dimensional) data.
 
 ## Web Tool Interface
 People can use 4CAT to create new datasets with your data source. To this end, the data source should define an interface through which dataset parameters may be set via the `options` property or `get_options()` method (see above). Data sources can additionally contain a folder `webtool` with the following files:
