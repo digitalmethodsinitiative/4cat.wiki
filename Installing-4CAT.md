@@ -20,13 +20,15 @@ The recommended method is to use [Docker](https://www.docker.com/).
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop), and start it. Note that on Windows, you may need to ensure that WSL (Windows Subsystem for Linux) integration is enabled in Docker. You can find this in the Docker setting in Settings -> Resources-> WSL Integration -> Enable integration with required distros.
 3. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it somewhere.
-4. In a terminal, navigate to the folder in which you just installed 4CAT
+4. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose.yml` file)
 5. Optionally, if you know what you are doing, you can copy `config.py-example` to `config.py` and edit 4CAT's configuration before building it. The default configuration will be sufficient in most cases, but you might want to configure e.g. the `MAIL_` variables to allow 4CAT to send e-mails via a local SMTP server or a service like [SendGrid](https://sendgrid.com).
 6. Run the command `docker-compose up`
 7. If this is the first time you're starting the Docker container, it will take a while for all components to be built. Keep an eye on the output: the login data for the 4CAT interface will be displayed here.
 8. Once this is done, you can access the 4CAT interface via `http://localhost:80`.
 
 Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses. Any modifications to configuration files will require you to rebuild the docker images with `docker-compose up --build`.
+
+Occasionally, on the first build, there is a bug where the frontend fails to start because the backend takes longer than normal to install. On successful installation, you should see three containers running in the Docker UI or running `docker ps`. If the frontend is missing, start that container again via the UI or `docker start 4cat_frontend`.
 
 ### Install 4CAT via Docker onto a server
 With Docker, 4CAT is set to host itself on localhost:80 by default. This can be modified in the `.env` file located in the main directory. If you would like to make 4CAT externally accessible, it is necessary to change `SERVER_NAME` to your domain or IP address. This will add it to the whitelists in config.py-example file. You could also redirect to 4CAT via another service such as Apache or Nginx.
