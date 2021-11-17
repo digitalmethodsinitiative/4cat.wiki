@@ -160,3 +160,12 @@ flask run
 With the default configuration, you can now navigate to 
 `http://localhost:5000` where you'll find the web tool that allows you to query
 the database and create datasets.
+
+### Running the web tool
+Finally, you will likely want to be able to create one or more users. The is a helper script to create your first user. Additional users can be create with the script or in the Control Panel on the frontend website.
+
+`python3 helper-scripts/create_user.py -u admin -e -p WHATEVERPASSWORDYOUWANT -a`
+- `-u` username, in this case "admin"
+- `-p` password for user
+- `-e` no email for this user
+- `-a` makes the user an admin
