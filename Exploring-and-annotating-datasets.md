@@ -5,7 +5,7 @@ To access the Explorer, click the "Explore & Annotate" button on the top-left of
 <p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/explorer1.png"></p>
 
 ## Annotate your data
-The bottom-right of the Explorer page features the annotation controls. If no annotation fields have been added yet, it is not . To add a new annotaton fields, click 'Edit fields'.
+The bottom-right of the Explorer page features the annotation controls. To open the annotation field editor, click 'Edit fields'.
 
 <p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/explorer2.png"></p>
 
@@ -15,16 +15,16 @@ Currently you can choose between a text field, a large text field (textarea), a 
 
 <p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/explorer3.png"></p>
 
-Clicking 'Apply' will save your annotation fields to the database and apply them to the page. After this, you can thus safely close the page - the annotation fields will stay. Note that changing the input type of existing annotation fields will delete any old values you've already saved.
+Clicking 'Apply' will save your annotation fields to the database and apply them to the page. After this, you can safely close the page without the annotation fields disappearing. Note that changing the input type of existing annotation fields will delete any old values you might have already saved.
 
-After applying, you can click 'Show annotations' to show the annotation fields for every post. When you have made changes, you can save the annotations to the database by clicking 'Save annotations'. You can collaborate with others by annotating posts on different pages. Any new changes to existing annotations will override the old ones.
+After applying, you can click 'Show annotations' to show the annotation fields for every post. When you have made any changes, you can save the annotations to the database by clicking 'Save annotations'. You can collaborate with others by annotating posts on different pages, but new changes to existing annotations will override the old ones.
 
 <p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/explorer4.png"></p>
 
-If you check 'Also write to dataset', 4CAT will create a .csv file with the original data plus your annotations. This can take a while for large datasets, so be sure to only do this when you're done annotating.
+If you check 'Also write to dataset', 4CAT will create a .csv file with the original data plus your annotations in new columns. This can take a while for large datasets, so be sure to only do this when you're done annotating.
 
 ## Add custom fields
-By default, the Explorer shows the author, thread ID, post ID, timestamp, and body for every post. However, it can be useful to show additional information from your dataset. 4CAT therefore allows to customise what data is shown per data source. To do so, make sure there is a directory called `explorer` in the data source's folder within `datasources/` (e.g. `datasources/reddit/explorer/`). In it, make a JSON file with the name of the data source appended by `-explorer.json` (e.g. `datasources/reddit/explorer/reddit-explorer.json`). This JSON file provides any custom values. The format looks like this:
+By default, the Explorer shows the author, thread ID, post ID, timestamp, and body for every post. However, it can be useful to show additional information. 4CAT therefore allows to customise what data is shown per data source. To do so, make sure there is a directory called `explorer` in the data source's folder within `datasources/` (e.g. `datasources/reddit/explorer/`). In it, make a JSON file with the name of the data source appended by `-explorer.json` (e.g. `datasources/reddit/explorer/reddit-explorer.json`). This JSON file provides what and how custom values should be shown. The general format looks like this:
 
 ```
 {
@@ -32,7 +32,7 @@ By default, the Explorer shows the author, thread ID, post ID, timestamp, and bo
     "original_key2": "Label: {{ column_to_use2 }}
 }
 ```
-The keys will be the title of the field (shown on mousehover) and the value represents what is actually shown. With the curly brackets you can retrieve a value from a specific column or key in your original dataset. For instance, `{{ subreddit }}` will retrieve the value of the `subreddit` column for the respective post. You can also insert HTML to add things like icons or anchor tags. For instance, we added the following custom fields, links, and icons for Reddit datasets:
+The keys will be the title of the field (shown on mousehover) and the value represents what is actually shown. With the curly brackets you can retrieve a value from a specific column or key in your original dataset. For instance, `{{ subreddit }}` will retrieve the value of the `subreddit` column for the respective post. You can also insert HTML to add things like icons or anchor tags. For instance, we added the following custom fields for Reddit datasets:
 ```
 {
 	"subreddit": "<a href='https://reddit.com/r/{{subreddit}}' target='__blank'>r/{{subreddit}}</a>",
@@ -44,9 +44,9 @@ The keys will be the title of the field (shown on mousehover) and the value repr
 }
 ```
 The values from the `author`, `thread_id`, `id`, and `body` columns will be shown by default, but can be overwritten or hidden. Some fields moreover have special rules:
-- Adding an `external_url` will add a link to the original post. This might not be available when the data was pseudonymised.
+- Adding an `external_url` field will add an icon that is supposed to lead to the original post. This might not be available when the data was pseudonymised.
 - Adding an `image` field with an image URL as a value will add an image to the post.
-- Adding an `images` field that uses a column with comma-separated image URLs as a value will add multiple images to the post.
+- Adding an `images` field with comma-separated image URLs as values will add multiple images to the post.
 
 ## Customise the look
 You can add custom CSS for different data sources. To do so, make sure there is a directory called `explorer` in the data source's folder within `datasources/` (e.g. `datasources/reddit/explorer/`). In it, make a CSS file with the name of the data source appended by `-explorer.css` (e.g. `datasources/reddit/explorer/reddit-explorer.css`). This CSS file can be edited to override the original formatting from `webtool/static/css/explorer.css`. As such, it is possible to mimic the look and feel of the website the data is derived from. For instance, we created the following look for Reddit posts:
