@@ -32,7 +32,34 @@ By default, the Explorer shows the author, thread ID, post ID, timestamp, and bo
     "original_key2": "Label: {{ column_to_use2 }}
 }
 ```
-The keys will be the title of the field (shown on mousehover) and the value represents what is actually shown. With the curly brackets you can retrieve a value from a specific column or key in your original dataset. For instance, `{{ subreddit }}` will retrieve the value of the `subreddit` column for the respective post. You can also insert HTML to add things like icons or anchor tags. For instance, we added the following custom fields for Reddit datasets:
+The keys will be the title of the field (shown on mousehover) and the value represents what is actually shown. With the curly brackets you can retrieve a value from a specific column or key in your original dataset. For instance, `{{ subreddit }}` will retrieve the value of the `subreddit` column for the respective post. You can also insert HTML to add things like icons or anchor tags.
+
+You can add a `sort_options` field to add the option to sort the posts in a certain way. This item should include a list of dictionaries containing `key` and `label` items, with the value of `key` being the column you want to use for sorting and `label` being the dropdown label. There are two additional options: `descending` and `force_int`. `descending` will result in the sort order being reversed. This is for instance useful when you want to sort your posts according to the highest to the lowest score or from new to old. `force_int` will convert the value to an integer. Integer values are stored as strings in the csv datasets used by the Explorer, which causes wonky sorting (9 will for instance be sorted after 7890). `force_int` fixes this. Setting `descending` and `force_int` to `true` will enable these options. For instance, these are the sort options we used for Tumblr posts:
+```
+"sort_options": [
+		{
+			"key": "timestamp",
+			"label": "Old to new"
+		},
+		{
+			"key": "timestamp",
+			"label": "New to old",
+			"descending": true
+		},
+		{
+			"key": "id",
+			"label": "Post id"
+		},
+		{
+			"key": "notes",
+			"label": "Most notes",
+			"descending": true,
+			"force_int": true
+		}
+	]
+```
+
+Here is an example of the full custom fields JSON we added for Reddit datasets:
 ```
 {
 	"subreddit": "<a href='https://reddit.com/r/{{subreddit}}' target='__blank'>r/{{subreddit}}</a>",
@@ -40,7 +67,32 @@ The keys will be the title of the field (shown on mousehover) and the value repr
 	"external_url": "https://reddit.com/r/{{subreddit}}/comments/{{thread_id}}/comment/{{id}}",
 	"image": "{{ image_file }}",
 	"subject": "{{ subject }}",
-	"subject_url": "<a href='{{ url }}'>{{ domain }}</a>"
+	"subject_url": "<a href='{{ url }}'>{{ domain }}</a>",
+	"sort_options": [
+		{
+			"key": "timestamp",
+			"label": "Old to new"
+		},
+		{
+			"key": "timestamp",
+			"label": "New to old",
+			"descending": true
+		},
+		{
+			"key": "id",
+			"label": "Post id"
+		},
+		{
+			"key": "thread_id",
+			"label": "Thread id"
+		},
+		{
+			"key": "score",
+			"label": "Score",
+			"descending": true,
+			"force_int": true
+		}
+	]
 }
 ```
 The values from the `author`, `thread_id`, `id`, and `body` columns will be shown by default, but can be overwritten or hidden. Some fields moreover have special rules:
