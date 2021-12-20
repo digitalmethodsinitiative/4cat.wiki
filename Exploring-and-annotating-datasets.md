@@ -34,7 +34,19 @@ By default, the Explorer shows the author, thread ID, post ID, timestamp, and bo
 ```
 The keys will be the title of the field (shown on mousehover) and the value represents what is actually shown. With the curly brackets you can retrieve a value from a specific column or key in your original dataset. For instance, `{{ subreddit }}` will retrieve the value of the `subreddit` column for the respective post. You can also insert HTML to add things like icons or anchor tags.
 
-If the dataset is an NDJSON file, you can point to the right fields the same way. Nested values can be retrieved e.g. as `{{ attachments.media_keys.url }}`. The Explorer checks the primary dataset for the relevant fields, so the way you assign keys should align with this (e.g. it probably won't return data when using the csv column names as keys for a dataset that's firstly stored as an NDJSON file).
+Note: If the primary dataset is not a csv but another file type (e.g. NDJSON for Twitter), you must explicitly set the right keys for both types. You do this by nesting the dictionaries in another dictionary with the extension suffix as a key (in lowercase). For instance:
+```
+{
+	"ndjson": {
+            "image": "{{ attachments.media_keys.url }}",
+            // more stuff..
+    },
+	"csv": {
+            "image": "{{ images }}",
+            // more stuff..
+    }
+}
+```
 
 You can add a `sort_options` field to add the option to sort the posts in a certain way. This item should include a list of dictionaries containing `key` and `label` items, with the value of `key` being the column you want to use for sorting and `label` being the dropdown label. There are two additional options: `descending` and `force_int`. `descending` will result in the sort order being reversed. This is for instance useful when you want to sort your posts according to the highest to the lowest score or from new to old. `force_int` will convert the value to an integer. Integer values are stored as strings in the csv datasets used by the Explorer, which causes wonky sorting (9 will for instance be sorted after 7890). `force_int` fixes this. Setting `descending` and `force_int` to `true` will enable these options. For instance, these are the sort options we used for Tumblr posts:
 ```
