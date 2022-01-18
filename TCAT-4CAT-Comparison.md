@@ -37,7 +37,7 @@ Both DMI-TCAT and 4CAT offer a suite of analyses to run on datasets. It would be
 
 |TCAT Analysis|TCAT description|4CAT equivalent|
 |-------------|---------------|---|
-|Social graph by mentions|Produces a directed graph based on interactions between users. If a users mentions another one, a directed link is created. The more often a user mentions another, the stronger the link ("link weight"). The "count" value contains the number of tweets for each user in the specified period.|?|
+|Social graph by mentions|Produces a directed graph based on interactions between users. If a users mentions another one, a directed link is created. The more often a user mentions another, the stronger the link ("link weight"). The "count" value contains the number of tweets for each user in the specified period.|Co-column network with 'author_username' and 'mentions'|
 |Social graph by in_reply_to_status_id|Produces a directed graph based on interactions between users. If a tweet was written in reply to another one, a directed link is created.|?|
 |Co-hashtag graph|Produces an undirected graph based on co-word analysis of hashtags. If two hashtags appear in the same tweet, they are linked. The more often they appear together, the stronger the link ("link weight").|Co-tag network|
 |Bipartite hashtag-user graph|Produces a bipartite graph based on co-occurence of hashtags and users. If a user wrote a tweet with a certain hashtag, there will be a link between that user and the hashtag. The more often they appear together, the stronger the link ("link weight").|Bipartite author-tag network|
