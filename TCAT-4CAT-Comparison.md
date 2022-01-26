@@ -29,7 +29,7 @@ Both DMI-TCAT and 4CAT offer a suite of analyses to run on datasets. It would be
 |Export all tweets from selection|Contains all tweets and information about them (user, date created, ...).|Download CSV|
 |List each individual retweet|Lists all retweets (and all the tweets metadata like follower_count) chronologically.|Filter by column, `is_retweet` = `yes`|
 |Only tweets with lat/lon|Contains only geo-located tweets.|Filter by column|
-|Export tweet ids|Contains only the tweet ids from your selection.|?|
+|Export tweet ids|Contains only the tweet ids from your selection.|Download CSVs, extract id column|
 |Export hashtag table (tweet id, hashtag)|Contains tweet ids from your selection and hashtags.|?|
 |Export mentions table (tweet id, user from id, user from name, user to id, user to name, mention, mention type)|Contains tweet ids from your selection, with mentions and the mention type.|?|
 
