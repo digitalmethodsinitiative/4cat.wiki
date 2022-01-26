@@ -25,7 +25,7 @@ Both DMI-TCAT and 4CAT offer a suite of analyses to run on datasets. It would be
 
 |TCAT Analysis|TCAT description|4CAT equivalent|
 |-------------|---------------|---|
-|Random set of tweets from selection|Contains 1000 randomly selected tweets and information about them (user, date created, ...).|?|
+|Random set of tweets from selection|Contains 1000 randomly selected tweets and information about them (user, date created, ...).|'Filter for random posts' processor|
 |Export all tweets from selection|Contains all tweets and information about them (user, date created, ...).|Download CSV|
 |List each individual retweet|Lists all retweets (and all the tweets metadata like follower_count) chronologically.|Filter by column, `is_retweet` = `yes`|
 |Only tweets with lat/lon|Contains only geo-located tweets.|Filter by column|
