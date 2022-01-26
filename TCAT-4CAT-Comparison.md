@@ -17,7 +17,7 @@ Both DMI-TCAT and 4CAT offer a suite of analyses to run on datasets. It would be
 |User activity + visibility (tweet+mention frequency)|Lists usernames with both tweet and mention counts.|?|
 |Identical tweet frequency|Contains tweets and the number of times they have been (re)tweeted indentically.|?|
 |Word frequency|Contains words and the number of times they have been used.|Tokenise -> Vectorise -> Top vectors|
-|Media frequency|Contains media URLs and the number of times they have been used.|Attribute frequencies|
+|Media frequency|Contains media URLs and the number of times they have been used.|Attribute frequencies with URLs|
 |Export table with potential gaps in your data|Exports a spreadsheet with all known data gaps in your current query, during which TCAT was not running or capturing data for this bin.|?|
 
 
