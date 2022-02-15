@@ -109,8 +109,8 @@ Here is an example of the full custom fields JSON we added for Reddit datasets:
 	]
 }
 ```
-The values from the `author`, `thread_id`, `id`, and `body` columns will be shown by default, but can be overwritten or hidden. Some fields moreover have special rules:
-- Adding an `external_url` field will add an icon that is supposed to lead to the original post. This might not be available when the data was pseudonymised.
+The values from the `author`, `thread_id`, `id`, and `body` columns will be shown by default, but can be overwritten or hidden. All fields with `author` in the key will be hidden if the dataset is pseudonymised. Some fields moreover have special rules:
+- Adding an `external_url` field will add a link to the original post. This is disabled when the data is pseudonymised.
 - Adding an `image` field with an image URL as a value will add an image to the post.
 - Adding an `images` field with comma-separated image URLs as values will add multiple images to the post.
 
