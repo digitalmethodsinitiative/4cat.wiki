@@ -19,11 +19,20 @@ Please note that at this time, scraping 4chan, 8chan, and 8kun require Sphinx wh
 The recommended method is to use [Docker](https://www.docker.com/).
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop), and start it. Note that on Windows, you may need to ensure that WSL (Windows Subsystem for Linux) integration is enabled in Docker. You can find this in the Docker setting in Settings -> Resources-> WSL Integration -> Enable integration with required distros.
-3. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it somewhere.
-4. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose.yml` file)
-5. Optionally, if you know what you are doing, you can copy `config.py-example` to `config.py` and edit 4CAT's configuration before building it. The default configuration will be sufficient in most cases, but you might want to configure e.g. the `MAIL_` variables to allow 4CAT to send e-mails via a local SMTP server or a service like [SendGrid](https://sendgrid.com).
-6. Run the command `docker-compose up`
-7. If this is the first time you're starting the Docker container, it will take a while for all components to be built. Keep an eye on the output: the login data for the 4CAT interface will be displayed here.
+
+### Simple: Use [Docker Hub Image](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat)
+2. Download our `docker-compose_prod.yml` file [located here](https://github.com/digitalmethodsinitiative/4cat/blob/master/docker-compose_prod.yml) and our `.env` file [located here](https://github.com/digitalmethodsinitiative/4cat/blob/master/.env).
+    - Optionally edit the `.env` file
+3. Run `docker-compose up -f docker-compose_prod.yml -d`
+4. Congrats! Open http://localhost:80 on your browser of choice
+
+### Customizable: Use a local clone of 4CAT in order to customize files
+2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
+3. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose.yml` file)
+4. Optionally, if you know what you are doing, you can copy `config.py-example` to `config.py` and edit 4CAT's configuration before building it. The default configuration will be sufficient in most cases, but you might want to configure e.g. the `MAIL_` variables to allow 4CAT to send e-mails via a local SMTP server or a service like [SendGrid](https://sendgrid.com).
+5. Run the command `docker-compose build` to build from your local 4CAT files
+6. If this is the first time you're starting the Docker container, it will take a while for all components to be built.
+7. Run the command `docker-compose up -d` to start your container for the first time.
 8. Once this is done, you can access the 4CAT interface via `http://localhost:80`.
 
 Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses. Any modifications to configuration files will require you to rebuild the docker images with `docker-compose up --build`.
