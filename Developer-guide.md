@@ -21,8 +21,8 @@ You can also connect directly to the containers with either the Docker GUI or th
     - `python3 4cat-daemon.py stop`
     - `python3 4cat-daemon.py start`
 - Containers do not need to be running to copy files to and from them (helpful if an error causes a container to crash!)
-- `docker-compose` essentially relies on the `docker-compose.yml` file and your `.env` file, but also use the `docker\Dockerfile` to build the 4cat image environments and the `docker/docker-entrypoint.sh` file which runs every time the `4cat_backend` container starts.
-- You can open additional ports by adding them to `docker-compose.yml`. For example, if you wished to directly connect to the database, just add the line `ports: - 5432:5432` to the `db` container under `services` and recreate 4CAT.
+- `docker-compose` essentially relies on the `docker-compose.yml` file and your `.env` file, but also uses the `docker\Dockerfile` to build the 4cat image environments and the `docker/docker-entrypoint.sh` file which runs every time the `4cat_backend` container starts.
+- You can open additional ports by adding them to `docker-compose.yml`. For example, if you wished to directly connect to the database from your local machine, just add the line `ports: - 5432:5432` to the `db` container under `services` and recreate 4CAT.
 
 ### Helpful Docker commands
 1. View container logs
