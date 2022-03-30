@@ -1,8 +1,6 @@
 4CAT allows exploring and annotating datasets within a customisable Webpage. The idea of 4CAT's 'Explorer' is that it presents posts and annotation fields in a more convenient and legible manner than spreadsheet software. The Explorer also answers to 4CAT's call for ['traceability'](https://deliverypdf.ssrn.com/delivery.php?ID=931009020100121074091106082111010098096084018006060085124106030024105022086027082096056033123048021034111125082090099106072093123076062000041116084093030104065094123005012001092093088094119087093108066081095015114076114007018102067026030084112081088099&EXT=pdf&INDEX=TRUE) whereby one can navigate between micro- and macro-views on a dataset. 
 
-To access the Explorer, click the "Explore & Annotate" button on the top-left of a dataset page. This will show the first posts from your data collection.
-
-<p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/explorer1.png"></p>
+To access the Explorer, click the "Explore" button on the dataset page. This will show the first posts from your data collection.
 
 ## Annotate your data
 The bottom-right of the Explorer page features the annotation controls. To open the annotation field editor, click 'Edit fields'.
