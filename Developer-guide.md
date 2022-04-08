@@ -57,7 +57,7 @@ there are a lot of empty "__init__.py" files.
 Currently many functions lack thorough documentation, or any documentation at all, 
 please follow the steps below to update as you encounter unfinished documentation!
 
-### Docstring format:
+**Docstring format:**
 
 Please follow [the official ReStructuredText formatting](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/docstrings.html) for your docstrings:
 
@@ -77,7 +77,7 @@ Please follow [the official ReStructuredText formatting](https://sphinx-rtd-tuto
 
 Make sure to, as a minimum, keep the empty lines between summary and param-list 
 
-### How to update the documentation
+**How to update the documentation**
 
 For more info, [this short guide](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/sphinx-quickstart.html) might be helpful.
 Make sure that you have `sphinx`, `sphinx-mdinclude` `sphinx-rtd-theme` installed via pip in your environment:
@@ -88,7 +88,7 @@ Make sure that you have `sphinx`, `sphinx-mdinclude` `sphinx-rtd-theme` installe
 
 `$ (sudo) pip install sphinx-mdinclude`
 
-#### Scenario: I changed or added new information to existing docstrings:
+**Scenario: I changed or added new information to existing docstrings:**
 
 1) Update project files and merge commits into this documentation branch, 
    be aware of possible conflicts within naming conventions and resolve accordingly
@@ -96,7 +96,7 @@ Make sure that you have `sphinx`, `sphinx-mdinclude` `sphinx-rtd-theme` installe
 3) Run `make clean && make html` as this will clear existing HTML and regenerate new, including
    your new docstrings, and you can do what you want with the newly generated HTML-files in the /build directory - success!
 
-#### Scenario: I added a new submodule (i.e. a new datasource)
+**Scenario: I added a new submodule (i.e. a new datasource)**
 
 1. Update project files and merge commits into this documentation branch,
    be aware of possible conflicts within naming conventions and resolve accordingly
@@ -118,7 +118,7 @@ Make sure that you have `sphinx`, `sphinx-mdinclude` `sphinx-rtd-theme` installe
 5. run `make clean && make html` as this will clear existing HTML and regenerate new, including
    your new docstrings, and you can do what you want with the newly generated HTML-files in the /build directory - success!
 
-#### Documentation Troubleshooting
+**Documentation Troubleshooting**
 
 If you encounter errors, make sure your current python environment (venv?) has the packages installed from pip which 4cat is listing in setup.py. If you have issues installing `psycopg2==2.8.6` then try to 
 pip install `psycopg2-binary==2.8.6` instead. 
