@@ -11,7 +11,6 @@ A data source is a collection of files that define a way to consistently get dat
 * `thread_id`: A unique identifier for a collection of items. In practice, this will often be a 'thread'; e.g. a Reddit thread (with all posts in it as items); an Instagram post (with all comments to it as items); a Telegram channel (with all messages in it).
 * `timestamp`: The timestamp at which the item was created.
 * `author`: Author of the item. Optionally, this will be pseudonymised.
-* `subject`
 * `body`
 
 These columns are provided by all data sources (for some they may be empty) so that the data can subsequently be processed in a standardised way. Some data sources may provide additional columns (e.g. `subreddit` for Reddit datasets). Next to the code that produces this result, data sources also contain a definition for a user-facing form that is used within the web interface to allow users to create new data sets.
