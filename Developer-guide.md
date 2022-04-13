@@ -92,7 +92,7 @@ Make sure that you have `sphinx`, `sphinx-mdinclude` `sphinx-rtd-theme` installe
 
 1) Update project files and merge commits into this documentation branch, 
    be aware of possible conflicts within naming conventions and resolve accordingly
-2) Open the "documentation" folder in your terminal
+2) Open the "docs" folder in your terminal
 3) Run `make clean && make html` as this will clear existing HTML and regenerate new, including
    your new docstrings, and you can do what you want with the newly generated HTML-files in the /build directory - success!
 
@@ -101,7 +101,7 @@ Make sure that you have `sphinx`, `sphinx-mdinclude` `sphinx-rtd-theme` installe
 1. Update project files and merge commits into this documentation branch,
    be aware of possible conflicts within naming conventions and resolve accordingly
 
-2. Open the "documentation" folder in your terminal
+2. Open the "docs" folder in your terminal
 
 3. Either:
 
