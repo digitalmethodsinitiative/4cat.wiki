@@ -14,4 +14,8 @@ an email to 4cat [at] oilab.eu with questions.
 * For user-friendly tutorials, check out [our YouTube channel](https://www.youtube.com/channel/UCDogLRlE23KEubMr_N8rqkQ) and our [playlist of tutorial videos](https://youtube.com/playlist?list=PLWukutaRyIn31H0uPfkYlmbWvo83PnXXo).
 * Take a look at [Zeeschuimer](https://github.com/digitalmethodsinitiative/zeeschuimer), the browser extension that can capture data from TikTok and Instagram and export it to 4CAT for analysis.
 
+You can cite 4CAT (which would make its authors very happy):
+
+* Peeters, S., & Hagen, S. (In press). [The 4CAT Capture and Analysis Toolkit: A Modular Tool for Transparent and Traceable Social Media Research](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3914892). Computational Communication Research, Forthcoming
+
 Or browse the full list of pages on the right 👉
