@@ -1,4 +1,4 @@
-Welcome to the 4CAT wiki! 
+*Welcome to the 4CAT wiki!*
 
 We try to keep this wiki complete and up-to-date, but certain
 information might be missing or outdated. You can always send
