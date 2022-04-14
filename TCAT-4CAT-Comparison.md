@@ -1,4 +1,4 @@
-Both DMI-TCAT and 4CAT offer a suite of analyses to run on datasets. It would be nice to offer parity between the two tools in this regard, so teaching materials can be adapted more easily and 4CAT can be a viable alternative to TCAT in some circumstances.
+Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT offer a suite of analyses to run on datasets. It would be nice to offer parity between the two tools in this regard, so teaching materials can be adapted more easily and 4CAT can be a viable alternative to TCAT in some circumstances.
 
 ## Tweet statistics and activity metrics
 
