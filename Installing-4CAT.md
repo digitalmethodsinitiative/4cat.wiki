@@ -26,6 +26,10 @@ The recommended method is to use [Docker](https://www.docker.com/).
 3. Run `docker-compose up -f docker-compose_prod.yml -d`
 4. Congrats! Open http://localhost:80 on your browser of choice
 
+### Common issues w/ Docker
+- http://localhost:80 opens an incorrect page such as the Docker welcome page (from their starter project). Try clearing your browser cache and reloading the page.
+- Occasionally, on the first build, there is a bug where the frontend fails to start because the backend takes longer than normal to install. On successful installation, you should see three containers running in the Docker UI or running `docker ps`. If the frontend is missing, start that container again via the UI or run `docker start 4cat_frontend`.
+
 ### Customizable: Use a local clone of 4CAT in order to customize files
 2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
 3. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose.yml` file)
@@ -36,8 +40,6 @@ The recommended method is to use [Docker](https://www.docker.com/).
 8. Once this is done, you can access the 4CAT interface via `http://localhost:80`.
 
 Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses. Any modifications to configuration files will require you to rebuild the docker images with `docker-compose up --build`.
-
-Occasionally, on the first build, there is a bug where the frontend fails to start because the backend takes longer than normal to install. On successful installation, you should see three containers running in the Docker UI or running `docker ps`. If the frontend is missing, start that container again via the UI or `docker start 4cat_frontend`.
 
 ### Install 4CAT via Docker onto a server
 With Docker, 4CAT is set to host itself on localhost:80 by default. This can be modified in the `.env` file located in the main directory. If you would like to make 4CAT externally accessible, it is necessary to change `SERVER_NAME` to your domain or IP address. This will add it to the whitelists in config.py-example file. You could also redirect to 4CAT via another service such as Apache or Nginx.
