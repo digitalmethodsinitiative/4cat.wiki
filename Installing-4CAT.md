@@ -21,6 +21,7 @@ The recommended method is to use [Docker](https://www.docker.com/).
 
 ### Customizable: Use a local clone of 4CAT in order to customize files
 Note: you can of course edit files directly in the Docker containers from the simple install, however, these will be lost if you rebuild the containers.
+
 2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
 3. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose.yml` file)
 4. Run the command `docker-compose build` to build from your local 4CAT files
