@@ -2,7 +2,7 @@
 
 You can install 4CAT on your local machine or a server. This can be useful if you want to capture data from various online platforms, or analyse data you've captured previously. This page describes how you can install 4CAT and run it. [Here you can review a full list of available data sources available](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources).
 
-Please note that at this time, scraping 4chan, 8chan, and 8kun require Sphinx which is not yet working in the Docker setup. If you need those sources, you will need to [install 4CAT directly](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT#install-4cat-manually) and then follow [these instructions to set up Sphinx](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources). For some data sources, you will additionally need to provide keys for the API from which the data is retrieved.
+Please note that at this time, scraping 4chan, 8chan, and 8kun require Sphinx for text search.  You can follow [these instructions to set up Sphinx](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources). For some data sources, you will additionally need to provide keys for the API from which the data is retrieved.
 
 ## Install 4CAT via Docker
 The recommended method is to use [Docker](https://www.docker.com/).
@@ -16,17 +16,17 @@ The recommended method is to use [Docker](https://www.docker.com/).
 4. Congrats! Open http://localhost:80 on your browser of choice
 
 ### Common issues w/ Docker
-- http://localhost:80 opens an incorrect page such as the Docker welcome page (from their starter project). Try clearing your browser cache and reloading the page.
+- http://localhost:80 opens an incorrect page such as the Docker welcome page (from their starter project). Try pressing F5 to reload or clearing your browser cache and then reloading the page.
 - Occasionally, on the first build, there is a bug where the frontend fails to start because the backend takes longer than normal to install. On successful installation, you should see three containers running in the Docker UI or running `docker ps`. If the frontend is missing, start that container again via the UI or run `docker start 4cat_frontend`.
 
 ### Customizable: Use a local clone of 4CAT in order to customize files
 2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
 3. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose.yml` file)
-4. Optionally, if you know what you are doing, you can copy `config.py-example` to `config.py` and edit 4CAT's configuration before building it. The default configuration will be sufficient in most cases, but you might want to configure e.g. the `MAIL_` variables to allow 4CAT to send e-mails via a local SMTP server or a service like [SendGrid](https://sendgrid.com).
-5. Run the command `docker-compose build` to build from your local 4CAT files
-6. If this is the first time you're starting the Docker container, it will take a while for all components to be built.
-7. Run the command `docker-compose up -d` to start your container for the first time.
-8. Once this is done, you can access the 4CAT interface via `http://localhost:80`.
+4. Run the command `docker-compose build` to build from your local 4CAT files
+5. If this is the first time you're starting the Docker container, it will take a while for all components to be built.
+6. Run the command `docker-compose up -d` to start your container for the first time.
+7. Once this is done, you can access the 4CAT interface via `http://localhost:80`.
+8. You can now edit files locally and rebuild your 4CAT version via `docker-compose down` then `docker-compose up --build -d` (or just edit directly in the docker containers, restarting the backend via `python3 4cat-daemon.py restart`). 
 
 Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses. Any modifications to configuration files will require you to rebuild the docker images with `docker-compose up --build`.
 
@@ -64,14 +64,14 @@ Clone the repository somewhere:
 git clone https://www.github.com/digitalmethodsinitiative/4cat.git
 ```
 
-After cloning the repository, copy `config.py-example` to `config.py` and edit
+After cloning the repository, copy `config/config.ini-example` to `config/config.ini` and edit
 the file to match your machine's configuration. The various options are
 explained in the file itself:
 
 ```
-cd 4cat
-cp config.py-example config.py
-nano config.py
+cd 4cat/config
+cp config.ini-example config.ini
+nano config.ini
 ```
 
 Next, install the dependencies. On Linux systems that use `apt`, the following 
