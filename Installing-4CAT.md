@@ -1,19 +1,8 @@
 # Install and run 4CAT
 
-You can install 4CAT on your local machine or a server. This can be useful if you want to capture data from various online platforms, or analyse data you've captured previously. This page describes how you can install 4CAT and run it.
+You can install 4CAT on your local machine or a server. This can be useful if you want to capture data from various online platforms, or analyse data you've captured previously. This page describes how you can install 4CAT and run it. [Here you can review a full list of available data sources available](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources).
 
 Please note that at this time, scraping 4chan, 8chan, and 8kun require Sphinx which is not yet working in the Docker setup. If you need those sources, you will need to [install 4CAT directly](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT#install-4cat-manually) and then follow [these instructions to set up Sphinx](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources). For some data sources, you will additionally need to provide keys for the API from which the data is retrieved.
-
-| Datasource | Docker install | Manual + Sphinx | Need API keys |
-| ------------- |:-----:| :-----:| :---------:|
-| Bitchute      | yes | yes | no |
-| Reddit      | yes | yes | no |
-| Telegram | yes | yes | [yes](https://my.telegram.org/auth?to=apps) |
-| Twitter APIv2 | yes | yes | [yes](https://developer.twitter.com/en/docs/apps/overview) |
-| Tumblr | yes | yes | [yes + add to config.py](https://www.tumblr.com/docs/en/api/v2#what-you-need) |
-| 4chan | no | yes | no |
-| 8chan | no | yes | no |
-| 8kun | no | yes | no |
 
 ## Install 4CAT via Docker
 The recommended method is to use [Docker](https://www.docker.com/).
