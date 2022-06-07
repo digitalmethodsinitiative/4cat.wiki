@@ -37,6 +37,21 @@ class ExampleProcessor(BasicProcessor):
 		data = [{"value": "Hello world!"}]
 		self.write_csv_items_and_finish(data)
 ```
+### Adding this processor to 4CAT in Docker
+1. Create a new file in the `processors` directory
+- For example: `processors/conversion/example.py`
+2. Copy the sample code from above to that new file
+
+3. Copy that file to BOTH the 4CAT backend and frontend Docker containers
+- From your 4CAT directory run `docker cp processors/conversion/example.py 4cat_backend:/usr/src/app/processors/conversion/example.py` then `docker cp processors/conversion/example.py 4cat_frontend:/usr/src/app/processors/conversion/example.py`
+4. Start or restart your Docker containers
+- From the Docker GUI, click the play button (or click stop then start)
+- Or from the command line run `docker-compose stop` then `docker-compose start`
+5. Navigate with your browser to any existing dataset (or create a new one)
+
+6. Scroll down to the new Examples category and run your new processor!
+
+#### Note: strictly speaking, you can create this file directly in the docker containers and do not need a clone/copy of 4CAT outside of the Docker containers, but it will likely be useful to use your text editor/IDE of choice and manage a git fork/branch.
 
 # Processor properties
 Processor settings and metadata is stored as a class property. The following properties are available and can be set:
