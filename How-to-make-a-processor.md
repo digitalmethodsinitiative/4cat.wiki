@@ -29,15 +29,12 @@ class ExampleProcessor(BasicProcessor):
 	description = "This doesn't do much"  # description displayed in UI
 	extension = "csv"  # extension of result file, used internally and in UI
 
-	input = "csv:body"
-	output = "csv:value"
-
 	def process(self):
 		"""
 		Saves a CSV file with one column ("value") and one row with a value ("Hello
 		world") and marks the dataset as finished.
 		"""
-		data = {"value": "Hello world!"}
+		data = [{"value": "Hello world!"}]
 		self.write_csv_items_and_finish(data)
 ```
 
