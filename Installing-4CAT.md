@@ -12,7 +12,7 @@ The recommended method is to use [Docker](https://www.docker.com/).
 ### Simple: Use [Docker Hub Image](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat)
 2. Download our `docker-compose_prod.yml` file [located here](https://github.com/digitalmethodsinitiative/4cat/blob/master/docker-compose_prod.yml) and our `.env` file [located here](https://github.com/digitalmethodsinitiative/4cat/blob/master/.env).
     - Optionally edit the `.env` file
-3. Run `docker-compose up -f docker-compose_prod.yml -d`
+3. Run `docker-compose -f docker-compose_prod.yml up -d`
 4. Congrats! Open http://localhost:80 on your browser of choice
 
 ### Common issues w/ Docker
