@@ -105,7 +105,7 @@ If you encounter similar issues, please file an
 Next, you should make sure a database is available for 4CAT. 4CAT requires a
 PostgreSQL database to store dataset metadata, the job queue and other assorted
 data. You should create the database yourself, and add the database login 
-details to `config.py`. After doing so, run the following command to create the
+details to `config.ini`. After doing so, run the following command to create the
 tables, indices, et cetera, required by 4CAT:
 
 ```
@@ -171,3 +171,16 @@ Finally, you will likely want to be able to create one or more users. The is a h
 - `-p` password for user
 - `-e` no email for this user
 - `-a` makes the user an admin
+
+### You may wish to modify some 4CAT settings
+Most settings are now accessible in the 4CAT database in the `settings` table. You can update settings via the 4CAT web interface if you are an admin user by navigating the the "4CAT Settings" tab at the top of your browser.
+
+If you are unable to navigate to the 4CAT web interface with default settings (e.g., if you are deploying 4CAT on a server instead of localhost), you can also modify settings directly in the database.
+1. Connect to psql
+    - `psql --user=[username] --dbname=[database name]` (changing username and database name as appropriate)
+2. View settings
+    - `SELECT * FROM settings;`
+    - or perhaps `SELECT * FROM settings WHERE name LIKE '%flask%';` to view flask settings
+3. Update as needed
+    - `UPDATE settings SET value = 'my.server.com' WHERE name = 'flask.server_name';`
+    - `UPDATE settings SET value = '["localhost", "my.server.com"]' WHERE name = 'flask.autologin.hostnames';`
