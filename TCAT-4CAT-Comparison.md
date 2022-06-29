@@ -4,7 +4,7 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 
 |TCAT Analysis|TCAT description|4CAT equivalent|
 |-------------|---------------|---|
-|Tweet stats|Contains the number of tweets, number of tweets with links, number of tweets with hashtags, number of tweets with mentions, number of retweets, and number of replies|?|
+|Tweet stats|Contains the number of tweets, number of tweets with links, number of tweets with hashtags, number of tweets with mentions, number of retweets, and number of replies|[✔️](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/metrics/twitter_stats.py)|
 |User stats (overall)|Contains the min, max, average, Q1, median, Q3, and trimmed mean for: number of tweets per user, urls per user, number of followers, number of friends, nr of tweets, unique users per time interval|?|
 |User stats (individual)|Lists users and their number of tweets, number of followers, number of friends, how many times they are listed, their UTC time offset, whether the user has a verified account and how many times they appear in the data set.|
 |Hashtag frequency|Contains hashtag frequencies.|'Attribute frequencies' with hashtags|
