@@ -11,8 +11,9 @@ The recommended method is to use [Docker](https://www.docker.com/).
 
 ### Simple: Use [Docker Hub Image](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat)
 2. Download our `docker-compose_prod.yml` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose_prod.yml) and our `.env` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) (you can use your browser's "Save page as" to download these files).
-    - Optionally edit the `.env` file
-3. Run `docker-compose -f docker-compose_prod.yml up -d`
+    - Optionally edit the `.env` file to change database passwords, server name, or ports
+3. Run `docker-compose -f docker-compose_prod.yml up -d` from the folder where you downloaded the above files
+    - You may need to run this command as an administrator by either adding `sudo` to the beginning of the command (Mac/Linux) or right clicking your Command Prompt and using "Run as administrator" (Windows). 
 4. Congrats! Open http://localhost:80 on your browser of choice
 
 ### Common issues w/ Docker
