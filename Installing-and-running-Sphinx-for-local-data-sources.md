@@ -66,7 +66,7 @@ docker run -it --publish 9306 macbre/sphinxsearch:3.3.1 /bin/sh
 `docker network connect network_id sphinx_container_id`
 
 ## Step 5: update datasources/fourchan/search_4chan.py
-- change MySQLDatabase host to docker IP address
+- change `MySQLDatabase` host to docker IP address
 - found via inspecting 4cat docker network `docker network inspect 4cat_default`
 - push to 4cat_backend
 
