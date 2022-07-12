@@ -76,7 +76,7 @@ docker run -it --publish 9306 macbre/sphinxsearch:3.3.1 /bin/sh
 docker cp sphinx.conf sphinx_container_id:/path/to/somewhere/
 # connect to container
 docker exec -it sphinx_container_id /bin/bash
-# create data and data/binlog folders
+# create data and data/binlog folders IN sphinx folder (sphinx-3.3.1/data/)
 mkdir data
 mkdir data/binlog
 # run indexer
