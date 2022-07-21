@@ -184,5 +184,5 @@ If you are unable to navigate to the 4CAT web interface with default settings (e
     - `SELECT * FROM settings;`
     - or perhaps `SELECT * FROM settings WHERE name LIKE '%flask%';` to view flask settings
 3. Update as needed
-    - `UPDATE settings SET value = 'my.server.com' WHERE name = 'flask.server_name';`
+    - `UPDATE settings SET value = '"my.server.com"' WHERE name = 'flask.server_name';`
     - `UPDATE settings SET value = '["localhost", "my.server.com"]' WHERE name = 'flask.autologin.hostnames';`
