@@ -9,7 +9,7 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 |User stats (individual)|Lists users and their number of tweets, number of followers, number of friends, how many times they are listed, their UTC time offset, whether the user has a verified account and how many times they appear in the data set.|✔️ [Individual User Statistics](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/user_stats_individual.py)|
 |Hashtag frequency|Contains hashtag frequencies.|'Count Values' with hashtags|
 |Hashtag-user activity|Lists hashtags, the number of tweets with that hashtag, the number of distinct users tweeting with that hashtag, the number of distinct mentions tweeted together with the hashtag, and the total number of mentions tweeted together with the hashtag.|?|
-|Twitter client (source) frequency|Contains source frequencies.|?|
+|Twitter client (source) frequency|Contains source frequencies.|✔️ [Hashtag Statistics](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/hashtag_stats.py)|
 |Twitter client (source) stats (overall)|Contains the min, max, average, Q1, median, Q3, and trimmed mean for: number of tweets per source, urls per source|?|
 |Twitter client (source) stats (individual)|Lists sources and their number of tweets, retweets, hashtags, URLs and mentions.|?|
 |User visibility (mention frequency)|Lists usernames and the number of times they were mentioned by others.|?|
