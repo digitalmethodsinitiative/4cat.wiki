@@ -15,22 +15,21 @@ In earlier versions of 4CAT ([v1.25 February 2022 Snapshot](https://github.com/d
     - `git pull`
     - optionally: `git checkout COMMIT_ID` or `git checkout BRANCH_NAME`
 3. Rebuild images/containers
-    - `docker-compose up --build -d`
+    - `docker-compose -f docker-compose_build.yml up --build -d`
 
 ## Docker Hub v1.26 or later
 1. Stop 4CAT
     - `cd your/4cat/directory/`
     - `docker-compose down`
-2. Download the latest `docker-compose_prod.yml` file [located here](https://github.com/digitalmethodsinitiative/4cat/blob/master/docker-compose_prod.yml)
-    - Optionally use a different version of 4CAT from Docker by editing the `latest` tag in `docker-compose_prod.yml` to your desired tag found on Docker Hub
+2. Download the latest `docker-compose.yml` file [located here](https://github.com/digitalmethodsinitiative/4cat/blob/master/docker-compose.yml)
+    - Optionally use a different version of 4CAT from Docker by editing the `latest` tag in `.env` to your desired tag found on Docker Hub
 ```
-backend: 
-    image: digitalmethodsinitiative/4cat:tag_of_choice
-frontend: 
-    image: digitalmethodsinitiative/4cat:tag_of_choice
+# 4CAT Version: Update with latest release tag or 'latest'
+# https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat/tags?page=1&ordering=last_updated
+DOCKER_TAG=latest
 ```
 3. Check the latest `.env` file [located here](https://github.com/digitalmethodsinitiative/4cat/blob/master/.env) to ensure your existing `.env` does not require additional settings and edit as needed.
-4. Run `docker-compose -f docker-compose_prod.yml up -d`
+4. Run `docker-compose -f docker-compose.yml up -d`
 
 ## Docker PRIOR to v1.26
 v1.26 migrated configuration settings from `config.py` to the database. Docker will lose those settings if you rebuild the image. If you never changed `config.py`, you can update per the instructions above. You may want to copy `config.py` from your 4CAT container prior to recreating it via `docker cp 4cat_backend:/usr/src/app/config.py ./` in case there are issues migrating. A migrate script was developed to move your `config.py` settings to the new database (where they will be permanent and editable via the 4CAT web interface).
