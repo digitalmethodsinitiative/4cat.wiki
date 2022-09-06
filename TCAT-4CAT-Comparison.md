@@ -12,7 +12,7 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 |Twitter client (source) frequency|Contains source frequencies.|?|
 |Twitter client (source) stats (overall)|Contains the min, max, average, Q1, median, Q3, and trimmed mean for: number of tweets per source, urls per source|?|
 |Twitter client (source) stats (individual)|Lists sources and their number of tweets, retweets, hashtags, URLs and mentions.|?|
-|User visibility (mention frequency)|Lists usernames and the number of times they were mentioned by others.|?|
+|User visibility (mention frequency)|Lists usernames and the number of times they were mentioned by others.|✔️ [Mention Frequency](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/mentions_frequency.py)|
 |User activity (tweet frequency)|Lists usernames and the amount of tweets posted.|?|
 |User activity + visibility (tweet+mention frequency)|Lists usernames with both tweet and mention counts.|?|
 |Identical tweet frequency|Contains tweets and the number of times they have been (re)tweeted indentically.|?|
