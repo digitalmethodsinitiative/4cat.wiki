@@ -2,7 +2,7 @@ On this page we list the scripts for data sources. Some of these are fully funct
 
 For datasource-specific information, check the README files in [the folder of the respective data source](https://github.com/digitalmethodsinitiative/4cat/tree/master/datasources).
 
-
+| Name                 | Source                 | Objects              | Local | Notes                                                                                                                                       |
 |----------------------|------------------------|----------------------|-------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | **4chan**                | 4chan API              | Comments + OPs       | Yes   | We wrote several scripts to import data from 4chan archives in the [helper-scripts folder](https://github.com/digitalmethodsinitiative/4cat/tree/master/helper-scripts), e.g. [this script](https://github.com/digitalmethodsinitiative/4cat/blob/master/helper-scripts/import_4plebs.py) to import [csv dumps from 4plebs](http://archive.4plebs.org/_/articles/credits/#4plebsdumps). |
 | **8chan**                | 4chan API              | Comments + OPs       | Yes   | 8chan is now defunct. We scraped live data when it was still online. Let us know in case you are interested in a database copy.             |
