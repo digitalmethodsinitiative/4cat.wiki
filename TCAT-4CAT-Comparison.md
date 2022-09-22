@@ -17,7 +17,7 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 |User activity + visibility (tweet+mention frequency)|Lists usernames with both tweet and mention counts.|✔️ [User Visibility](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/user_visibility.py)|
 |Identical tweet frequency|Contains tweets and the number of times they have been (re)tweeted indentically.|?|
 |Word frequency|Contains words and the number of times they have been used.|Tokenise -> Vectorise -> Top vectors|
-|Media frequency|Contains media URLs and the number of times they have been used.|Attribute frequencies with URLs|
+|Media frequency|Contains media URLs and the number of times they have been used.|✔️ [Count Values](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/metrics/rank_attribute.py) with urls column|
 |Export table with potential gaps in your data|Exports a spreadsheet with all known data gaps in your current query, during which TCAT was not running or capturing data for this bin.|?|
 
 
