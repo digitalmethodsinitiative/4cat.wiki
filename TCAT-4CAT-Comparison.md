@@ -25,8 +25,8 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 
 |TCAT Analysis|TCAT description|4CAT equivalent|
 |-------------|---------------|---|
-|Random set of tweets from selection|Contains 1000 randomly selected tweets and information about them (user, date created, ...).|'Filter for random posts' processor|
-|Export all tweets from selection|Contains all tweets and information about them (user, date created, ...).|Download CSV|
+|Random set of tweets from selection|Contains 1000 randomly selected tweets and information about them (user, date created, ...).|✔️ [Random Sample](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/filtering/random_filter.py)|
+|Export all tweets from selection|Contains all tweets and information about them (user, date created, ...).|✔️ Download NDJON or CSV|
 |List each individual retweet|Lists all retweets (and all the tweets metadata like follower_count) chronologically.|Filter by column, `is_retweet` = `yes`|
 |Only tweets with lat/lon|Contains only geo-located tweets.|Filter by column|
 |Export tweet ids|Contains only the tweet ids from your selection.|Download CSVs, extract id column|
