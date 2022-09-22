@@ -18,7 +18,7 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 |Identical tweet frequency|Contains tweets and the number of times they have been (re)tweeted indentically.|✔️ [Identical Tweet Frequency](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/identical_tweets.py)|
 |Word frequency|Contains words and the number of times they have been used.|Tokenise -> Vectorise -> Top vectors|
 |Media frequency|Contains media URLs and the number of times they have been used.|✔️ [Count Values](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/metrics/rank_attribute.py) with urls column|
-|Export table with potential gaps in your data|Exports a spreadsheet with all known data gaps in your current query, during which TCAT was not running or capturing data for this bin.|Not natively; there is [a 4CAT datasource](https://github.com/digitalmethodsinitiative/4cat/tree/tcat-datasource/datasources/dmi-tcatv2) that can interact with a TCAT database and allow you to pull any table including Error tables|
+|Export table with potential gaps in your data|Exports a spreadsheet with all known data gaps in your current query, during which TCAT was not running or capturing data for this bin.|Not natively; there is [a 4CAT datasource](https://github.com/digitalmethodsinitiative/4cat/tree/tcat-datasource/datasources/dmi-tcatv2) that can interact with a TCAT database and allow you to pull any table including Error/Gap tables|
 
 
 ## Tweet exports
