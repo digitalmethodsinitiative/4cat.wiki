@@ -11,10 +11,10 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 |Hashtag-user activity|Lists hashtags, the number of tweets with that hashtag, the number of distinct users tweeting with that hashtag, the number of distinct mentions tweeted together with the hashtag, and the total number of mentions tweeted together with the hashtag.|✔️ [Hashtag Statistics](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/hashtag_stats.py)|
 |Twitter client (source) frequency|Contains source frequencies.|✔️ [Count Values](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/metrics/rank_attribute.py) with source column|
 |Twitter client (source) stats (overall)|Contains the min, max, average, Q1, median, Q3, and trimmed mean for: number of tweets per source, urls per source|?|
-|Twitter client (source) stats (individual)|Lists sources and their number of tweets, retweets, hashtags, URLs and mentions.|?|
-|User visibility (mention frequency)|Lists usernames and the number of times they were mentioned by others.|✔️ [Mention Frequency](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/mentions_frequency.py)|
-|User activity (tweet frequency)|Lists usernames and the amount of tweets posted.|?|
-|User activity + visibility (tweet+mention frequency)|Lists usernames with both tweet and mention counts.|?|
+|Twitter client (source) stats (individual)|Lists sources and their number of tweets, retweets, hashtags, URLs and mentions.|✔️ [Source Statistics](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/source_stats.py)|
+|User visibility (mention frequency)|Lists usernames and the number of times they were mentioned by others.|✔️ [User Visibility](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/user_visibility.py)|
+|User activity (tweet frequency)|Lists usernames and the amount of tweets posted.|✔️ [User Visibility](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/user_visibility.py)|
+|User activity + visibility (tweet+mention frequency)|Lists usernames with both tweet and mention counts.|✔️ [User Visibility](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/user_visibility.py)|
 |Identical tweet frequency|Contains tweets and the number of times they have been (re)tweeted indentically.|?|
 |Word frequency|Contains words and the number of times they have been used.|Tokenise -> Vectorise -> Top vectors|
 |Media frequency|Contains media URLs and the number of times they have been used.|Attribute frequencies with URLs|
