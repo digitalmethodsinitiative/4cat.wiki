@@ -27,8 +27,8 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 |-------------|---------------|---|
 |Random set of tweets from selection|Contains 1000 randomly selected tweets and information about them (user, date created, ...).|✔️ [Random Sample](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/filtering/random_filter.py)|
 |Export all tweets from selection|Contains all tweets and information about them (user, date created, ...).|✔️ Download NDJON or CSV|
-|List each individual retweet|Lists all retweets (and all the tweets metadata like follower_count) chronologically.|Filter by column, `is_retweet` = `yes`|
-|Only tweets with lat/lon|Contains only geo-located tweets.|Filter by column|
+|List each individual retweet|Lists all retweets (and all the tweets metadata like follower_count) chronologically.|✔️ [Filter by value](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/filtering/column_filter.py) `is_retweet` = `yes`|
+|Only tweets with lat/lon|Contains only geo-located tweets.|✔️ [Filter by value](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/filtering/column_filter.py) with `place_name` or `long_lat`|
 |Export tweet ids|Contains only the tweet ids from your selection.|Download CSVs, extract id column|
 |Export hashtag table (tweet id, hashtag)|Contains tweet ids from your selection and hashtags.|?|
 |Export mentions table (tweet id, user from id, user from name, user to id, user to name, mention, mention type)|Contains tweet ids from your selection, with mentions and the mention type.|?|
