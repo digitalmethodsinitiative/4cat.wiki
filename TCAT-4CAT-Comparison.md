@@ -30,7 +30,7 @@ Both [DMI-TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) and 4CAT o
 |List each individual retweet|Lists all retweets (and all the tweets metadata like follower_count) chronologically.|✔️ [Filter by value](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/filtering/column_filter.py) `is_retweet` = `yes`|
 |Only tweets with lat/lon|Contains only geo-located tweets.|✔️ [Filter by value](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/filtering/column_filter.py) with `place_name` or `long_lat`|
 |Export tweet ids|Contains only the tweet ids from your selection.|Download CSVs, extract id column|
-|Export hashtag table (tweet id, hashtag)|Contains tweet ids from your selection and hashtags.|?|
+|Export hashtag table (tweet id, hashtag)|Contains tweet ids from your selection and hashtags.|✔️ [Mentions Export](https://github.com/digitalmethodsinitiative/4cat/blob/master/processors/twitter/mention_export.py)|
 |Export mentions table (tweet id, user from id, user from name, user to id, user to name, mention, mention type)|Contains tweet ids from your selection, with mentions and the mention type.|?|
 
 ## Networks
