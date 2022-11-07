@@ -68,19 +68,4 @@ Let us know if you have any processors to add to this list.
 | **YouTube URL metadata**                  | Extract information from YouTube links to videos and channels mentioned in the dataset.                                                                                                                                                                                                                                                                | All top-level datasets                                                               |
 
 ## Additional Processor Instructions
-Some processors may require additional setup or modification in the `config.py` file
-
-### Upload to DMI-TCAT
-The 4CAT to TCAT tcat_auto_upload.py processor is experimental. Right now it only seems to work if 4CAT and TCAT are on separate servers. If they are on the same server in Docker containers, it is currently not possible to use this processor (any advice on how to do this would be welcome!).
-
-Modify your 4CAT `config.py` file to include the following:
-```
-TCAT_SERVER = ['https://wherever.your.tcat.is.com'] # You can link to multiple TCAT instances
-TCAT_TOKEN = '' # this can be blank unless you set it in your TCAT instance
-TCAT_USERNAME = 'your_admin_username'
-TCAT_PASSWORD = 'your_admin_password' 
-```
-That _should_ be all you need for the `Upload to DMI-TCAT` 4CAT processor to work nicely. Make sure that your TCAT instance is up to date.
-
-### Convert to TCAT JSON
-This processor allows you to export Twitter data for upload to a [TCAT](https://github.com/digitalmethodsinitiative/dmi-tcat) instance. The 4CAT processor is self explanatory. After downloading the resultant `json` file (it's really an `ndjson` but TCAT needs it to be saved as a `json`), you will upload it to the TCAT server and run the [import-jsondump.php](https://github.com/digitalmethodsinitiative/dmi-tcat/blob/master/import/import-jsondump.php) file located in the `import` folder wherever TCAT is installed (`/var/www/dmi-tcat/` by default and in the Docker container). You'll need to edit that file itself and set the ` $bin_name = '';` to a name you decide for this collection of tweets and `$dir = '';` to the directory where you put the `json` extract. `import-json.php` will upload all .json files in this directory. After updating the file, run `php import-json.php`.
+Some processors may require additional setup or modification. Processors can be configured by 4CAT administrators via the '4CAT Settings' navigation menu option.
