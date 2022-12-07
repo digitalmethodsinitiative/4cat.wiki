@@ -1,28 +1,30 @@
-4CAT allows exploring and annotating datasets within a customisable Webpage. The idea of 4CAT's 'Explorer' is that it presents posts and annotation fields in a more convenient and legible manner than spreadsheet software. The Explorer also answers to 4CAT's call for ['traceability'](https://deliverypdf.ssrn.com/delivery.php?ID=931009020100121074091106082111010098096084018006060085124106030024105022086027082096056033123048021034111125082090099106072093123076062000041116084093030104065094123005012001092093088094119087093108066081095015114076114007018102067026030084112081088099&EXT=pdf&INDEX=TRUE) whereby one can navigate between micro- and macro-views on a dataset. 
+4CAT's 'Explorer' function allows exploring and annotating datasets within a customisable Web page. This presents posts and annotation fields in a more convenient and legible manner than spreadsheet software. The Explorer also answers to 4CAT's call for ['traceability'](https://deliverypdf.ssrn.com/delivery.php?ID=931009020100121074091106082111010098096084018006060085124106030024105022086027082096056033123048021034111125082090099106072093123076062000041116084093030104065094123005012001092093088094119087093108066081095015114076114007018102067026030084112081088099&EXT=pdf&INDEX=TRUE) by allowing to navigate between micro- and macro-views on a dataset.
 
-To access the Explorer, click the "Explore" button on the dataset page. This will show the first posts from your data collection.
+To access the Explorer, click the `Explore` button on the dataset page. This will show the first posts from your dataset.
 
 ## Annotate your data
-The bottom-right of the Explorer page features the annotation controls. To open the annotation field editor, click 'Edit fields'.
+The bottom-right of the Explorer page features annotation controls. Click `Edit fields` to add or change annotation fields.
 
 <p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/explorer2.png"></p>
 
-Clicking 'New field' in the field editor will add a new annotation field. The 'Label' field determines the name, the 'Input type' dropdown what type of annotation field this should be, and 'Options' determines possible pre-selected options.
+Clicking `New field` in the field editor will add a new annotation field. The `Label` field determines its name, the `Input type` dropdown what type of annotation field this should be, and `Options` the possible pre-selected options.
 
 Currently you can choose between a text field, a large text field (textarea), a dropdown, and checkboxes.
 
 <p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/explorer3.png"></p>
 
-Clicking 'Apply' will save your annotation fields to the database and apply them to the page. After this, you can safely close the page without the annotation fields disappearing. Note that changing the input type of existing annotation fields will delete any old values you might have already saved.
+Clicking `Apply` will save your annotation fields to the database and apply them to the page. After this, you can safely close the page without the annotation fields disappearing. Changing the input type of existing annotation fields will delete any old values you might have already saved.
 
-After applying, you can click 'Show annotations' to show the annotation fields for every post. When you have made any changes, you can save the annotations to the database by clicking 'Save annotations'. You can collaborate with others by annotating posts on different pages, but new changes to existing annotations will override the old ones.
+After applying, you can click `Show annotations` to show the annotation fields for every post. You can save the annotations to the database by clicking `Save annotations`. You can collaborate with others by annotating posts on different pages, but new changes to existing annotations will override the old ones.
 
 <p><img src = "https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/common/assets/github-screenshots/explorer4.png"></p>
 
-If you check 'Also write to dataset', 4CAT will create a .csv file with the original data plus your annotations in new columns. This can take a while for large datasets, so be sure to only do this when you're done annotating.
+If you check `Also write to dataset`, 4CAT will create a .csv file with the original data plus your annotations in new columns. This can take a while for large datasets, so be sure to only do this when you're done annotating.
 
 ## Add custom fields
-By default, the Explorer shows the author, thread ID, post ID, timestamp, and body for every post. However, it can be useful to show additional information. 4CAT therefore allows to customise what data is shown per data source. To do so, make sure there is a directory called `explorer` in the data source's folder within `datasources/` (e.g. `datasources/reddit/explorer/`). In it, make a JSON file with the name of the data source appended by `-explorer.json` (e.g. `datasources/reddit/explorer/reddit-explorer.json`). This JSON file provides what and how custom values should be shown. The general format looks like this:
+By default, the Explorer shows the author, thread ID, post ID, timestamp, and body for every post. However, it can be useful to show additional information. 4CAT therefore allows admins customise what data is shown per data source.
+
+To do so, make sure there is a directory called `explorer` in the data source's folder within `datasources/` (e.g. `datasources/reddit/explorer/`). In it, make a JSON file with the name of the data source appended by `-explorer.json` (e.g. `datasources/reddit/explorer/reddit-explorer.json`). This JSON file provides what and how custom values should be shown. The general format looks like this:
 
 ```
 {
@@ -30,9 +32,9 @@ By default, the Explorer shows the author, thread ID, post ID, timestamp, and bo
     "original_key2": "Label: {{ column_to_use2 }}
 }
 ```
-The keys will be the title of the field (shown on mousehover) and the value represents what is actually shown. With the curly brackets you can retrieve a value from a specific column or key in your original dataset. For instance, `{{ subreddit }}` will retrieve the value of the `subreddit` column for the respective post. You can also insert HTML to add things like icons or anchor tags.
+The keys will be the title of the field (shown on mouse hover) and the value represents what is actually shown. With the curly brackets you can retrieve a value from a specific column or key in your original dataset. For instance, `{{ subreddit }}` will retrieve the value of the `subreddit` column for the respective post. You can also insert HTML to add things like icons or anchor tags. The also support basic string slicing (e.g. `{{ author[:5] }}`) and (custom) Jinja2 filters (e.g. `{{ timestamp | timify_long }}`.
 
-Note: If the primary dataset is not a csv but another file type (e.g. NDJSON for Twitter), you must explicitly set the right keys for both types. You do this by nesting the dictionaries in another dictionary with the extension suffix as a key (in lowercase). For instance:
+Note: If the primary dataset is a NDJSON, you must explicitly set the right keys for both JSON and CSV types. You do this by nesting the dictionaries in another dictionary with the extension suffix as a key (in lowercase). For instance:
 ```
 {
 	"ndjson": {
@@ -111,6 +113,7 @@ The values from the `author`, `thread_id`, `id`, and `body` columns will be show
 - Adding an `external_url` field will add a link to the original post. This is disabled when the data is pseudonymised.
 - Adding an `image` field with an image URL as a value will add an image to the post.
 - Adding an `images` field with comma-separated image URLs as values will add multiple images to the post.
+
 
 ## Customise the look
 You can add custom CSS for different data sources. To do so, make sure there is a directory called `explorer` in the data source's folder within `datasources/` (e.g. `datasources/reddit/explorer/`). In it, make a CSS file with the name of the data source appended by `-explorer.css` (e.g. `datasources/reddit/explorer/reddit-explorer.css`). This CSS file can be edited to override the original formatting from `webtool/static/css/explorer.css`. As such, it is possible to mimic the look and feel of the website the data is derived from. For instance, we created the following look for Reddit posts:
