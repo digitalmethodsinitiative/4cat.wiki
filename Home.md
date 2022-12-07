@@ -16,6 +16,6 @@ an email to 4cat [at] oilab.eu with questions.
 
 You can cite 4CAT (which would make its authors very happy):
 
-* Peeters, S., & Hagen, S. (In press). [The 4CAT Capture and Analysis Toolkit: A Modular Tool for Transparent and Traceable Social Media Research](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3914892). Computational Communication Research, Forthcoming
+* Peeters, S., & Hagen, S. (2022). [The 4CAT Capture and Analysis Toolkit: A Modular Tool for Transparent and Traceable Social Media Research](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3914892). _Computational Communication Research_, 4(2): 571-589.
 
 Or browse the full list of pages on the right 👉
