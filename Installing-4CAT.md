@@ -1,6 +1,6 @@
 # Install and run 4CAT
 
-You can install 4CAT on your local machine or a server. This can be useful if you want to capture data from various online platforms, or analyse data you've captured previously. This page describes how you can install 4CAT and run it. [Here you can review a full list of available data sources available](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources).
+You can install 4CAT on your local machine or a server (see also our [guidelines](https://github.com/digitalmethodsinitiative/4cat/wiki/What-hardware-do-I-need-to-run-4CAT%3F) for what type of hardware you need). This can be useful if you want to capture data from various online platforms, or analyse data you've captured previously. This page describes how you can install 4CAT and run it. [Here you can review a full list of available data sources available](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources).
 
 Please note that at this time, scraping 4chan, 8chan, and 8kun require Sphinx for text search.  You can follow [these instructions to set up Sphinx](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources). For some data sources, you will additionally need to provide keys for the API from which the data is retrieved.
 
