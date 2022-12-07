@@ -18,4 +18,8 @@ You can cite 4CAT (which would make its authors very happy):
 
 * Peeters, S., & Hagen, S. (2022). [The 4CAT Capture and Analysis Toolkit: A Modular Tool for Transparent and Traceable Social Media Research](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3914892). _Computational Communication Research_, 4(2): 571-589.
 
+We have a website that collects all available 4CAT resources (also outside of GitHub):
+
+* https://4cat.nl
+
 Or browse the full list of pages on the right 👉
