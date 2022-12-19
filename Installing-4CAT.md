@@ -163,19 +163,11 @@ flask run
 
 With the default configuration, you can now navigate to 
 `http://localhost:5000` where you'll find the web tool that allows you to query
-the database and create datasets.
-
-### Creating your first user
-Finally, you will likely want to be able to create one or more users. The is a helper script to create your first user. Additional users can be create with the script or in the Control Panel on the frontend website.
-
-`python3 helper-scripts/create_user.py -u admin -e -p WHATEVERPASSWORDYOUWANT -a`
-- `-u` username, in this case "admin"
-- `-p` password for user
-- `-e` no email for this user
-- `-a` makes the user an admin
+the database and create datasets. On first visit you will be asked to create an
+admin account through which the tool can be managed
 
 ### You may wish to modify some 4CAT settings
-Most settings are now accessible in the 4CAT database in the `settings` table. You can update settings via the 4CAT web interface if you are an admin user by navigating the the "4CAT Settings" tab at the top of your browser.
+Most settings are now accessible in the 4CAT database in the `settings` table. You can update settings via the 4CAT web interface if you are an admin user by navigating to the "Control Panel" tab at the top of the interface and then via the buttons at the top of the page.
 
 If you are unable to navigate to the 4CAT web interface with default settings (e.g., if you are deploying 4CAT on a server instead of localhost), you can also modify settings directly in the database.
 1. Connect to psql
