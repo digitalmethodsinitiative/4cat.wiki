@@ -24,7 +24,7 @@ The data source root should contain a file `__init__.py` which in turn defines t
 ```
 DATASOURCE = "datasource-identifier"
 ```
-This constant defines the data source ID. This is most importantly used in `config.py` to enable the data source.
+This constant defines the data source ID. This is used by 4CAT internally to figure out what data source a dataset belongs to and so on.
 
 ```
 def init_datasource(database, logger, queue, name):
@@ -47,7 +47,7 @@ The search worker is run when a dataset is created by someone, and collects the 
 
 ### Methods
 
-* `validate_query(dict query, Request request, User user) -> dict`: Called statically by the web tool whenever a new dataset is created by someone. `query` contains the form fields as set in the web interface; this method should return a sanitised version of that query, containing only fields and values relevant to this search worker. On invalid input, a `backend.lib.exceptions.QueryParametersException` should be raised which will prompt the one creating the dataset to change their input and resubmit.
+* `validate_query(dict query, Request request, User user) -> dict`: Called statically by the web tool whenever a new dataset is created by someone. `query` contains the form fields as set in the web interface; this method should return a sanitised version of that query, containing only fields and values relevant to this search worker. On invalid input, a `common.lib.exceptions.QueryParametersException` should be raised which will prompt the one creating the dataset to change their input and resubmit. You can also raise a `common.lib.exceptions.QueryNeedsFurtherInputException(config)` where `config` is a definition of further form fields that need to be completed, which will be shown in the interface while asking the user to submit again. The form fields can be defined in the same format as the 'normal' search parameter options (see `get_options()`).
 * `get_items(self, dict query) -> generator`: Yields items matching the query parameters. These are the 'search results' that will comprise the dataset.
 * `import_from_file(self, str path) -> generator`: Similar to `get_items()`, but takes a file path as parameter and yields items from that path as items to save in the dataset. Support for this is currently limited but it will serve as the basis for a generic 'import' feature for 4CAT in the future. A generic version of this method is part of the abstract class but it will usually require overriding to fit the nuances of the data source.
 * `after_search(self, list items) -> list`: Optional. If defined, this will be called after all posts have been retrieved with the methods listed above and, if appropriate, any sampling or such. This method should yield items, like `get_items()`. You can use it to e.g. perform additional item filtering or processing should your data source require it.
@@ -66,5 +66,4 @@ Additionally, because search workers are (after a fashion) architecturally equiv
 ## Web Tool Interface
 People can use 4CAT to create new datasets with your data source. To this end, the data source should define an interface through which dataset parameters may be set via the `options` property or `get_options()` method (see above). Data sources can additionally contain a folder `webtool` with the following files:
 
-* `tool.js`: Optional. This file will be loaded when the data source is selected in the web interface and can run arbitrary Javascript code to enhance your query form's behaviour.
 * `views.py`: Optional. This can define additional views for the 4CAT Flask app. Any function defined in this file will be available as a view via `/api/datasource-call/[datasource-id]/[function name]/`. Functions should have the signature `function(request, user, **kwargs)`: `request` and `user` are objects supplied by Flask, `**kwargs` is all HTTP GET parameters as keyword arguments. The function should return an object (remember that in Python everything is an object), which will be serialised as JSON as the view output.
