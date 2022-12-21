@@ -82,7 +82,7 @@ Next, install the dependencies. On Linux systems that use `apt`, the following
 should suffice:
 
 ```
-apt install python3-pip libpq-dev python3-dev postgresql-server-dev-all unzip postgresql-client
+apt install python3-pip libpq-dev python3-dev postgresql-server-dev-all unzip postgresql-client ffmpeg
 ```
 
 Adapt these to your own package manager (e.g. `yum` or `brew`) as necessary. From 
