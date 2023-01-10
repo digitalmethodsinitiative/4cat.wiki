@@ -12,8 +12,8 @@ The recommended method is to use [Docker](https://www.docker.com/).
 ### Simple: Use [Docker Hub Image](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat)
 2. Download our `docker-compose.yml` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml) and our `.env` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) (you can use your browser's "Save page as" to download these files*).
     - Optionally edit the `.env` file to change database passwords, server name, or ports
-    - *Sometimes downloading the `.env` file will be renamed `env.txt` which will not work. You can rename it yourself with the command `mv env.txt .env` or similar.
-3. Run `docker-compose up -d` from the folder where you downloaded the above files
+    - *Sometimes downloading the `.env` file will be renamed `env.txt` which will not work*. You can rename it yourself with the command `mv env.txt .env` or similar (newer Mac OS will not let you name a file starting with a `.` so you will need to use Terminal and `mv env.txt .env`).
+3. Run `docker-compose up -d` in your Terminal/Command Prompt from the folder where you downloaded the above files (e.g. `cd ~/Downloads/4cat` to change directories to your Downloads/4cat folder)
     - You may need to run this command as an administrator by either adding `sudo` to the beginning of the command (Mac/Linux) or right clicking your Command Prompt and using "Run as administrator" (Windows). 
 4. Congrats! Open http://localhost:80 on your browser of choice
 
