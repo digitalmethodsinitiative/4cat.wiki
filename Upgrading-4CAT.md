@@ -21,5 +21,5 @@ If you have already installed 4CAT and want to upgrade to the [latest release](h
 1. Open a terminal and navigate to the folder 4CAT is running from
 2. (Optionally) activate the virtual environment
 3. (Optionally) Stop the 4CAT back-end daemon (when running non-interactively) with `python3 4cat-daemon.py stop`
-4. Run `python3 helper-scripts/migrate.py --release` and follow the instructions
+4. Run `python3 helper-scripts/migrate.py --release --restart` and follow the instructions
 
