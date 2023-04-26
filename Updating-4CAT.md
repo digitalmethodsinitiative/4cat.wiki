@@ -1,9 +1,9 @@
-Occasionally new version of 4CAT are released with fixes as well as new data-sources and processors. Released are shown [here](https://github.com/digitalmethodsinitiative/4cat/releases) and recently new versions of 4CAT are being posted as imaged to [Docker Hub](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat). You may wish to update to a new version.
+Occasionally new version of 4CAT are released with fixes as well as new data-sources and processors. Released are shown [here](https://github.com/digitalmethodsinitiative/4cat/releases) and recently new versions of 4CAT are being posted as imaged to [Docker Hub](https://hub.docker.com/r/digitalmethodsinitiative/4cat). You may wish to update to a new version.
 
 Generally it should be easy to update from one version to another and may not require anything more than `git pull`, but some changes require update to python libraries, the 4CAT database, or other larger structural changes. In those instances a migrate script will be created [here](https://github.com/digitalmethodsinitiative/4cat/tree/master/helper-scripts/migrate) which can be run via `python helper-scripts/migrate.py`.
 
 # Docker versions
-For Docker, you can rebuild the images if you built from a local clone of the repository or pull a different version from [Docker Hub](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat).
+For Docker, you can rebuild the images if you built from a local clone of the repository or pull a different version from [Docker Hub](https://hub.docker.com/r/digitalmethodsinitiative/4cat).
 
 In earlier versions of 4CAT ([v1.25 February 2022 Snapshot](https://github.com/digitalmethodsinitiative/4cat/releases/tag/v1.25) and before), configuration options were stored in the `config.py` file instead of the database. If you made any changes to that file, you will want to copy it from your 4CAT container prior to recreating it via `docker cp 4cat_backend:/usr/src/app/config.py ./` to copy it to your current working directory.
 
