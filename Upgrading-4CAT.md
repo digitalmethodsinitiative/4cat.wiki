@@ -38,7 +38,7 @@ In Docker, the 4CAT web interface upgrade feature modifies both the volume data 
 
 ## Upgrading older 4CAT Versions
 
-### Docker 4CAT releases v1.30 to v1.32
+### Docker 4CAT releases v1.30 to v1.33
 An [issue](https://github.com/digitalmethodsinitiative/4cat/issues/356) was identified that caused the interactive upgrade process to fail in our Docker setup (a GitHub update in the Docker image build process causes 4CAT to not be able to update its own code). In order to upgrade any of these versions, you must upgrade [via the command line instructions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#upgrading-via-the-command-line).
 
 ### Docker PRIOR to v1.26
