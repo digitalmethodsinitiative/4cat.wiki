@@ -8,7 +8,7 @@ If you have already installed 4CAT and want to upgrade to the [latest release](h
 4. If a new version is available, click the 'Upgrade' button. Make sure to carefully read the instructions on the page first.
 
 ### Note on Docker instances
-The above method works on Docker instances, however may cause some slow downs if your deployment strategy involves frequently redeploying 4CAT from the Docker image. [System admins may wish to read these additional notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/_edit#docker-installations).
+The above method works on Docker instances, however may cause some slow downs if your deployment strategy involves frequently redeploying 4CAT from the Docker image. [System admins may wish to read these additional notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#docker-installations).
 
 ## Upgrading via the command line
 
@@ -34,7 +34,7 @@ The above method works on Docker instances, however may cause some slow downs if
 ## Additional notes
 
 ### Docker installations
-In Docker, the 4CAT web interface upgrade feature modifies both the volume data (which persists) and the container itself (which persists when stopping and starting containers, but NOT when building or redeploying from an existing 4CAT image). You will thus notice no difference if you keep the existing Docker container and stop and start it as needed. However, if you run 4CAT from the a Docker image, you may experience slowdowns after upgrading. When deploying with an older existing image, 4CAT will read the persistent volume information and upgrade the containers again to the current version. Depending on your setup, it may be faster/more efficient to download the most recent 4CAT image and deploy using that image. I.e., [to follow the command line instructions on updating 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/_edit#docker-installation).
+In Docker, the 4CAT web interface upgrade feature modifies both the volume data (which persists) and the container itself (which persists when stopping and starting containers, but NOT when building or redeploying from an existing 4CAT image). You will thus notice no difference if you keep the existing Docker container and stop and start it as needed. However, if you run 4CAT from the a Docker image, you may experience slowdowns after upgrading. When deploying with an older existing image, 4CAT will read the persistent volume information and upgrade the containers again to the current version. Depending on your setup, it may be faster/more efficient to download the most recent 4CAT image and deploy using that image. I.e., [to follow the command line instructions on updating 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#docker-installation).
 
 ## Upgrading older 4CAT Versions
 
