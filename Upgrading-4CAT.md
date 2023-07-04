@@ -12,7 +12,7 @@ The above method works on Docker instances, however may cause some slow downs if
 
 ## Upgrading via the command line
 
-### Docker installation
+### Docker - how to upgrade with command
 
 1. Navigate to the folder in which the `docker-compose.yml` file you used to build the containers is located
 2. Remove the existing containers
@@ -25,7 +25,7 @@ The above method works on Docker instances, however may cause some slow downs if
 4. Redeploy the containers
   -  `docker-compose up -d`
 
-### Manual installation
+### Manual installation - how to upgrade with command
 
 1. Open a terminal and navigate to the folder 4CAT is running from
 2. (Optionally) activate the virtual environment
