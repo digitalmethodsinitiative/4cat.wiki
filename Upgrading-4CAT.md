@@ -21,7 +21,7 @@ The above method works on Docker instances, however may cause some slow downs if
   -  You can find these in the .zip file you download via the [releases](https://github.com/digitalmethodsinitiative/4cat/releases) page or [.env here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) and [docker-compose.yml here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml).
   -  Edit the `.env` as necessary (compare with settings from your old `.env` file)
 3. Download the latest 4CAT image
-  -  `docker-compose pull`  (Docker will download the version designated in the `.env` file under `DOCKER_TAG`)
+  -  `docker-compose pull`  (Docker will download the version designated in the `.env` file set as `DOCKER_TAG`)
 4. Redeploy the containers
   -  `docker-compose up -d`
 
