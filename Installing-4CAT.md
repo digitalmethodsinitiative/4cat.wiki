@@ -6,6 +6,7 @@ Please note that at this time, scraping 4chan, 8chan, and 8kun require Sphinx fo
 
 ## Install 4CAT via Docker
 The recommended method is to use [Docker](https://www.docker.com/).
+
 A video walkthrough installing 4CAT via Docker can be found on [YouTube here](https://youtu.be/oWsB7bvNfOY).
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop), and start it. Note that on Windows, you may need to ensure that WSL (Windows Subsystem for Linux) integration is enabled in Docker. You can find this in the Docker setting in Settings -> Resources-> WSL Integration -> Enable integration with required distros.
