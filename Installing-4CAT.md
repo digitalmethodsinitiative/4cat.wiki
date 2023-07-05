@@ -22,7 +22,6 @@ A video walkthrough installing 4CAT via Docker can be found on [YouTube here](ht
 
 ### Common issues w/ Docker
 - http://localhost:80 opens an incorrect page such as the Docker welcome page (from their starter project). Try pressing F5 to reload or clearing your browser cache and then reloading the page.
-- Occasionally, on the first build, there is a bug where the frontend fails to start because the backend takes longer than normal to install. On successful installation, you should see three containers running in the Docker UI or running `docker ps`. If the frontend is missing, start that container again via the UI or run `docker start 4cat_frontend`.
 
 ### Customizable: Use a local clone of 4CAT in order to customize files
 Note: you can of course edit files directly in the Docker containers from the simple install, however, these will be lost if you rebuild the containers.
