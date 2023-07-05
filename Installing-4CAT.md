@@ -23,7 +23,7 @@ A video walkthrough installing 4CAT via Docker can be found on [YouTube here](ht
 ### Common issues w/ Docker
 - http://localhost:80 opens an incorrect page such as the Docker welcome page (from their starter project). Try pressing F5 to reload or clearing your browser cache and then reloading the page.
 
-### Customizable: Use a local clone of 4CAT in order to customize files
+### Customizable: Use a local clone of 4CAT in order to develop new datasources and processors
 Note: you can of course edit files directly in the Docker containers from the simple install, however, these will be lost if you rebuild the containers.
 
 2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
