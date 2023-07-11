@@ -20,6 +20,7 @@ The above method works on Docker instances, however may cause some slow downs if
 3. Download the `docker-compose.yml` and the `.env` files associated with your desired version. 
   -  You can find these in the .zip file you download via the [releases](https://github.com/digitalmethodsinitiative/4cat/releases) page or [.env here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) and [docker-compose.yml here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml).
   -  Edit the `.env` as necessary (compare with settings from your old `.env` file); please ensure the Docker Volume names correspond with your previous installation to ensure the installation uses your previous data (this is the likeliest disconnect to verify if you do not have access to your data after upgrading; identify the correct name in Docker and repeat these steps)
+  - See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes) for more information, such as [Postgres database versions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#Postgres Versions).
 4. Download the latest 4CAT image
   -  `docker-compose pull`  (Docker will download the version designated in the `.env` file set as `DOCKER_TAG`)
 5. Redeploy the containers
@@ -35,6 +36,9 @@ The above method works on Docker instances, however may cause some slow downs if
 
 ### Docker installations
 In Docker, the 4CAT web interface upgrade feature modifies both the volume data (which persists) and the container itself (which persists when stopping and starting containers, but NOT when building or redeploying from an existing 4CAT image). You will thus notice no difference if you keep the existing Docker container and stop and start it as needed. However, if you run 4CAT from the a Docker image, you may experience slowdowns after upgrading. When deploying with an older existing image, 4CAT will read the persistent volume information and upgrade the containers again to the current version. Depending on your setup, it may be faster/more efficient to download the most recent 4CAT image and deploy using that image. I.e., [to follow the command line instructions on updating 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#upgrading-via-the-command-line).
+
+### Postgres Versions
+When upgrading 4CAT it is possible that your database is from a previous version of Postgres that is incompatible with their latest Docker image. You may see a message when redeploying 4CAT similar to `The data directory was initialized by PostgreSQL version 14, which is not compatible with this version 15.3 (Debian 15.3-1.pgdg120+1).` In that case, you can either follow postgres's instructions to update your database or edit the `.env` file to continue using the older database version (i.e., edit `POSTGRES_TAG` to the corresponding version, `14` in this case).
 
 ## Upgrading older 4CAT Versions
 
