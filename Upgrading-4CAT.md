@@ -32,6 +32,8 @@ The above method works on Docker instances, however may cause some slow downs if
 2. (Optionally) activate the virtual environment
 3. Run `python3 helper-scripts/migrate.py --release --restart` and follow the instructions
 
+Optionally, you can run the latest development version (i.e. the `master` branch of this repository) by running `python3 helper-scripts/migrate.py --branch master --restart`. Note that this is **UNSUPPORTED** and that this branch may contain more bugs than the regular releases.
+
 ## Additional notes
 
 ### Docker installations
