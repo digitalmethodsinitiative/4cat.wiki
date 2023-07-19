@@ -105,7 +105,7 @@ You will need to run the `./indexer --all` in order to update Sphinx's indexes w
 Note: As you add more data from your scrapes, you will need to rerun `indexer` to ensure the new data is searchable. We do this nightly on our own servers.
 
 # Known Issues
-- On Windows, you might encounter the error `The code execution cannot proceed because ssleay32.dll was not found` ([see also this page](https://www.sqlshack.com/getting-started-with-sphinx-search-engine/)). This can be solved by downloading Sphinx version 3.1.1. and copy-pasting the following files from the 3.1.1. `bin` directory to your 3.3.1 `bin` directory:
+- On Windows, you might encounter the error `The code execution cannot proceed because ssleay32.dll was not found` ([see also this page](https://www.sqlshack.com/getting-started-with-sphinx-search-engine/)). This can be solved by downloading [Sphinx version 3.1.1](https://sphinxsearch.com/downloads/sphinx-3.1.1-612d99f-windows-amd64.zip/thankyou.html). and copy-pasting the following files from the 3.1.1. `bin` directory to your 3.3.1 `bin` directory:
   - libeay32.dll
   - msvcr120.dll
   - ssleay32.dll
