@@ -24,26 +24,27 @@ Note: As you add more data from your scrapes, you will need to rerun `indexer` t
 Sphinx has been tested to work alongside the Docker setup. Development and testing may be done in the future to incorporate it natively.
 
 ## Step 1: Add database tables for 4chan, 8chun, and 8kun as desired (found in there respective `datasources/` folders, e.g. `datasources/fourchan/`).
-There are README.md files with additional context, but 4chan, 8chan, and 8kun all follow this setup.
+There are README.md files with additional context in the `datasources` folders, but 4chan, 8chan, and 8kun all follow this setup.
 ### Example adding necessary tables for 4chan to the `fourcat` database
 ```
 docker exec -it 4cat_backend /bin/bash
 cd datasources/fourchan/
 psql --host=db --port=5432 --user=fourcat --dbname=fourcat -f database.sql
 ```
-### Enable the datasources in 4CAT prior to running 
-Navigate to Control Panel -> Settings -> Datasources and enable the desired datasources.
-![image](https://github.com/digitalmethodsinitiative/4cat/assets/32108944/f2a4fb43-8713-4d31-8fa6-4002e87f076a)
 
 ## Step 2: create sphinx.conf
+### Enable the desired datasources prior to creating the `sphinx.conf` file
+Navigate to Control Panel -> Settings -> Datasources in 4CAT and enable the desired datasources.
+![image](https://github.com/digitalmethodsinitiative/4cat/assets/32108944/f2a4fb43-8713-4d31-8fa6-4002e87f076a)
+
 ### Create sphinx.conf file
 After enabling the desired datasources, you can create a `sphinx.conf` file.
 - run `docker exec 4cat_backend python3 helper-scripts/generate_sphinx_config.py`
 - copy the `sphinx.conf` file to host current directory in order to edit the file `docker cp 4cat_backend:/usr/src/app/helper-scripts/sphinx.conf ./`
 
 ### Update sphinx.conf file
- - change sql_host to 4cat db container name `sql_host = db`
- - change listen host to 0.0.0.0 (not sure exactly why change is needed TBH)
+ - ensure `sql_host` is the 4CAT database container name, e.g., `sql_host = db` (older 4CAT versions did not do this automatically)
+ - change the `listen` hosts to `0.0.0.0` from `localhost` (allowing Sphinx to receive connections from other containers and, if desired, your host machine)
  ```
  listen = 0.0.0.0:9213
  listen = 0.0.0.0:9306:mysql41
@@ -51,16 +52,21 @@ After enabling the desired datasources, you can create a `sphinx.conf` file.
 ## Step 3: create sphinxsearch container
 [Docker image here](https://hub.docker.com/r/macbre/sphinxsearch)
 ```
-docker run -it --publish 9306 macbre/sphinxsearch:3.3.1 /bin/sh
+docker run -it --publish 9306 --name 4cat_sphinx -d macbre/sphinxsearch:3.3.1 /bin/sh
 ```
 
 ## Step 4: connect sphinx container to existing 4cat network 
 `docker network ls`
 `docker network connect network_id sphinx_container_id`
 
-## Step 5: update datasources/fourchan/search_4chan.py
+## Step 5: Update Sphinx host setting in 4CAT
+Edit the "Sphinx host" setting in 4CAT via Control Panel -> Settings -> 4CAT Tool Settings
+- run `docker network inspect 4cat_default` after adding the sphinx container to the network and find the new sphinx container in the Container section and record the IPv4Address.
+- edit the "Sphinx host" setting in the 4CAT Control Panel to the Sphinx IP address
+
+### Note on older 4CAT versions
 Prior to 2023-07, the host for Sphinx was hard-coded to run alongside 4CAT, but it must be updated for a Docker container setup.
-[This line](https://github.com/digitalmethodsinitiative/4cat/blob/c2f04c60afb10027fdc178110cd27273e40e69c2/datasources/fourchan/search_4chan.py#L804) needs to be updated in relevant datasources.
+The 4chan datasource alone must be edited. Change [this line in `datasources/fourchan/search_4chan.py`](https://github.com/digitalmethodsinitiative/4cat/blob/c2f04c60afb10027fdc178110cd27273e40e69c2/datasources/fourchan/search_4chan.py#L804) to the Sphinx container IP address.
 - Change `MySQLDatabase` host (default is `localhost`) to docker IP address found via inspecting 4cat docker network `docker network inspect 4cat_default`. (You can copy the file to your host directory in order to edit via `docker cp 4cat_backend:/usr/src/app/datasources/fourchan/search_4chan.py ./` or edit directly in the container if desired.)
 - after updating, copy to `4cat_backend` container (i.e., `docker cp datasources/fourchan/search_4chan.py 4cat_backend:/usr/src/app/datasources/fourchan/`)
 
@@ -79,5 +85,5 @@ mkdir data/binlog
 ./searchd
 
 ## Troubleshooting
-- can check what sphinx is listening for  
+- can check what sphinx is listening for by running the following in the sphinx container (`docker exec -it sphinx_container_id /bin/bash`)
 `netstat -nlp`
