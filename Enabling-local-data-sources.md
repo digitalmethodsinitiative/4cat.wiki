@@ -1,39 +1,49 @@
-Some local data sources, like 4chan, require a full-text search engine for keyword
-search. 4CAT is currently compatible with the [Sphinx](https://sphinxsearch.com)
-full-text search engine.
+Most of 4CAT's data sources use external APIs. However, the tool is also capable of capturing, storing, and querying locally saved data, for instance with 4chan and 8kun data (see the data source overview for a list of all local data sources). These data are stored in a PostgreSQL database and can be queried with [Sphinx search](http://sphinxsearch.com/). See the data source 
 
-Before you can start Sphinx, we need to enable 
+This page explains how to enable the collection and querying of local data sources.
 
 ## Enable local data source collection
 
-### Step 1: Add database tables
-Before we install Sphinx, we first need to make sure that we are actually collecting data in our local databases.
-If you haven't done so already, we first need to generate the relevant database tables for the local data sources you want to add.
-Instructions per data source can be found in the README.md files in their respective `datasources/` folder (e.g. `datasources/fourchan/`).
-4chan, 8chan, and 8kun all follow the same steps.
+The first step is to enable the collection of locally stored data.
 
-#### Example adding necessary tables for 4chan to the `fourcat` database
+### Step 1: Add database tables
+We first need to generate the database tables for the local data sources you want to add.
+This is done by running the SQL query stored in the `database.sql` file in the data source's `datasources/` folder (e.g. `datasources/fourchan/database.sql`).
+How to run this SQL query will depend on your specific installation. Usually, this involves running a command through `psql`. On local 4CAT installations, you can also use the query tool in software like pgAdmin.
+For example, the following code adds the database tables for 4chan collection to a `fourcat` database in a Docker installation:
 ```
 docker exec -it 4cat_backend /bin/bash
 cd datasources/fourchan/
 psql --host=db --port=5432 --user=fourcat --dbname=fourcat -f database.sql
 ```
-### Step 2: Enable the datasources in 4CAT user interface
-Navigate to Control Panel -> Settings -> Datasources in 4CAT and enable the desired datasources.
+### Step 2: Enable the data source
+Once the database tables are generated, let's enable the data source through 4CAT's Web interface.
+Navigate to `Control Panel` -> `Settings` -> `Data sources` in 4CAT. Then, enable the desired data sources by checking the checkmark.
 ![image](https://github.com/digitalmethodsinitiative/4cat/assets/32108944/f2a4fb43-8713-4d31-8fa6-4002e87f076a)
 
-### Step 3: Set individual datasource settings
+### Step 3: Set individual data source settings
+Enabling a local data source generates a specific menu for that data source on the `Data sources` settings page in the `Control Panel`. Here you might want to make some adjustments. For instance, for imageboards, you have to specify which boards you want to scrape, for instance by adding 4chan/pol/ like so: 
+
+
 Navigate to Control Panel -> Settings -> 4chan search, enable collecting and select desired boards, then save.
 ![image](https://github.com/digitalmethodsinitiative/4cat/assets/32108944/dda3ea12-ac95-44a6-9e95-07fbc9a10789)
 
+
+You can add more than one board to the list, e.g. `["pol", "v", "fit"]`. You can also specify the interval with which boards are scraped, and whether to also download images.
+
 ### Step 4: Restart 4CAT to start collection
-Go to Control Panel -> Restart or Upgrade and click the Restart button or use the Docker Desktop interface to stop and start the `4cat_backend` container.
+Go to `Control Panel` -> `Restart or Upgrade` and click the `Restart` button. If you're using Docker, you can also use the Docker Desktop interface to stop and start the `4cat_backend` container.
 
 After 4CAT restarts, you should begin to see log messages showing collected data.
 
-Now it's time to install Sphinx. If you're using Docker, continue with the instructions below. If you're running 4CAT manually, see [Installing Sphinx manually](#Installing Sphinx manually).
+Congrats! You're collecting data in a local PostgreSQL database.
 
-## Installing Sphinx via a Docker container
+## Enabling text search
+The data source will now show up in the `Create dataset` page. However, for most local data sources, you will have to run a full-text search engine to execute text queries. To do so, we need to install Sphinx search and index the database.
+
+The instructions will differ based on whether you're using 4CAT through Docker or if you're running it manually.
+
+## Installing Sphinx via Docker
 
 ### Step 1: Create a sphinx.conf file
 Note: your desired datasources must be enabled per step 3 above prior to creating the `sphinx.conf` file
