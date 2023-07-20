@@ -120,7 +120,9 @@ mkdir ../data/binlog
 ./searchd
 ```
 
-This generates full-text search indexes for all the local data sources you enabled and actives Sphinx. Make sure to leave this process running!
+This generates full-text search indexes for all the local data sources you enabled and actives Sphinx. Make sure to the container running and restart `./searchd` whenever you restart the container!
+
+To index newly collected posts, you can run `docker exec 4cat_sphinx /bin/sh -c "cd /opt/sphinx/sphinx-3.3.1/bin/ && ./indexer --all --rotate"` whenever the container is running.
 
 #### Docker troubleshooting
 - You can check what Sphinx is listening to by running the following commend in the sphinx container (`docker exec -it sphinx_container_id /bin/bash`)
@@ -142,7 +144,7 @@ If you're not using Docker, you can also install and run Sphinx manually.
 ***
 
 
-Sphinx is now ready for search via 4CAT!
+## Sphinx is now ready for search via 4CAT!
 
 You will need to re-run the indexer (`docker exec 4cat_sphinx /bin/sh -c "cd /opt/sphinx/sphinx-3.3.1/bin/ && ./indexer --all --rotate"` for Docker, `./indexer --all` for Linux, and `indexer.exe --all` for Windows) to update Sphinx's indexes with newly collected data. As your data grows, this can take a lot of time, so we run the indexer nightly via a `cronjob` script.
 
