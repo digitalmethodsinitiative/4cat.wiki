@@ -1,4 +1,6 @@
-Most of 4CAT's data sources use external APIs. However, the tool is also capable of capturing, storing, and querying locally saved data, for instance with 4chan and 8kun data (see the [data source overview](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources) for a list of all local data sources). These data are stored in a PostgreSQL database and can be queried with [Sphinx search](http://sphinxsearch.com/). See the data source 
+Most of 4CAT's data sources use external APIs. However, the tool is also capable of capturing, storing, and querying locally saved data, for instance with 4chan and 8kun data (see the [data source overview](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources) for a list of all local data sources). These data are stored in a PostgreSQL database and can be queried with [Sphinx search](http://sphinxsearch.com/).
+***
+
 
 This page explains how to enable the collection and querying of local data sources.
 
@@ -47,6 +49,10 @@ After 4CAT restarts, you should begin to see log messages showing collected data
 
 
 Congrats! You're collecting data in a local PostgreSQL database. The data source will now show up in the `Create dataset` page.
+
+
+***
+
 
 ## Enabling text search
 However, to execute queries for most local data sources, you will have to run a full-text search engine. To do so, we need to install Sphinx search and index the database.
@@ -132,7 +138,12 @@ If you're not using Docker, you can also install and run Sphinx manually.
 
 [See the Sphinx docs for more information](http://sphinxsearch.com/docs/sphinx3.html#getting-started-on-linux-and-macos).
 
-### Sphinx is now ready for search via 4CAT!
+
+***
+
+
+Sphinx is now ready for search via 4CAT!
+
 You will need to re-run the indexer (`./indexer --all` for Linux and `indexer.exe --all` for Windows) to update Sphinx's indexes with newly collected data. As your data grows, this can take a lot of time, so we run the indexer nightly via a `cronjob` script.
 
 ## Known Issues
