@@ -144,7 +144,7 @@ If you're not using Docker, you can also install and run Sphinx manually.
 
 Sphinx is now ready for search via 4CAT!
 
-You will need to re-run the indexer (`./indexer --all` for Linux and `indexer.exe --all` for Windows) to update Sphinx's indexes with newly collected data. As your data grows, this can take a lot of time, so we run the indexer nightly via a `cronjob` script.
+You will need to re-run the indexer (`docker exec 4cat_sphinx /bin/sh -c "cd /opt/sphinx/sphinx-3.3.1/bin/ && ./indexer --all --rotate"` for Docker, `./indexer --all` for Linux, and `indexer.exe --all` for Windows) to update Sphinx's indexes with newly collected data. As your data grows, this can take a lot of time, so we run the indexer nightly via a `cronjob` script.
 
 ## Known Issues
 - On Windows, you might encounter the error `The code execution cannot proceed because ssleay32.dll was not found` ([see also this page](https://www.sqlshack.com/getting-started-with-sphinx-search-engine/)). This can be solved by downloading [Sphinx version 3.1.1](https://sphinxsearch.com/downloads/sphinx-3.1.1-612d99f-windows-amd64.zip/thankyou.html). and copy-pasting the following files from the 3.1.1. `bin` directory to your 3.3.1 `bin` directory:
