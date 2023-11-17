@@ -36,21 +36,6 @@ The value set for these options, when running the processor, may then be accesse
 ```
     def process():
         input_text = self.parameters.get("sample-input")
-        input_text = self.parameters.get("sample-input", self.options["sample-input"]["default"]) # Will return "all"
-```
-
-```python3
-class SomeProcessor(BasicProcessor):
-  options = {
-    "query": {
-      "type": UserInput.OPTION_TEXT,
-      "help": "Search query",
-    },
-    "timespan": {
-      "type": UserInput.OPTION_DATERANGE,
-      "help": "daterange"
-    }
-  }
 ```
 
 and so on. Each option can have a number of settings; `type` and `help` are the only ones that are strictly required, but moresettings are available (see below).
