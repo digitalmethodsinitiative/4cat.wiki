@@ -45,7 +45,7 @@ def validate_query(query, request, user):
 
 The method is called *after* user input has been parsed. The parsed input is passed on to the method as its `query` parameter. The return value of the method is what is in the end stored in the metadata of the dataset the processor is operating on.
 
-The `validate_query` method can raise the following exceptions to indicate issues with the input:
+The `validate_query` method can raise the following exceptions (`from common.lib.exceptions import *`) to indicate issues with the input:
 
 * `QueryNeedsFurtherInputException`: If the input was valid, but further data is needed. This can be used to build 'wizard'-style processors. The exception can be passed a `config` argument, containing an option definition (as discussed above) describing what further input is needed.
 * `QueryNeedsExplicitConfirmationException`: If the input was valid, but user confirmation is required before the processor can run. The message passed with the exception is used as the confirmation question shown to the user. After confirming, there will be an additional key `frontend-confirm` in the `query` dictionary with `True` as its value.
@@ -123,7 +123,7 @@ Makes the availability of the option contingent on the value of another option. 
 * `"requires": "model^=openai"`: Enable if `model` starts with `openai`.
 * `"requires": "model$=openai"`: Enable if `model` ends with `openai`.
 
-If the `requires` condition is not met, a processor behaves as if the option does not exist at all, i.e. no value is stored for it.
+If the `requires` condition is not met, a processor behaves as if the option does not exist at all, i.e. no value is parsed or stored for it.
 
 Behaviour for options whose `requires` condition involves the value of other options with a `requires` setting is undefined (i.e. you shouldn't try to use nested conditionals).
 
