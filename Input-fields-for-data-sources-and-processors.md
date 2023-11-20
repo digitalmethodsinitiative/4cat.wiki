@@ -151,7 +151,7 @@ Makes the availability of the option contingent on the value of another option. 
 
 If the `requires` condition is not met, a processor behaves as if the option does not exist at all, i.e. no value is parsed or stored for it.
 
-Behaviour for options whose `requires` condition involves the value of other options with a `requires` setting is undefined (i.e. you shouldn't try to use nested conditionals).
+Behaviour for options whose `requires` condition involves the value of other options with a `requires` setting is undefined (i.e. you shouldn't try to use nested conditionals). Consider using `QueryNeedsFurtherInputException` (see above) instead if you need this.
 
 ### `sensitive`
 Optional.
