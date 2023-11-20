@@ -73,8 +73,8 @@ The method is called *after* user input has been parsed. The parsed input is pas
 
 The `validate_query` method can raise the following exceptions (`from common.lib.exceptions import *`) to indicate issues with the input:
 
-* `QueryNeedsFurtherInputException`: If the input was valid, but further data is needed. This can be used to build 'wizard'-style processors. The exception can be passed a `config` argument, containing an option definition (as discussed above) describing what further input is needed.
-* `QueryNeedsExplicitConfirmationException`: If the input was valid, but user confirmation is required before the processor can run. The message passed with the exception is used as the confirmation question shown to the user. After confirming, there will be an additional key `frontend-confirm` in the `query` dictionary with `True` as its value.
+* `QueryNeedsFurtherInputException`: If the input was valid, but further data is needed. This can be used to build 'wizard'-style processors. The exception can be passed a `config` argument, containing an option definition (as discussed above) describing what further input is needed. This is currently only supported for data source options.
+* `QueryNeedsExplicitConfirmationException`: If the input was valid, but user confirmation is required before the processor can run. The message passed with the exception is used as the confirmation question shown to the user. After confirming, there will be an additional key `frontend-confirm` in the `query` dictionary with `True` as its value. This is currently only supported for data source options.
 * `QueryParametersException`: If the input was invalid. The message passed with the exception is shown as an error message.
 
 ## Settings
