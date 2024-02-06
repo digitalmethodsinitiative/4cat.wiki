@@ -10,21 +10,25 @@ If you have already installed 4CAT and want to upgrade to the [latest release](h
 ### Note on Docker instances
 The above method works on Docker instances, however may cause some slow downs if your deployment strategy involves frequently redeploying 4CAT from the Docker image. [System admins may wish to read these additional notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes).
 
+Note: Early Docker V1 used the `docker-compose` command, but V2 version use `docker compose`. [There are differences between the two commands, but they should not effect the following commands to upgrade 4CAT](https://docs.docker.com/compose/migrate/). I.e., older Docker versions can replace `docker compose` with `docker-compose`.
+
+
 ## Upgrading via the command line
 
 ### Docker - how to upgrade with command
 
 1. Navigate to the folder in which the `docker-compose.yml` file you used to build the containers is located
 2. Remove the existing containers
-  -  `docker-compose down`
+  -  `docker compose down`
 3. Download the `docker-compose.yml` and the `.env` files associated with your desired version. 
   -  You can find these in the .zip file you download via the [releases](https://github.com/digitalmethodsinitiative/4cat/releases) page or [.env here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) and [docker-compose.yml here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml).
   -  Edit the `.env` as necessary (compare with settings from your old `.env` file); please ensure the Docker Volume names correspond with your previous installation to ensure the installation uses your previous data (this is the likeliest disconnect to verify if you do not have access to your data after upgrading; identify the correct name in Docker and repeat these steps)
-  - See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes) for more information, such as [Postgres database versions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#postgres-versions).
 4. Download the latest 4CAT image
-  -  `docker-compose pull`  (Docker will download the version designated in the `.env` file set as `DOCKER_TAG`)
+  -  `docker compose pull`  (Docker will download the version designated in the `.env` file set as `DOCKER_TAG`)
 5. Redeploy the containers
-  -  `docker-compose up -d`
+  -  `docker compose up -d`
+
+See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes) for more information, such as [Postgres database versions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#postgres-versions).
 
 ### Manual installation - how to upgrade with command
 
