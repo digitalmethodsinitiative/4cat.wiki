@@ -67,3 +67,262 @@ Additionally, because search workers are (after a fashion) architecturally equiv
 People can use 4CAT to create new datasets with your data source. To this end, the data source should define an interface through which dataset parameters may be set via the `options` property or `get_options()` method (see above). Data sources can additionally contain a folder `webtool` with the following files:
 
 * `views.py`: Optional. This can define additional views for the 4CAT Flask app. Any function defined in this file will be available as a view via `/api/datasource-call/[datasource-id]/[function name]/`. Functions should have the signature `function(request, user, **kwargs)`: `request` and `user` are objects supplied by Flask, `**kwargs` is all HTTP GET parameters as keyword arguments. The function should return an object (remember that in Python everything is an object), which will be serialised as JSON as the view output.
+
+# Walkthru Datasource Example
+Let’s create a simple datasource that searches Wikipedia articles and collects the results.
+According to the [Wikimedia API documentation]( https://api.wikimedia.org/wiki/Getting_started_with_Wikimedia_APIs), we need to create an account and generate an API key (for personal use is fine).
+## File structure
+1.	We will create a new folder in 4CAT’s datasources folder called “wikipedia”.
+2.	Inside this folder, we create a file called `__init__.py` and one called `search_wikipedia.py`.
+### Step 1: The `__init__.py` file
+A simple `__init__.py` file is all we need for 4CAT to recognize our new datasource.
+```
+"""
+Initialize Wikipedia data source
+"""
+
+# An init_datasource function is expected to be available to initialize this
+# data source. A default function that does this is available from the
+# backend helpers library.
+from common.lib.helpers import init_datasource
+
+# Internal identifier for this data source
+DATASOURCE = "wikipedia" # this will be used internally
+NAME = "Wikipedia" # this will be displayed via the UI
+```
+### Step 2: A new `Search` class in the file `search_wikipedia.py`
+This file will contain a new class from our generic `Search` class. There are some basic information needed:
+-	`type` acts as the job identifier in our database; Search workers must end in `-search` otherwise they may not be identified correctly
+-	`title` will display in the frontend UI for users to distinguish this datasource
+-	`extension` defaults to “csv”, but this API returns JSON objects so we will store them as “ndjson” (which stores one JSON object per line in a file)
+-	`is_local` is either `True` or `False` and denotes whether the data is already store locally (e.g., in a database); this is not as it is retrieved from an API
+-	`is_static` is either `True` or `False` and denotes whether the data is continuously updated (only applies to local datasources)
+-	`references` is not required, but, if provided, can give context to other users as to how the data is collected and what it represents
+```
+"""
+Wikipedia article search
+"""
+from backend.lib.search import Search
+
+class SearchWikipedia(Search):
+    """
+    Get Wikipedia articles via Wikimedia's API
+    """
+    type = "wikipedia-search"  # job ID
+    title = "Wikipedia Search"
+    extension = "ndjson"
+    is_local = False    # Whether this datasource is locally scraped
+    is_static = False   # Whether this datasource is still updated
+
+    references = [
+        "[Wikimedia API](https://api.wikimedia.org/wiki/Searching_for_Wikipedia_articles_using_Python)",
+    ]
+```
+### Step 3: Add methods to `SearchWikipedia` class
+Next we will add the required methods to our class. Only three methods are required: `get_options`, `validate_query`, and `get_items`, but a fourth method `map_item` is needed since we are handling JSON data.
+
+#### Method 1: `get_options`
+First, `get_options` defines the parameters a user inputs in 4CAT’s frontend UI to create a new dataset. We will simply ask for the API key and a query, but there are many more possible option types which you can [read about here]( https://github.com/digitalmethodsinitiative/4cat/wiki/Input-fields-for-data-sources-and-processors#settings).
+
+Add this import to the top of your search worker file:
+```
+from common.lib.user_input import UserInput
+```
+And this method to the `SearchWikipedia` class:
+```
+    @classmethod
+    def get_options(cls, parent_dataset=None, user=None):
+        """
+        Options for the user to provide in order to run the search
+
+        :param parent_dataset:  Should always be None
+        :param user:  User to provide options for
+        :return dict:  Data source options
+        """
+
+        options = {
+            "intro-1": {
+                "type": UserInput.OPTION_INFO,
+                "help": "Search Wikipedia articles and retreive their metadata. You will need a Wikimedia API key which can be obtained by creating a user account and request a personal API key. They provide [instructions here.](https://api.wikimedia.org/wiki/Getting_started_with_Wikimedia_APIs)"
+            },
+            "api_key": {
+                "type": UserInput.OPTION_TEXT,
+                "sensitive": True, # Ensures 4CAT knows to keep this value secret and not stored in the 4CAT database
+                "cache": True, # Allows the value to be cached by the user's browser to use again
+                "help": "API Key" # “help” text is displayed for the user to view in the UI
+            },
+            "query": {
+                "type": UserInput.OPTION_TEXT,
+                "help": "Search query"
+            },
+        }
+        
+        return options
+```
+#### Method 2: `validate_query`
+Next the `validate_query` method is required. It takes the option inputs provided by the user and can be used to ensure they meet certain requirements. It then provides the dictionary of options to the `get_items` method. For our example, we will just ensure they are not blank.
+
+Add the query exception to the top of our search worker file:
+```
+from common.lib.exceptions import QueryParametersException
+```
+And add the method to the `SearchWikipedia` class:
+```
+    @staticmethod
+    def validate_query(query, request, user):
+        """
+        Validate the options input needed to query the Wikipedia data source.
+
+        Will raise a QueryParametersException if invalid parameters are
+        encountered. Parameters are additionally sanitised.
+
+        :param dict query:  Query parameters, from client-side.
+        :param request:  Flask request
+        :param User user:  User object of user who has submitted the query
+        :return dict:  Safe query parameters
+        """
+        # Please provide an API key
+        if not query.get("api_key", None):
+            raise QueryParametersException("Please provide an API key.")
+
+        # Please provide some query
+        if not query.get("query", None):
+            raise QueryParametersException("Please provide a query.")
+
+        # Great, query is fine to return
+        return query
+```
+#### Method 3: `get_items`
+Next, we will do the meat of the work in the `get_items` method. This takes the parameters provided and collects the results from the API yielding them one by one (or all at once if desired).
+
+Add a couple more imports:
+```
+from datetime import datetime, timezone
+import requests
+from common.lib.exceptions import ProcessorInterruptedException
+```
+And this method to our SearchWikipedia class:
+```
+    def get_items(self, query):
+        """
+        Use the Wikimedia API to collect articles
+
+        :param query:
+        :return:
+        """
+        api_key = query.get("api_key") # corresponds to the "api_key" option in `get_options`
+        if api_key is None:
+            # Because API keys are not stored per the `sensitive` parameter in `get_options`, if this dataset was interrupted, it cannot be resumed
+            self.dataset.update_status(
+                "Wikipedia query failed or was interrupted; please create new query in order to provide your API key again.",
+                is_final=True)
+            return [] # No items to return
+
+        # Get the query
+        language_code = 'en' # Wikipedia needs a language code; we could add an option for this
+        search_query = query.get("query") # corresponds to the "query" option in `get_options`
+        number_of_results = 10 # Another great option to add
+        headers = {
+            'Authorization': api_key,
+            'User-Agent': '4CAT (4cat.nl)' # Be nice to open source resources and let them know who is using their API
+        }
+
+        base_url = 'https://api.wikimedia.org/core/v1/wikipedia/'
+        endpoint = '/search/page'
+        url = base_url + language_code + endpoint
+        parameters = {'q': search_query, 'limit': number_of_results}
+
+        self.dataset.update_status("Querying Wikimedia API for {}".format(search_query)) # update_status adds a message to the dataset's status log and to the UI
+        response = requests.get(url, headers=headers, params=parameters)
+        collection_time = datetime.now(tz=timezone.utc).timestamp() # Add a collection timestamp for metadata
+
+        if response.status_code != 200:
+            self.dataset.update_status(
+                "Wikimedia API query failed with status code {} and reason {}.".format(response.status_code, response.reason),
+                is_final=True)
+            return []
+
+        total_results = len(response.json()['pages'])
+        # Get the data
+        for i, article_result in enumerate(response.json()['pages']):
+            if self.interrupted:
+                # In this example, it is not necessary to check for interruptions, but if we were following up with more
+                # queries or collecting the actual articles, we would need to check 4CAT for interruptions
+                raise ProcessorInterruptedException("Interrupted while fetching articles from the Wikimedia API")
+
+            # It is a good practice to add some metadata to items such as collection time
+            article_result['4CAT_metadata'] = {"collected_at": collection_time, "query": search_query, 'language_code': language_code}
+
+            yield article_result
+            self.dataset.update_progress(i+1 / total_results) # update_progress updates the progress bar in the UI
+```
+#### Method 4: `map_item` (Only for NDJSON datasets) 
+Finally, we need to map the resultant JSON for 4CAT to understand which fields are relevant to the user. In a CSV file, 4CAT will use each column heading as the field names, but with JSONs this is not always possible.  Our Wikimedia articles are formatted like so:
+```
+{'id': 26903,
+ 'key': 'Solar_System',
+ 'title': 'Solar System',
+ 'excerpt': 'The <span class="searchmatch">Solar</span> <span class="searchmatch">System</span> is the gravitationally bound <span class="searchmatch">system</span> of the Sun and the objects that orbit it. The largest of these objects are the eight planets, which',
+ 'matched_title': None,
+ 'description': 'The Sun and objects orbiting it',
+ 'thumbnail': {'mimetype': 'image/jpeg',
+  'width': 60,
+  'height': 34,
+  'duration': None,
+  'url': '//upload.wikimedia.org/wikipedia/commons/thumb/1/19/Solar_System_true_color.jpg/60px-Solar_System_true_color.jpg'}}
+```
+We will use `map_item` to format as desired. The original NDJSON file will be saved, but analyses that require users to select columns or need specific fields will use this `map_item` method.
+
+Additional imports:
+```
+from common.lib.item_mapping import MappedItem
+```
+And the `map_item` method to add to `SearchWikipedia`:
+```
+    @staticmethod
+    def map_item(item):
+        """
+        Map a nested Wikipedia object to a flat dictionary
+
+        :param item:  Wikipedia object as originally returned by the VK API
+        :return dict:  Dictionary in the format expected by 4CAT
+        """
+        # We return a MappedItem object as that can allow us some flexibility to handle issues in the data (such as
+        # missing fields) and notify users if needed
+        fourcat_metadata = item.get('4CAT_metadata', {})
+        collected_at = datetime.fromtimestamp(item.get('4CAT_metadata', {}).get('collected_at'))
+        language = fourcat_metadata.get('language_code')
+
+        display_title = item['title']
+        article_url = 'https://' + language + '.wikipedia.org/wiki/' + item['key']
+
+        return MappedItem({
+            # Some fields are required by 4CAT
+            "id": item["id"],
+            "timestamp": collected_at.strftime("%Y-%m-%d %H:%M:%S"),
+            "body": item.get("excerpt", ""), # The "body" field is often used by default in 4CAT as the main text of the item
+            "author": "", # We don't have an author for Wikipedia articles, but it is a required field
+            "thread_id": "", # We don't have a thread ID for Wikipedia articles, but it is a required field
+
+            # Additional data
+            "link": article_url,
+            "subject": display_title, # "subject" is a commonly used field in 4CAT
+            "description": item.get("description", ""),
+            "image_url": "https:" + item.get("thumbnail", {}).get("url", "") if item.get("thumbnail") else "", # "image_url" is a commonly used field in 4CAT and should be a valid link for 4CAT to download later
+
+            # Metadata if desired; can be useful if we collected multiple queries and/or languages
+            "language_code": language,
+            "query": fourcat_metadata.get('query', ""),
+            "unix_timestamp": int(collected_at.timestamp()),
+        })
+```
+### Step 3: Activate your new datasource
+There we have it! Now you can restart 4CAT (both the backend and frontend as each need to register the new datasource) and activate your datasource via the Control Panel: 
+
+-	Control Panel -> Settings -> Data sources 
+-	Find your new datasource to enable and save! 
+-	Go to Create Dataset and try it out.
+
+### Troubleshooting tips
+-	You receive a 500 error message when trying to view the datasource
+Check your 4CAT frontend logs to see the error message. Most likely it has to do with `map_item` no properly handling the results.
