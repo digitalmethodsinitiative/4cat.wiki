@@ -1,5 +1,11 @@
 # Data sources
- 
+- [Overview](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source#overview)
+- [Installation code explained](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source#initialisation-code)
+- [Search workers explained](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source#search-workers)
+- [Web tool interface options](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source#web-tool-interface)
+- [Walkthru Example](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source#walkthru-datasource-example)
+
+# Overview
 4CAT is a modular tool. Its modules come in two varietes: data sources and processors. This article covers the former.
 
 Data sources are a collection of workers, processors and interface elements that extend 4CAT to allow scraping, processing and/or retrieving data for a given platform (such as Instagram, Reddit or Telegram). 4CAT has APIs that can do most of the scaffolding around this for you so data source can be quite lightweight and mostly focus on retrieving the actual data while 4CAT's back-end takes care of the scheduling, determining where the output should go, et cetera.
@@ -71,9 +77,17 @@ People can use 4CAT to create new datasets with your data source. To this end, t
 # Walkthru Datasource Example
 Let’s create a simple datasource that searches Wikipedia articles and collects the results.
 According to the [Wikimedia API documentation]( https://api.wikimedia.org/wiki/Getting_started_with_Wikimedia_APIs), we need to create an account and generate an API key (for personal use is fine).
+
 ## File structure
 1.	We will create a new folder in 4CAT’s datasources folder called “wikipedia”.
 2.	Inside this folder, we create a file called `__init__.py` and one called `search_wikipedia.py`.
+```
+datasources/
+    wikipedia/
+        __init__.py
+        search_wikipedia.py
+```
+
 ### Step 1: The `__init__.py` file
 A simple `__init__.py` file is all we need for 4CAT to recognize our new datasource.
 ```
