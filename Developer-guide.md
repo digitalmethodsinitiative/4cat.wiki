@@ -5,24 +5,26 @@ Interested in contributing to 4CAT or extending it with your own modules? The fo
 * [How to make a processor](https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor): On adding new analytical processors to 4CAT.
 * [Input fields](https://github.com/digitalmethodsinitiative/4cat/wiki/Input-fields-for-data-sources-and-processors): On the API to use for connecting data sources and processors to the web interface.
 
+### 4CAT tips
+- Using git to track changes, create a new branch or fork is the best way to developer 4CAT. The Docker 4CAT containers inherit the git branch you cloned and so you can use all of git's functionality inside the containers.
+- Logs are stored by default in the `logs` folder (`/usr/src/app/logs` inside Docker). In Docker, this folder is a shared volume so it is accessible/identical via both `4cat_backend` and `4cat_frontend` (as are `data` and `config`).
+- Commands to control 4CAT's backend:
+    - `python3 4cat-daemon.py status`
+    - `python3 4cat-daemon.py stop`
+    - `python3 4cat-daemon.py start`
+
 ## Developing in Docker
-Docker's containerized approach allows you to easily change 4CAT and its environment and redeploy your local application. You can make changes locally in your cloned 4CAT repository, shutdown you running 4CAT instance with `docker-compose down`, and then recreate the application with `docker-compose -f docker-compose_build.yml up --build -d`. This will rebuild your application following the `docker-compose_build.yml` file (ensure you use that file as opposed to `docker-compose.yml` since this file pulls our pre-built images directly from Docker Hub).
+Docker's containerized approach allows you to easily change 4CAT and its environment and redeploy your local application. You can make changes locally in your cloned 4CAT repository, shutdown your running 4CAT instance with `docker compose down`, and then recreate the application with `docker compose -f docker-compose_build.yml up --build -d`. This will rebuild your application with your local files following the `docker-compose_build.yml` file (ensure you use that file as opposed to `docker-compose.yml` since this file pulls our pre-built images directly from Docker Hub).
 Note: if you wish to remove **all** collected data as well, use `docker-compose down -v` which removes the volumes as well.
 
 Often it is not necessary to rebuild the entire application. If you only change certain files or create new processors/datasources, you can copy those files directly into your Docker 4CAT containers. `docker cp path/to/file 4cat_backend:/usr/src/app/path/to/file` will copy a file to the `4cat_backend` container. Remember to also copy the same files to the `4cat_frontend` container which works as a mirror to the backend. The frontend will generally pick up all changed files automatically so long as you refresh your browser, however, the backend will need to be restarted. You could restart the container in Docker desktop or run `docker exec 4cat_backend python3 4cat-daemon.py restart`.
 
 You can also connect directly to the containers with either the Docker GUI or the command `docker exec -it 4cat_backend /bin/bash` where you can run commands, test your python3 environment and files, and even edit files directly. (You could install your preferred text editor if you wish with a command such as `apt-get install nano` directly in the container.)
 
-### 4CAT tips
-- 4CAT containers inherit the git repository you cloned, so if you are using git to track changes and manage branches, you can use all of git's functionality inside the containers.
-- Logs are stored by default in `/usr/src/app/logs`. This is a shared volume so it is accessible via both `4cat_backend` and `4cat_frontend`. Main logs are generally shown in the docker logs as well, but this is not always the case (particularly the backend).
-- Additional backend commands:
-    - `python3 4cat-daemon.py status`
-    - `python3 4cat-daemon.py stop`
-    - `python3 4cat-daemon.py start`
-- Containers do not need to be running to copy files to and from them (helpful if an error causes a container to crash!)
-- `docker-compose` essentially relies on the `docker-compose.yml` file and your `.env` file, but also uses the `docker\Dockerfile` to build the 4cat image environments and the `docker/docker-entrypoint.sh` file which runs every time the `4cat_backend` container starts.
-- You can open additional ports by adding them to `docker-compose.yml`. For example, if you wished to directly connect to the database from your local machine, just add the line `ports: - 5432:5432` to the `db` container under `services` and recreate 4CAT.
+### Docker tips
+- 4CAT Docker containers do not need to be running to copy files to and from them (helpful if an error causes a container to crash!)
+- `docker compose` essentially relies on the `docker-compose.yml` (or `docker-compose_build.yml`) file and your `.env` file, but also uses the `docker\Dockerfile` to build the 4cat image environments and the `docker/docker-entrypoint.sh` file which runs every time the `4cat_backend` container starts.
+- You can open additional ports by adding them to `docker-compose_build.yml`. For example, if you wished to directly connect to the database from your local machine, just add the line `ports: - 5432:5432` to the `db` container under `services` and recreate 4CAT allowing you to connect to the database from your local machine.
 
 ### Helpful Docker commands
 1. View container logs
