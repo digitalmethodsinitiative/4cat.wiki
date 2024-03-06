@@ -27,17 +27,17 @@ The instructions below describe how to format and create these components (work 
 
 ## Initialisation code
 The data source root should contain a file `__init__.py` which in turn defines the following:
-```
+```python
 DATASOURCE = "datasource-identifier"
 ```
 This constant defines the data source ID. This is used by 4CAT internally to figure out what data source a dataset belongs to and so on.
 
-```
+```python
 def init_datasource(database, logger, queue, name):
     pass
 ```
 This function is called when 4CAT starts, if the data source is enabled, and should set up anything the data source needs to function (e.g. queueing any recurring workers). A default implementation of this function can be used instead (and when defining your own, it is advised to still call it as part of your own implementation):
-```
+```python
 from backend.lib.helpers import init_datasource
 ```
 
