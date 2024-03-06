@@ -75,6 +75,7 @@ People can use 4CAT to create new datasets with your data source. To this end, t
 * `views.py`: Optional. This can define additional views for the 4CAT Flask app. Any function defined in this file will be available as a view via `/api/datasource-call/[datasource-id]/[function name]/`. Functions should have the signature `function(request, user, **kwargs)`: `request` and `user` are objects supplied by Flask, `**kwargs` is all HTTP GET parameters as keyword arguments. The function should return an object (remember that in Python everything is an object), which will be serialised as JSON as the view output.
 
 # Walkthru Datasource Example
+This example walks through step by step creation of a new datasource. You can try a working version and see the actual files for this example in [this 4CAT branch](https://github.com/digitalmethodsinitiative/4cat/tree/wikipedia_api/datasources/wikipedia).
 Let’s create a simple datasource that searches Wikipedia articles and collects the results.
 According to the [Wikimedia API documentation]( https://api.wikimedia.org/wiki/Getting_started_with_Wikimedia_APIs), we need to create an account and generate an API key (for personal use is fine).
 
