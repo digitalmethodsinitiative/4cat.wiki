@@ -346,5 +346,5 @@ There we have it! Now you can restart 4CAT (both the backend and frontend as eac
 -	Go to Create Dataset and try it out.
 
 ## Troubleshooting tips
--	You receive a 500 error message when trying to view the datasource
-Check your 4CAT frontend logs to see the error message. Most likely it has to do with `map_item` no properly handling the results.
+-  500 error message when trying to view the datasource:
+    -  Check your 4CAT frontend logs to see the error message. Most likely it has to do with `map_item` no properly handling the results.
