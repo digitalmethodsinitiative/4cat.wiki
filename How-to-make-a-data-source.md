@@ -76,6 +76,7 @@ People can use 4CAT to create new datasets with your data source. To this end, t
 
 # Walkthru Datasource Example
 This example walks through step by step creation of a new datasource. You can try a working version and see the actual files for this example in [this 4CAT branch](https://github.com/digitalmethodsinitiative/4cat/tree/wikipedia_api/datasources/wikipedia).
+
 Let’s create a simple datasource that searches Wikipedia articles and collects the results.
 According to the [Wikimedia API documentation]( https://api.wikimedia.org/wiki/Getting_started_with_Wikimedia_APIs), we need to create an account and generate an API key (for personal use is fine).
 
