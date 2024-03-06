@@ -92,7 +92,7 @@ datasources/
 
 ## Step 1: The `__init__.py` file
 A simple `__init__.py` file is all we need for 4CAT to recognize our new datasource.
-```
+```python
 """
 Initialize Wikipedia data source
 """
@@ -115,7 +115,7 @@ This file will contain a new class from our generic `Search` class. There are so
 -	`is_local` is either `True` or `False` and denotes whether the data is already store locally (e.g., in a database); this is not as it is retrieved from an API
 -	`is_static` is either `True` or `False` and denotes whether the data is continuously updated (only applies to local datasources)
 -	`references` is not required, but, if provided, can give context to other users as to how the data is collected and what it represents
-```
+```python
 """
 Wikipedia article search
 """
@@ -143,11 +143,11 @@ Next we will add the required methods to our class. Only three methods are requi
 First, `get_options` defines the parameters a user inputs in 4CAT’s frontend UI to create a new dataset. We will simply ask for the API key and a query, but there are many more possible option types which you can [read about here]( https://github.com/digitalmethodsinitiative/4cat/wiki/Input-fields-for-data-sources-and-processors#settings).
 
 Add this import to the top of your search worker file:
-```
+```python
 from common.lib.user_input import UserInput
 ```
 And this method to the `SearchWikipedia` class:
-```
+```python
     @classmethod
     def get_options(cls, parent_dataset=None, user=None):
         """
@@ -182,11 +182,11 @@ And this method to the `SearchWikipedia` class:
 Next the `validate_query` method is required. It takes the option inputs provided by the user and can be used to ensure they meet certain requirements. It then provides the dictionary of options to the `get_items` method. For our example, we will just ensure they are not blank.
 
 Add the query exception to the top of our search worker file:
-```
+```python
 from common.lib.exceptions import QueryParametersException
 ```
 And add the method to the `SearchWikipedia` class:
-```
+```python
     @staticmethod
     def validate_query(query, request, user):
         """
@@ -216,13 +216,13 @@ And add the method to the `SearchWikipedia` class:
 Next, we will do the meat of the work in the `get_items` method. This takes the parameters provided and collects the results from the API yielding them one by one (or all at once if desired).
 
 Add a couple more imports:
-```
+```python
 from datetime import datetime, timezone
 import requests
 from common.lib.exceptions import ProcessorInterruptedException
 ```
 And this method to our SearchWikipedia class:
-```
+```python
     def get_items(self, query):
         """
         Use the Wikimedia API to collect articles
@@ -295,11 +295,11 @@ Finally, we need to map the resultant JSON for 4CAT to understand which fields a
 We will use `map_item` to format as desired. The original NDJSON file will be saved, but analyses that require users to select columns or need specific fields will use this `map_item` method.
 
 Additional imports:
-```
+```python
 from common.lib.item_mapping import MappedItem
 ```
 And the `map_item` method to add to `SearchWikipedia`:
-```
+```python
     @staticmethod
     def map_item(item):
         """
