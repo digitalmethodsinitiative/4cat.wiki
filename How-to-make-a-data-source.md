@@ -88,7 +88,7 @@ datasources/
         search_wikipedia.py
 ```
 
-### Step 1: The `__init__.py` file
+## Step 1: The `__init__.py` file
 A simple `__init__.py` file is all we need for 4CAT to recognize our new datasource.
 ```
 """
@@ -104,7 +104,8 @@ from common.lib.helpers import init_datasource
 DATASOURCE = "wikipedia" # this will be used internally
 NAME = "Wikipedia" # this will be displayed via the UI
 ```
-### Step 2: A new `Search` class in the file `search_wikipedia.py`
+
+## Step 2: A new `Search` class in the file `search_wikipedia.py`
 This file will contain a new class from our generic `Search` class. There are some basic information needed:
 -	`type` acts as the job identifier in our database; Search workers must end in `-search` otherwise they may not be identified correctly
 -	`title` will display in the frontend UI for users to distinguish this datasource
@@ -132,10 +133,11 @@ class SearchWikipedia(Search):
         "[Wikimedia API](https://api.wikimedia.org/wiki/Searching_for_Wikipedia_articles_using_Python)",
     ]
 ```
-### Step 3: Add methods to `SearchWikipedia` class
+
+## Step 3: Add methods to `SearchWikipedia` class
 Next we will add the required methods to our class. Only three methods are required: `get_options`, `validate_query`, and `get_items`, but a fourth method `map_item` is needed since we are handling JSON data.
 
-#### Method 1: `get_options`
+### Method 1: `get_options`
 First, `get_options` defines the parameters a user inputs in 4CAT’s frontend UI to create a new dataset. We will simply ask for the API key and a query, but there are many more possible option types which you can [read about here]( https://github.com/digitalmethodsinitiative/4cat/wiki/Input-fields-for-data-sources-and-processors#settings).
 
 Add this import to the top of your search worker file:
@@ -173,7 +175,8 @@ And this method to the `SearchWikipedia` class:
         
         return options
 ```
-#### Method 2: `validate_query`
+
+### Method 2: `validate_query`
 Next the `validate_query` method is required. It takes the option inputs provided by the user and can be used to ensure they meet certain requirements. It then provides the dictionary of options to the `get_items` method. For our example, we will just ensure they are not blank.
 
 Add the query exception to the top of our search worker file:
@@ -206,7 +209,8 @@ And add the method to the `SearchWikipedia` class:
         # Great, query is fine to return
         return query
 ```
-#### Method 3: `get_items`
+
+### Method 3: `get_items`
 Next, we will do the meat of the work in the `get_items` method. This takes the parameters provided and collects the results from the API yielding them one by one (or all at once if desired).
 
 Add a couple more imports:
@@ -270,7 +274,8 @@ And this method to our SearchWikipedia class:
             yield article_result
             self.dataset.update_progress(i+1 / total_results) # update_progress updates the progress bar in the UI
 ```
-#### Method 4: `map_item` (Only for NDJSON datasets) 
+
+### Method 4: `map_item` (Only for NDJSON datasets) 
 Finally, we need to map the resultant JSON for 4CAT to understand which fields are relevant to the user. In a CSV file, 4CAT will use each column heading as the field names, but with JSONs this is not always possible.  Our Wikimedia articles are formatted like so:
 ```
 {'id': 26903,
@@ -330,13 +335,14 @@ And the `map_item` method to add to `SearchWikipedia`:
             "unix_timestamp": int(collected_at.timestamp()),
         })
 ```
-### Step 3: Activate your new datasource
+
+## Step 3: Activate your new datasource
 There we have it! Now you can restart 4CAT (both the backend and frontend as each need to register the new datasource) and activate your datasource via the Control Panel: 
 
 -	Control Panel -> Settings -> Data sources 
 -	Find your new datasource to enable and save! 
 -	Go to Create Dataset and try it out.
 
-### Troubleshooting tips
+## Troubleshooting tips
 -	You receive a 500 error message when trying to view the datasource
 Check your 4CAT frontend logs to see the error message. Most likely it has to do with `map_item` no properly handling the results.
