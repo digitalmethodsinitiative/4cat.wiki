@@ -38,7 +38,7 @@ def init_datasource(database, logger, queue, name):
 ```
 This function is called when 4CAT starts, if the data source is enabled, and should set up anything the data source needs to function (e.g. queueing any recurring workers). A default implementation of this function can be used instead (and when defining your own, it is advised to still call it as part of your own implementation):
 ```python
-from backend.lib.helpers import init_datasource
+from common.lib.helpers import init_datasource
 ```
 
 ## Search workers
