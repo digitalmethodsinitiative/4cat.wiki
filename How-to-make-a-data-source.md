@@ -339,12 +339,17 @@ And the `map_item` method to add to `SearchWikipedia`:
 ```
 
 ## Step 3: Activate your new datasource
-There we have it! Now you can restart 4CAT (both the backend and frontend as each need to register the new datasource) and activate your datasource via the Control Panel: 
+There we have it! Now you can restart 4CAT and activate your datasource via the Control Panel: 
 
 -	Control Panel -> Settings -> Data sources 
 -	Find your new datasource to enable and save! 
 -	Go to Create Dataset and try it out.
 
+If using Docker, you will need to copy the files to both the 4cat_backend and 4cat_frontend (e.g., `docker cp datasources/wikipedia 4cat_backend:/usr/src/app/datasources/`) and restart both so that they register the new datasource files (e.g., `docker restart 4cat_backend`).
+
 ## Troubleshooting tips
+-  Test your datasource using your python environment by importing the search worker file
+    -  e.g., `import datasources.wikipedia.search_wikipedia` for our example
+    -  If using Docker to develop, you can run tests using the 4CAT python environment in the containers via `docker exec -it 4cat_backend python`.
 -  500 error message when trying to view the datasource:
     -  Check your 4CAT frontend logs to see the error message. Most likely it has to do with `map_item` no properly handling the results.
