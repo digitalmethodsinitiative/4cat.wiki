@@ -103,7 +103,7 @@ Initialize Wikipedia data source
 from common.lib.helpers import init_datasource
 
 # Internal identifier for this data source
-DATASOURCE = "wikipedia" # this will be used internally
+DATASOURCE = "wikipedia" # this will be used internally and must match the Search class `type`
 NAME = "Wikipedia" # this will be displayed via the UI
 ```
 
