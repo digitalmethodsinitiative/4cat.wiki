@@ -109,7 +109,7 @@ NAME = "Wikipedia" # this will be displayed via the UI
 
 ## Step 2: A new `Search` class in the file `search_wikipedia.py`
 This file will contain a new class from our generic `Search` class. There are some basic information needed:
--	`type` acts as the job identifier in our database; Search workers must end in `-search` otherwise they may not be identified correctly
+-	`type` acts as the job identifier in our database; Search workers must use the same `DATASOURCE` as the `__init__.py` and end in `-search` otherwise they will not be identified correctly
 -	`title` will display in the frontend UI for users to distinguish this datasource
 -	`extension` defaults to “csv”, but this API returns JSON objects so we will store them as “ndjson” (which stores one JSON object per line in a file)
 -	`is_local` is either `True` or `False` and denotes whether the data is already store locally (e.g., in a database); this is not as it is retrieved from an API
