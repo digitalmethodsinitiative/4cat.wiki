@@ -91,3 +91,17 @@ The `helper-scripts/migrate.py` script works based on a `.current-version` file 
     - `rm .current-version`
     - `python3 helper-scripts/migrate.py`
     - `python3 4cat-daemon.py start`
+
+## How to open a Terminal
+
+### On Windows:
+
+* Open the 'Command Prompt' or 'Terminal' application that comes with Windows; both work for our purposes.
+
+## On macOS:
+
+* Open the 'Terminal' application that comes with macOS.
+
+## On Linux:
+
+* Linux comes in many shapes and sizes. Look for an application with 'Prompt', 'Terminal', or 'Shell' in its name.
