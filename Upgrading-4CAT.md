@@ -14,7 +14,7 @@ Note: Early Docker V1 used the `docker-compose` command, but V2 version use `doc
 
 ## Upgrading with Docker Desktop
 
-If upgrading via the web interface fails, and you're using Docker to run 4CAT, the following alternative method can be used to upgrade to the latest 4CAT release, unless otherwise noted in the release notes:
+If upgrading via the web interface fails, and you're using Docker Desktop to run 4CAT, the following alternative method can be used to upgrade to the latest 4CAT release unless otherwise noted in the release notes:
 
 1. In the Docker Desktop sidebar, click 'Images' to open the list of downloaded Docker images
 2. Look for the 'digitalmethodsinitiative/4cat' image in the list. Click the three dots under 'actions' and choose 'Pull' to download the latest version of the image. Once you see the 'Status: Image is up to date for digitalmethodsinitiative/4cat:stable' notice pop up, the image has been upgraded to the latest version.
