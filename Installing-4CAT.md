@@ -2,16 +2,16 @@
 
 🎥 **A video walkthrough installing 4CAT via Docker can be found on [YouTube here](https://youtu.be/oWsB7bvNfOY).**
 
-You can install 4CAT on your local machine or a server (see also our [guidelines](https://github.com/digitalmethodsinitiative/4cat/wiki/What-hardware-do-I-need-to-run-4CAT%3F) for what type of hardware you need). This can be useful if you want to capture data from various online platforms, or analyse data you've captured previously. This page describes how you can install 4CAT and run it. [Here you can review a full list of available data sources available](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources).
+You can install 4CAT on your local machine or a server (see also our [guidelines](https://github.com/digitalmethodsinitiative/4cat/wiki/What-hardware-do-I-need-to-run-4CAT%3F) for what type of hardware you need). This can be useful if you want to capture data from various online platforms, import and process data collected with [Zeeschuimer](https://github.com/digitalmethodsinitiative/zeeschuimer), or otherwise analyse data you've captured previously. This page describes how you can install 4CAT and run it. [Here you can review a full list of available data sources available](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources).
 
-Please note that at this time, scraping 4chan, 8chan, and 8kun require Sphinx for text search.  You can follow [these instructions to set up Sphinx](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-and-running-Sphinx-for-local-data-sources). For some data sources, you will additionally need to provide keys for the API from which the data is retrieved.
+Please note that various data sources require additional configuration after installation. It is recommended to go to the Control Panel's "Settings" page after installation to complete 4CAT's configuration.
 
 ## Install 4CAT via Docker
 The recommended method is to use [Docker](https://www.docker.com/).
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop), and start it. Note that on Windows, you may need to ensure that WSL (Windows Subsystem for Linux) integration is enabled in Docker. You can find this in the Docker setting in Settings -> Resources-> WSL Integration -> Enable integration with required distros.
 
-### Simple: Use [Docker Hub Image](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat)
+### Simple: Use 4CAT's [Docker Hub Image](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat)
 2. Download our `docker-compose.yml` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml) and our `.env` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) (you can use your browser's "Save page as" to download these files*). Make a folder in a stable location to save them in.
     - Optionally edit the `.env` file to change database passwords, server name, or ports
         - `DOCKER_TAG` can be set to `stable` for the latest official release, `latest` for the current under development version (which may have bugs AND bug fixes), or any [previous release](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat/general).
