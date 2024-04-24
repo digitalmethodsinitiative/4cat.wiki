@@ -16,7 +16,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
   <br><p align="center">![Screenshot of the Docker Desktop interface, highlighting the 'pull' option for a Docker Image](https://github.com/digitalmethodsinitiative/4cat/assets/42036349/a91edcfa-5109-4de5-8fad-ec17a348ab68)</p><br>
 4. In the Docker Desktop sidebar, click 'Containers' and stop the '4cat' set of containers. Wait until the status for the 4CAT containers is 'Exited'.
   <br><p align="center">![Screenshot of Docker Desktop, highlighting the 'Stop' button at the right of the Docker container item](https://github.com/digitalmethodsinitiative/4cat/assets/42036349/db7e6018-76ab-4a82-a96e-eb32c0cd7fb8)</p><br>
-5. Open a terminal and navigate to the location of your 'docker-compose.yml' file. If you're unsure where this is, click the '4cat' container name in Docker Desktop. The file path is noted at the top of the details screen that opens.
+5. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the location of your 'docker-compose.yml' file. If you're unsure where this is, click the '4cat' container name in Docker Desktop. The file path is noted at the top of the details screen that opens.
    <br><p align="center">![Detail of the Docker Desktop interface, highlighting the path of the Docker Compose file under the container title](https://github.com/digitalmethodsinitiative/4cat/assets/42036349/ea388e7a-1ca8-4e1e-b08c-9eb224b0fab0)</p><br>
    For example, to navigate to the path listed above, use the following terminal command:
    ```
@@ -30,7 +30,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 
 ## Upgrading with Docker via the command line
 
-1. Navigate to the folder in which the `docker-compose.yml` file you used to build the containers is located
+1. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the folder in which the `docker-compose.yml` file you used to build the containers is located
 2. Remove the existing containers
   -  `docker compose down`
 3. Download the `docker-compose.yml` and the `.env` files associated with your desired version. 
@@ -45,7 +45,7 @@ See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upg
 
 ## Upgrading a manual installation via the command line
 
-1. Open a terminal and navigate to the folder 4CAT is running from
+1. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the folder 4CAT is running from
 2. (Optionally) activate the virtual environment
 3. Run `python3 helper-scripts/migrate.py --release --restart` and follow the instructions
 
