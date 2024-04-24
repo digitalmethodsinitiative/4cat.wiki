@@ -10,8 +10,6 @@ If you have already installed 4CAT and want to upgrade to the [latest release](h
 ### Note on Docker instances
 The above method works on Docker instances, however may cause some slow downs if your deployment strategy involves frequently redeploying 4CAT from the Docker image. [System admins may wish to read these additional notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes).
 
-Note: Early Docker V1 used the `docker-compose` command, but V2 version use `docker compose`. [There are differences between the two commands, but they should not effect the following commands to upgrade 4CAT](https://docs.docker.com/compose/migrate/). I.e., older Docker versions can replace `docker compose` with `docker-compose`.
-
 ## Upgrading with Docker Desktop
 
 If upgrading via the web interface fails, and you're using Docker Desktop to run 4CAT, the following alternative method can be used to upgrade to the latest 4CAT release unless otherwise noted in the release notes:
@@ -60,6 +58,8 @@ Optionally, you can run the latest development version (i.e. the `master` branch
 
 ### Docker installations
 In Docker, the 4CAT web interface upgrade feature modifies both the volume data (which persists) and the container itself (which persists when stopping and starting containers, but NOT when building or redeploying from an existing 4CAT image). You will thus notice no difference if you keep the existing Docker container and stop and start it as needed. However, if you run 4CAT from the a Docker image, you may experience slowdowns after upgrading. When deploying with an older existing image, 4CAT will read the persistent volume information and upgrade the containers again to the current version. Depending on your setup, it may be faster/more efficient to download the most recent 4CAT image and deploy using that image. I.e., [to follow the command line instructions on updating 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#upgrading-via-the-command-line).
+
+Note: Early Docker V1 used the `docker-compose` command, but V2 version use `docker compose`. [There are differences between the two commands, but they should not effect the following commands to upgrade 4CAT](https://docs.docker.com/compose/migrate/). I.e., older Docker versions can replace `docker compose` with `docker-compose`.
 
 ### Postgres Versions
 When upgrading 4CAT it is possible that your database is from a previous version of Postgres that is incompatible with their latest Docker image. You may see a message when redeploying 4CAT similar to `The data directory was initialized by PostgreSQL version 14, which is not compatible with this version 15.3 (Debian 15.3-1.pgdg120+1).` In that case, you can either follow postgres's instructions to update your database or edit the `.env` file to continue using the older database version (i.e., edit `POSTGRES_TAG` to the corresponding version, `14` in this case).
