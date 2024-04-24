@@ -1,4 +1,4 @@
-If you have already installed 4CAT and want to upgrade to the [latest release](https://github.com/digitalmethodsinitiative/4cat/releases), you can use the following methods:
+If you have already installed 4CAT and want to upgrade to the [latest release](https://github.com/digitalmethodsinitiative/4cat/releases), you can use the following methods. If you are a system administrator managing a 4CAT server with many users or on a remote server, you may want to also read the [additional notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes).
 
 ## Upgrading via the web interface
 
@@ -6,9 +6,6 @@ If you have already installed 4CAT and want to upgrade to the [latest release](h
 2. Navigate to the 'Control Panel' via the navigation bar at the top of the interface
 3. Click the 'Restart or Upgrade' button at the top
 4. If a new version is available, click the 'Upgrade' button. Make sure to carefully read the instructions on the page first.
-
-### Note on Docker instances
-The above method works when using 4CAT with Docker, but it may cause some slow downs if your deployment strategy involves frequently redeploying 4CAT from the Docker image. [System admins may wish to read these additional notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes).
 
 ## Upgrading with Docker Desktop
 
