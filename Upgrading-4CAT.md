@@ -27,7 +27,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
    ```
 6. Run the following command:
    ```
-   docker compose down && docker compose up --build --detach
+   docker compose down && docker compose up --detach
    ```
 7. Wait until the command completes. Once it does, 4CAT will have restarted with the latest version of the software; you can close the terminal window and resume using 4CAT via the web interface.
 
