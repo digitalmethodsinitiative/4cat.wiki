@@ -98,10 +98,10 @@ The `helper-scripts/migrate.py` script works based on a `.current-version` file 
 
 * Open the 'Command Prompt' or 'Terminal' application that comes with Windows; both work for our purposes.
 
-## On macOS:
+### On macOS:
 
 * Open the 'Terminal' application that comes with macOS.
 
-## On Linux:
+### On Linux:
 
 * Linux comes in many shapes and sizes. Look for an application with 'Prompt', 'Terminal', or 'Shell' in its name.
