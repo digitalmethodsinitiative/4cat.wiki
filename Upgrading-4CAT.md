@@ -8,7 +8,7 @@ If you have already installed 4CAT and want to upgrade to the [latest release](h
 4. If a new version is available, click the 'Upgrade' button. Make sure to carefully read the instructions on the page first.
 
 ### Note on Docker instances
-The above method works on Docker instances, however may cause some slow downs if your deployment strategy involves frequently redeploying 4CAT from the Docker image. [System admins may wish to read these additional notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes).
+The above method works when using 4CAT with Docker, but it may cause some slow downs if your deployment strategy involves frequently redeploying 4CAT from the Docker image. [System admins may wish to read these additional notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes).
 
 ## Upgrading with Docker Desktop
 
