@@ -12,16 +12,17 @@ The recommended method is to use [Docker](https://www.docker.com/).
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop), and start it. Note that on Windows, you may need to ensure that WSL (Windows Subsystem for Linux) integration is enabled in Docker. You can find this in the Docker setting in Settings -> Resources-> WSL Integration -> Enable integration with required distros.
 
 ### Simple: Use [Docker Hub Image](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat)
-2. Download our `docker-compose.yml` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml) and our `.env` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) (you can use your browser's "Save page as" to download these files*).
+2. Download our `docker-compose.yml` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml) and our `.env` file [located here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) (you can use your browser's "Save page as" to download these files*). Make a folder in a stable location to save them in.
     - Optionally edit the `.env` file to change database passwords, server name, or ports
         - `DOCKER_TAG` can be set to `stable` for the latest official release, `latest` for the current under development version (which may have bugs AND bug fixes), or any [previous release](https://hub.docker.com/repository/docker/digitalmethodsinitiative/4cat/general).
     - *Sometimes downloading the `.env` file will be renamed `env.txt` which will not work*. You can rename it yourself with the command `mv env.txt .env` or similar (newer Mac OS will not let you name a file starting with a `.` so you will need to use Terminal and `mv env.txt .env`).
-3. Run `docker-compose up -d` in your Terminal/Command Prompt from the folder where you downloaded the above files (e.g. `cd ~/Downloads/4cat` to change directories to your Downloads/4cat folder)
-    - You may need to run this command as an administrator by either adding `sudo` to the beginning of the command (Mac/Linux) or right clicking your Command Prompt and using "Run as administrator" (Windows). 
-4. Congrats! Open http://localhost:80 on your browser of choice
+3. Open a terminal window and navigate to the folder you saved the files in (e.g. `cd ~/Documents/4cat` to change directories to your Documents/4cat folder).
+4. Run the command `docker-compose up --detach` in your Terminal/Command Prompt from the folder where you downloaded the above files 
+    - You may need to run this command as an administrator by either adding `sudo` to the beginning of the command (Mac/Linux) or right clicking your Command Prompt and using "Run as administrator" (Windows) to open it. 
+5. Congrats! Open http://localhost/ in your browser of choice to start using 4CAT.
 
-### Common issues w/ Docker
-- http://localhost:80 opens an incorrect page such as the Docker welcome page (from their starter project). Try pressing F5 to reload or clearing your browser cache and then reloading the page.
+### Common issues with Docker
+- http://localhost/ opens an incorrect page such as the Docker welcome page (from their starter project). Try pressing F5 to reload or clearing your browser cache and then reloading the page.
 
 ### Customizable: Use a local clone of 4CAT in order to develop new datasources and processors
 Note: you can of course edit files directly in the Docker containers from the simple install, however, these will be lost if you rebuild the containers.
