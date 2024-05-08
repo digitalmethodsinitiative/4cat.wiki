@@ -38,7 +38,7 @@ Note: you can of course edit files directly in the Docker containers from the si
 Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses. Any modifications to configuration files will require you to rebuild the docker images with `docker-compose -f docker-compose_build.yml up --build`.
 
 ### Install 4CAT via Docker onto a server
-With Docker, 4CAT is set to host itself on localhost:80 by default. This can be modified in the `.env` file located in the main directory. If you would like to make 4CAT externally accessible, it is necessary to change `SERVER_NAME` to your domain or IP address. This will add it to the whitelists in config.py-example file. You could also redirect to 4CAT via another service such as Apache or Nginx.
+With Docker, 4CAT is set to host itself on localhost:80 by default. This can be modified in the `.env` file located in the main directory. We recommend using Nginx or Apache for both performance and security if you plan on serving it to multiple users and/or at a public domain. `SERVER_NAME` in the `.env` file is only used by 4CAT when first installing, afterwards, you can update it via 4CAT's UI to your domain or IP address. Once you set this up, you can further configure 4CAT to take various proxy headers into account via Control Panel -> Settings -> Flask settings -> Use proxy headers for URL.
 
 ```
 # Modify SERVER_NAME and/or PUBLIC_PORT to make 4CAT available externally
@@ -48,6 +48,7 @@ PUBLIC_PORT = 80
 
 # This example would allow you to navigate to http://4cat.example.com (or http://4cat.example.com:80) and access your version of 4CAT
 ```
+
 
 ## Install 4CAT manually
 
