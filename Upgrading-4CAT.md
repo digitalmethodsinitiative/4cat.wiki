@@ -14,19 +14,17 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 1. In the Docker Desktop sidebar, click 'Images' to open the list of downloaded Docker images
 2. Look for the 'digitalmethodsinitiative/4cat' image in the list. Click the three dots under 'actions' and choose 'Pull' to download the latest version of the image. Once you see the 'Status: Image is up to date for digitalmethodsinitiative/4cat:stable' notice pop up, the image has been upgraded to the latest version.
   <br><p align="center">![Screenshot of the Docker Desktop interface, highlighting the 'pull' option for a Docker Image](https://github.com/digitalmethodsinitiative/4cat/assets/42036349/a91edcfa-5109-4de5-8fad-ec17a348ab68)</p><br>
-4. In the Docker Desktop sidebar, click 'Containers' and stop the '4cat' set of containers. Wait until the status for the 4CAT containers is 'Exited'.
-  <br><p align="center">![Screenshot of Docker Desktop, highlighting the 'Stop' button at the right of the Docker container item](https://github.com/digitalmethodsinitiative/4cat/assets/42036349/db7e6018-76ab-4a82-a96e-eb32c0cd7fb8)</p><br>
-5. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the location of your 'docker-compose.yml' file. If you're unsure where this is, click the '4cat' container name in Docker Desktop. The file path is noted at the top of the details screen that opens.
+3. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the location of your 'docker-compose.yml' file. If you're unsure where this is, click the '4cat' container name in Docker Desktop. The file path is noted at the top of the details screen that opens.
    <br><p align="center">![Detail of the Docker Desktop interface, highlighting the path of the Docker Compose file under the container title](https://github.com/digitalmethodsinitiative/4cat/assets/42036349/ea388e7a-1ca8-4e1e-b08c-9eb224b0fab0)</p><br>
    For example, to navigate to the path listed above, use the following terminal command:
    ```
    cd /Users/stijn/PycharmProjects/4cat
    ```
-6. Run the following command:
+4. Run the following command:
    ```
    docker compose down && docker compose up --detach
    ```
-7. Wait until the command completes. Once it does, 4CAT will have restarted with the latest version of the software; you can close the terminal window and resume using 4CAT via the web interface.
+5. Wait until the command completes. Once it does, 4CAT will have restarted with the latest version of the software; you can close the terminal window and resume using 4CAT via the web interface.
 
 ## Upgrading with Docker via the command line
 
