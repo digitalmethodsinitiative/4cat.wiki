@@ -89,7 +89,7 @@ should suffice:
 apt install python3-pip libpq-dev python3-dev postgresql-server-dev-all unzip postgresql-client ffmpeg
 ```
 
-Adapt these to your own package manager (e.g. `yum` or `brew`) as necessary. From 
+Adapt these to your own package manager (e.g. `yum`, `brew`, `choco`) as necessary. From 
 here on, we are working within Python, so it is recommended you create a 
 [virtual environment](https://docs.python.org/3/library/venv.html) to install Python 
 packages and run 4CAT in. There are several ways to set up a virtual environment, the 
@@ -119,7 +119,8 @@ psql --user=[username] --dbname=[database name] < backend/database.sql
 ```
 
 Replace `[username]` and `[database name]` with the relevant values. You may be
-prompted for a password.
+prompted for a password. On Windows, the following command should work: 
+`psql -U [username] -d [database name] -a -f backend/database.sql`
 
 Finally, to make sure everything is in working order, run the following command
 and follow the instructions:
