@@ -28,6 +28,8 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 
 ## Upgrading with Docker via the command line
 
+If you are running 4CAT via Docker but not using Docker Desktop, you can upgrade the following way:
+
 1. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the folder in which the `docker-compose.yml` file you used to build the containers is located
 2. Remove the existing containers
   -  `docker compose down`
