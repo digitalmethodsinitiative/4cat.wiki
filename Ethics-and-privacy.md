@@ -19,3 +19,8 @@ There are a number of measures that can additionally be taken to secure a 4CAT i
 * **Disk encryption**: The drive on which 4CAT stores its data could benefit from using an encrypted filesystem, so that access to the hard drive in itself does not allow one to view a dataset's contents.
 * **Firewalling**: 4CAT is accessible in a browser and, to this end, includes a small web server component. This type of access can further be restricted through system-level firewall rules and other access controls (such as a HTTP password).
 * **Offline use**: 4CAT does not require an internet connection to run and can be deployed on e.g. a laptop without internet access, which would allow one to use the software's analysis features with no possibility of access from third parties.
+
+We have written about these issues and aspects of the tool in two research papers, which may be useful as a further reference:
+
+* Peeters, S., & Hagen, S. (2022). The 4CAT Capture and Analysis Toolkit: A Modular Tool for Transparent and Traceable Social Media Research. *Computational Communication Research*, 4(2), 571–589. https://doi.org/10.5117/CCR2022.2.007.HAGE
+* Rieder, B., Peeters, S., & Borra, E. (2024). From tool to tool-making: Reflections on authorship in social media research software. *Convergence*, 30(1), 216–235. https://doi.org/10.1177/13548565221127094
