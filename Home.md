@@ -11,6 +11,7 @@ an email to 4cat [at] oilab.eu with questions.
   * [Available data sources](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources), or:
   * [Available dataset processors](https://github.com/digitalmethodsinitiative/4cat/wiki/Available-processors)
 * If you want to know more about 4CAT's design, or develop your own 4CAT data sources or processors, check our [developer guide](https://github.com/digitalmethodsinitiative/4cat/wiki/Developer-guide)
+* If you want to know about 4CAT's approach to ethics and data privacy, [this page](https://github.com/digitalmethodsinitiative/4cat/wiki/Ethics-and-privacy) has information about our perspective on this and the relevant features.
 * For user-friendly tutorials, check out [our YouTube channel](https://www.youtube.com/channel/UCDogLRlE23KEubMr_N8rqkQ) and our [playlist of tutorial videos](https://youtube.com/playlist?list=PLWukutaRyIn31H0uPfkYlmbWvo83PnXXo).
 * Take a look at [Zeeschuimer](https://github.com/digitalmethodsinitiative/zeeschuimer), the browser extension that can capture data from TikTok and Instagram and export it to 4CAT for analysis.
 
