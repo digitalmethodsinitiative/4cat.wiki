@@ -8,7 +8,7 @@ Nevertheless, we do aim to *facilitate* ethical research through a range of feat
 
 Concretely, the following 4CAT features can be helpful in incorporating it into an ethically sound research project:
 
-* **Anonymisation and pseudonymisation at capture time**: When capturing datasets through 4CAT directly, by default it pseudonymises usernames and similar personal identifiers, replacing them with an irreversible and arbitrary pseudonym. Optionally, personal identifiers can be removed from the data altogether.
+* **Anonymisation and pseudonymisation at capture time**: When capturing datasets through 4CAT directly, by default it pseudonymises usernames and similar personal identifiers, replacing them with an irreversible and arbitrary pseudonym. Optionally, these personal identifiers can be removed from the data altogether.
 * **Anonymisation and pseuydonymisation at analysis time**: The same features are available after a dataset has been created, if it becomes clear that personal identifiers are no longer needed or should be pseudonymised.
 * **Filters**: Datasets can be filtered in a variety of ways, and you can create a new dataset without items deemed too sensitive to include in there, based on relevant criteria. The original dataset can then be removed and the filtered dataset can be analysed on its own.
 * **Account management**: On shared 4CAT servers, datasets are only accessible to the user account that created them, and accounts that have been granted access by the creator of the dataset.
