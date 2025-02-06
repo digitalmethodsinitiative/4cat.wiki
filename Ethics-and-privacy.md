@@ -1,10 +1,10 @@
 # 4CAT's approach to research ethics and data privacy
 
-4CAT is designed as a tool for researchers, flexible enough to be used for a variety of use cases. In some of these use cases there may be a legitimate reason to collect and analyse sensitive or personal data; in fact, when analysing social media data, it is almost impossible to not include personal data of some kind. 
+4CAT is designed as a tool for researchers, flexible enough to be used for a variety of use cases. In some of these use cases there may be a legitimate reason to collect and analyse sensitive or personal data; in fact, when analysing social media data, it is almost impossible to not include personal data of some kind.  
 
 We consider it the responsibility of the researcher to make the relevant choices here to balance the research interests with the interests of the people whose data is included in a dataset. This includes the choice of whether 4CAT is the right tool for the job, and in what environment to run it; perhaps for sensitive data you might not want to use a 4CAT server to which other people also have access, but running it on your personal laptop and processing data locally can be an acceptable solution.
 
-Nevertheless, we do aim to *facilitate* ethical research through a range of features we include in the tool. These include a number of options for anonymising or pseudonymising datasets at the time of capture, or later after personal data is no longer relevant to the research. 4CAT's modular approach also makes it easy to break up an analysis into discrete parts, each with its own representation of the initial dataset; the 'source' dataset with personal data in it might be too sensitive to share, but a frequency analysis made of it can be downloaded separately, with a full paper trail of how it was produced, and is probably fine to share.
+Nevertheless, we do aim to *facilitate* ethical research through a range of features we include in the tool. The final responsibility for ethical conduct lies with the researcher, but by making it easy to, for example, pseudonymize, anonymize, or delete data, we can gently recommend a particular approach and contribute to a research ethos sensitive to potential privacy risks.
 
 Concretely, the following 4CAT features can be helpful in incorporating it into an ethically sound research project:
 
@@ -22,7 +22,7 @@ There are a number of measures that can additionally be taken to secure a 4CAT i
 * **Firewalling**: 4CAT is accessible in a browser and, to this end, includes a small web server component. This type of access can further be restricted through system-level firewall rules and other access controls (such as a HTTP password).
 * **Offline use**: 4CAT does not require an internet connection to run and can be deployed on e.g. a laptop without internet access, which would allow one to use the software's analysis features with no possibility of access from third parties.
 
-We have written about these issues and aspects of the tool in two research papers, which may be useful as a further reference:
+We have written more about these issues and aspects of the tool in two research papers, which may be useful as a further reference:
 
 * Peeters, S., & Hagen, S. (2022). The 4CAT Capture and Analysis Toolkit: A Modular Tool for Transparent and Traceable Social Media Research. *Computational Communication Research*, 4(2), 571–589. https://doi.org/10.5117/CCR2022.2.007.HAGE
 * Rieder, B., Peeters, S., & Borra, E. (2024). From tool to tool-making: Reflections on authorship in social media research software. *Convergence*, 30(1), 216–235. https://doi.org/10.1177/13548565221127094
