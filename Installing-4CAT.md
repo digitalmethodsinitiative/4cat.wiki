@@ -61,8 +61,8 @@ data sources or processors for 4CAT.
 It is recommended that you run 4CAT on a UNIX-like system (e.g. Linux or
 MacOS). It will also run under Windows, but the instructions below are 
 written with a UNIX-like in mind. 4CAT further requires 
-[Python](https://www.python.org/downloads/) 3.8 and 
-[PostgreSQL](https://www.postgresql.org/download/) 9.5. Lower versions of 
+[Python](https://www.python.org/downloads/) 3.11 and 
+[PostgreSQL](https://www.postgresql.org/download/) 9.5 or higher. Lower versions of 
 either may work, but are not officially supported.
 
 ### Installation
