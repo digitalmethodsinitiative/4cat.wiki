@@ -1,5 +1,4 @@
 # <a href="https://4cat.nl">4CAT.nl</a>
-🐈🐈🐈🐈
 <ul>
   <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki">4CAT Overview</a>
     <ul>
@@ -36,3 +35,4 @@
     </ul>
   </li>
 </ul>
+🐈🐈🐈🐈
