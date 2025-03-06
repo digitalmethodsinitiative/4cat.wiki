@@ -4,7 +4,7 @@
     <ul>
         <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources">Available Data Sources</li>
         <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Available-processors">Available Analyses</li>
-        <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Exploring-and-annotating-datasets>Exploring and Annotating Datasets</li>
+        <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Exploring-and-annotating-datasets">Exploring and Annotating Datasets</li>
         <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/4CAT-Architecture">4CAT Design Overview</li>
         <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Ethics-and-privacy">Ethics and Privacy</li>
     </ul>
