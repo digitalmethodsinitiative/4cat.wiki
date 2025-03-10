@@ -20,6 +20,7 @@
   <li>Developing
     <ul>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Developer-guide">Developer Guide</li>
+      <li><a href="https://docs.4cat.nl/index.html">4CAT Documentation</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Architecture">4CAT Architecture</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Input-fields-for-data-sources-and-processors">User Input Fields</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source">Creating a new Data Source</li>
