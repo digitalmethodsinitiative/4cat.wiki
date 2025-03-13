@@ -24,7 +24,7 @@
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Architecture">4CAT Architecture</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Input-fields-for-data-sources-and-processors">User Input Fields</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-data-source">Creating a new Data Source</li>
-      <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor">Creating a new Analysis</li>
+      <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/How-to-make-a-processor">Creating a new Processor</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/tree/master/extensions">Creating a 4CAT extension</li>
     </ul>
   </li>
