@@ -19,7 +19,7 @@ The recommended method is to use [Docker](https://www.docker.com/).
     - *Sometimes downloading the `.env` file will be renamed `env.txt` which will not work*. `ls -a` will show you the files in the folder you are currently in. If the file is named `env.txt`, you can rename it yourself with the command `mv env.txt .env` (newer Mac OS will not let you name a file starting with a `.` so you will need to use Terminal and `mv env.txt .env` from the same directory/folder).
 4. Run the command `docker-compose up --detach` in your Terminal/Command Prompt from the folder where you downloaded the above files 
     - You may need to run this command as an administrator by either adding `sudo` to the beginning of the command (Mac/Linux, i.e. `sudo docker-compose up --detach`; you will be asked for your password) or right clicking your Command Prompt and using "Run as administrator" (Windows) to open it. 
-5. Congrats! Open http://localhost/ in your browser of choice to start using 4CAT.
+5. Congrats! Open http://localhost/ in your browser of choice to start using 4CAT. You can close the terminal now.
 
 ### Common issues with Docker
 - http://localhost/ opens an incorrect page such as the Docker welcome page (from their starter project). Try pressing F5 to reload or clearing your browser cache and then reloading the page.
