@@ -30,10 +30,12 @@ You can also connect directly to the containers with either the Docker GUI or th
 
 ### Helpful Docker commands
 Most powerful command: `docker exec -it container_name bash`
+
 In 4CAT context, `docker exec -it 4cat_backend bash` and `docker exec -it 4cat_frontend bash` allow you to connect to either container similar to an `ssh` tunnel to a server. You can then run any command normally (perhaps requiring `apt` or `apt-get` to install additional software). 
 
 You can also, from your host machine, copy files into container with `docker cp path/to/file container_name:/full/path/to/container/directory/` (e.g., `docker cp processors/metrics/my_new_processor 4cat_backend:/usr/src/app/processors/metrics/` to copy your new processor).
-Note: updates to code ought to be copied to both `4cat_backend` and `4cat_frontend` and require restarting to take effect (via the frontend GUI's Command Panel, restarting the containers, or perhaps just the backend e.g., `docker exec 4cat_backend python 4cat-daemon.py restart`).
+
+Note: updates to code generally need to be copied to both `4cat_backend` and `4cat_frontend` containers and require restarting to take effect (via the frontend GUI's Command Panel, restarting the containers, or perhaps just the backend e.g., `docker exec 4cat_backend python 4cat-daemon.py restart`).
 
 #### Common commands
 1. View container logs
