@@ -29,6 +29,13 @@ You can also connect directly to the containers with either the Docker GUI or th
 - You can open additional ports by adding them to `docker-compose_build.yml`. For example, if you wished to directly connect to the database from your local machine, just add the line `ports: - 5432:5432` to the `db` container under `services` and recreate 4CAT allowing you to connect to the database from your local machine.
 
 ### Helpful Docker commands
+Most powerful command: `docker exec -it container_name bash`
+In 4CAT context, `docker exec -it 4cat_backend bash` and `docker exec -it 4cat_frontend bash` allow you to connect to either container similar to an `ssh` tunnel to a server. You can then run any command normally (perhaps requiring `apt` or `apt-get` to install additional software). 
+
+You can also, from your host machine, copy files into container with `docker cp path/to/file container_name:/full/path/to/container/directory/` (e.g., `docker cp processors/metrics/my_new_processor 4cat_backend:/usr/src/app/processors/metrics/` to copy your new processor).
+Note: updates to code ought to be copied to both `4cat_backend` and `4cat_frontend` and require restarting to take effect (via the frontend GUI's Command Panel, restarting the containers, or perhaps just the backend e.g., `docker exec 4cat_backend python 4cat-daemon.py restart`).
+
+#### Common commands
 1. View container logs
  `docker container logs container_name`
 2. Stop running container
@@ -42,7 +49,3 @@ Useful to remove then recreate with new parameters (e.g. port mappings)
 `docker image rm image_name:image_tag`
 Useful if you need to change `Dockerfile` or `docker-entrypoint.sh` and rebuild
     - Note: must also remove any containers dependent on image; you could alternately create a new image with a different name:tag
-6. Copy files into container
-`docker cp path/to/file container_name:/full/path/to/container/directory/`
-Can update and change files (e.g. `config.py` or other configuration files)
-Note: may require restarting the container to take effect
