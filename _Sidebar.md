@@ -4,7 +4,6 @@
     <ul>
         <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Available-data-sources">Available Data Sources</li>
         <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Available-processors">Available Analyses</li>
-        <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Exploring-and-annotating-datasets">Exploring and Annotating Datasets</li>
         <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/4CAT-Architecture">4CAT Design Overview</li>
         <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Ethics-and-privacy">Ethics and Privacy</li>
     </ul>
@@ -30,6 +29,7 @@
   </li>
   <li>Additional Tools
     <ul>
+      <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Exploring-and-annotating-datasets">4CAT Explorer</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat_web_studies_extensions?tab=readme-ov-file#web-studies-a-4cat-extension">Web Studies 4CAT Extension</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat-wikitools?tab=readme-ov-file#4cat-wikipedia-tools-extension">Wikipedia Tools 4CAT Extension</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/TCAT-4CAT-Comparison">Comparison w/ TCAT</li>
