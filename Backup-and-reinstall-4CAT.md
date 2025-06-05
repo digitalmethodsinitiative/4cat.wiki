@@ -1,5 +1,26 @@
-# 4CAT Data structure
+# Overview
+To backup and later reinstall 4CAT to its previous state you need the following:
+- 4CAT database
+- 4CAT dataset files
+- 4CAT config files/previous version (to either use the same version when reinstalling or upgrade from the previous version)
 
+# Backup 4CAT
+## Docker installation
+
+
+## Backup from manually installed 4CAT
+This should be relatively straightforward and primary depends on the choices you made at installation. Ensure you store the following:
+- The `psql` database related to 4CAT
+  -  Database information can be found in your `config/config.ini` file in the DATABASE section
+  -  The database contains all metadata around your datasets; without it 4CAT will not recognize the type of data collected and be unable to display or interact directly with the dataset files.
+- 4CAT's dataset file 
+  -  Dataset files are flat files located in the directory specified as `path_data` in the `config/config.ini` file in the PATH section
+  -  These are your actual dataset files
+- 4CAT's version and configuration data
+  -  These files are stored in the 4CAT `config/` directory; recommended to store the entire directory
+  -  In addition to the `config.ini` file which relates to your setup, there will be two files `.current-version` and `.current-version-frontend` which track your 4CAT version and are used in the upgrade process. 
+
+That's all you need. You could additionally store any log files if desired from the `path_logs` directory
 
 # Installing 4CAT using previous data
 You may wish to redeploy 4CAT in the future using previously collected data. This can be done in principle though we of course cannot guarantee complete compatibility between datasets and analyses over time. As a general principle, we aim to keep the collected datasets as closely as possible to their original sources and we do not modify them. With that being said, sometimes the original sources modify their data and so datasets can contain different information depending on when they were collected.
