@@ -7,7 +7,7 @@ You can install 4CAT on your local machine or a server (see also our [guidelines
 Please note that various data sources require additional configuration after installation. It is recommended to go to the Control Panel's "Settings" page after installation to complete 4CAT's configuration.
 
 ## Install 4CAT via Docker
-The recommended method is to use [Docker](https://www.docker.com/). These simple instructions use Docker to manage your images as well as storage. For server setups, be sure to also [read this section](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT/_edit#install-4cat-via-docker-onto-a-server). If you wish to develop 4CAT with Docker, [read this section](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT#development-and-customization).
+The recommended method is to use [Docker](https://www.docker.com/). These simple instructions use Docker to manage your images as well as storage. For server setups, be sure to also [read this section](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT/_edit#install-4cat-via-docker-onto-a-server). If you wish to aid in development of 4CAT with a Docker setup, [read this section](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT#development-and-customization).
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop), and start it. Note that on Windows, you may need to ensure that WSL (Windows Subsystem for Linux) integration is enabled in Docker. You can find this in the Docker setting in Settings -> Resources-> WSL Integration -> Enable integration with required distros.
 
