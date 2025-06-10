@@ -7,7 +7,7 @@ You can install 4CAT on your local machine or a server (see also our [guidelines
 Please note that various data sources require additional configuration after installation. It is recommended to go to the Control Panel's "Settings" page after installation to complete 4CAT's configuration.
 
 ## Install 4CAT via Docker
-The recommended method is to use [Docker](https://www.docker.com/).
+The recommended method is to use [Docker](https://www.docker.com/). These simple instructions use Docker to manage your images as well as storage. For server setups, be sure to also [read this section](https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT/_edit#install-4cat-via-docker-onto-a-server).
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop), and start it. Note that on Windows, you may need to ensure that WSL (Windows Subsystem for Linux) integration is enabled in Docker. You can find this in the Docker setting in Settings -> Resources-> WSL Integration -> Enable integration with required distros.
 
@@ -38,6 +38,25 @@ Note: you can of course edit files directly in the Docker containers from the si
 Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses. Any modifications to configuration files will require you to rebuild the docker images with `docker-compose -f docker-compose_build.yml up --build`.
 
 ### Install 4CAT via Docker onto a server
+#### Storage
+Depending on your use-case, you may wish to modify how Docker handles your data storage. By default, `docker-compose.yml` uses Docker volumes. This is easy to deploy, but some find it difficult to backup and restore. You may also wish to store 4CAT files on a larger drive than what you have set up for Docker. You can edit the `docker-compose.yml` file to use mounts instead of volumes. The `docker-compose_build.yml` does this by default as an example (it is designed for development and also builds new images based on local 4CAT repository files instead of the images we build and post on Docker Hub). To do this you would change the "volumes" sections of the three containers in the `docker-compose.yml` file. For example, the following would mount folders in your 4cat/data/ directory to the containers for storage of 4CAT data:
+```
+db:
+    volumes:
+      - ./data/postgres/:/var/lib/postgresql/data/
+backend:
+    volumes:
+      - ./data/datasets/:/usr/src/app/data/
+      - ./data/config/:/usr/src/app/config/
+      - ./data/logs/:/usr/src/app/logs/
+frontend:
+    volumes:
+      - ./data/datasets/:/usr/src/app/data/
+      - ./data/config/:/usr/src/app/config/
+      - ./data/logs/:/usr/src/app/logs/
+```
+
+#### Hosting
 With Docker, 4CAT is set to host itself on localhost:80 by default. This can be modified in the `.env` file located in the main directory. We recommend using Nginx or Apache for both performance and security if you plan on serving it to multiple users and/or at a public domain. `SERVER_NAME` in the `.env` file is only used by 4CAT when first installing, afterwards, you can update it via 4CAT's UI to your domain or IP address. Once you set this up, you can further configure 4CAT to take various proxy headers into account via Control Panel -> Settings -> Flask settings -> Use proxy headers for URL.
 
 ```
@@ -48,6 +67,7 @@ PUBLIC_PORT = 80
 
 # This example would allow you to navigate to http://4cat.example.com (or http://4cat.example.com:80) and access your version of 4CAT
 ```
+
 
 
 ## Install 4CAT manually
