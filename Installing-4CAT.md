@@ -56,7 +56,8 @@ PUBLIC_PORT = 80
 ```
 
 ### Development and Customization
-You can use a local clone of 4CAT in order to develop new datasources and processors
+You can use a local clone of 4CAT in order to develop new datasources and processors. There are additional sections in our wiki on developing as well as hints on doing so with Docker.
+
 Note: you can also of course edit files directly in the Docker containers from the simple install, however, these will be lost if you rebuild the containers.
 
 2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
