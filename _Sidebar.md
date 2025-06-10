@@ -13,6 +13,7 @@
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/What-hardware-do-I-need-to-run-4CAT%3F">Hardware requirements</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Installing-4CAT">Installation</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT">Upgrading</li>
+     <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Backup-and-reinstall-4CAT">Backup and Restore</li>
       <li><a href="https://github.com/digitalmethodsinitiative/4cat/wiki/Enabling-local-data-sources">Enabling Local Data Sources</li>
     </ul>
   </li>
