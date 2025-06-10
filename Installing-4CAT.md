@@ -24,19 +24,6 @@ The recommended method is to use [Docker](https://www.docker.com/). These simple
 ### Common issues with Docker
 - http://localhost/ opens an incorrect page such as the Docker welcome page (from their starter project). Try pressing F5 to reload or clearing your browser cache and then reloading the page.
 
-### Customizable: Use a local clone of 4CAT in order to develop new datasources and processors
-Note: you can of course edit files directly in the Docker containers from the simple install, however, these will be lost if you rebuild the containers.
-
-2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
-3. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose_build.yml` file)
-4. Run the command `docker-compose -f docker-compose_build.yml build` to build from your local 4CAT files
-5. If this is the first time you're starting the Docker container, it will take a while for all components to be built.
-6. Run the command `docker-compose -f docker-compose_build.yml up -d` to start your container for the first time.
-7. Once this is done, you can access the 4CAT interface via `http://localhost:80`.
-8. You can now edit files locally and rebuild your 4CAT version via `docker-compose down` then `docker-compose up --build -d` (or just edit directly in the docker containers, restarting the backend via `python3 4cat-daemon.py restart`). 
-
-Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses. Any modifications to configuration files will require you to rebuild the docker images with `docker-compose -f docker-compose_build.yml up --build`.
-
 ### Install 4CAT via Docker onto a server
 #### Storage
 Depending on your use-case, you may wish to modify how Docker handles your data storage. By default, `docker-compose.yml` uses Docker volumes. This is easy to deploy, but some find it difficult to backup and restore. You may also wish to store 4CAT files on a larger drive than what you have set up for Docker. You can edit the `docker-compose.yml` file to use mounts instead of volumes. The `docker-compose_build.yml` does this by default as an example (it is designed for development and also builds new images based on local 4CAT repository files instead of the images we build and post on Docker Hub). To do this you would change the "volumes" sections of the three containers in the `docker-compose.yml` file. For example, the following would mount folders in your 4cat/data/ directory to the containers for storage of 4CAT data:
@@ -68,7 +55,19 @@ PUBLIC_PORT = 80
 # This example would allow you to navigate to http://4cat.example.com (or http://4cat.example.com:80) and access your version of 4CAT
 ```
 
+### Development and Customization
+You can use a local clone of 4CAT in order to develop new datasources and processors
+Note: you can also of course edit files directly in the Docker containers from the simple install, however, these will be lost if you rebuild the containers.
 
+2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
+3. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose_build.yml` file)
+4. Run the command `docker-compose -f docker-compose_build.yml build` to build from your local 4CAT files
+5. If this is the first time you're starting the Docker container, it will take a while for all components to be built.
+6. Run the command `docker-compose -f docker-compose_build.yml up -d` to start your container for the first time.
+7. Once this is done, you can access the 4CAT interface via `http://localhost:80`.
+8. You can now edit files locally and rebuild your 4CAT version via `docker-compose down` then `docker-compose up --build -d` (or just edit directly in the docker containers, restarting the backend via `python3 4cat-daemon.py restart`). 
+
+Note: if your computer/server is already using some of the same ports that Docker wishes to use, you can modify the `.env` file in the home directory and change the ports that Docker uses. Any modifications to configuration files will require you to rebuild the docker images with `docker-compose -f docker-compose_build.yml up --build`.
 
 ## Install 4CAT manually
 
