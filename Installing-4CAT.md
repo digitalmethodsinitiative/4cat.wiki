@@ -60,6 +60,7 @@ You can use a local clone of 4CAT in order to develop new datasources and proces
 
 Note: you can also of course edit files directly in the Docker containers from the simple install, however, these will be lost if you rebuild the containers.
 
+1. Install Docker.
 2. Clone the 4CAT repository, or download the most recent [release](https://github.com/digitalmethodsinitiative/4cat/releases) and unzip it.
 3. In a terminal/command prompt, navigate to the folder in which you just installed 4CAT (the folder that contains the `docker-compose_build.yml` file)
 4. Run the command `docker-compose -f docker-compose_build.yml build` to build from your local 4CAT files
