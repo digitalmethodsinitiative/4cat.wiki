@@ -1,38 +1,65 @@
-4CAT's Explorer allows you to explore and annotate datasets in an environment similar to the one of the original data source source. For example, the Explorer will render a collected tweet as an HTML object with images, names, clickable links, and retweet metrics. Much better than starting at a row in Excel! To access the Explorer, click the `Explore & annotate` button on the dataset page.
+4CAT’s Explorer lets you browse and annotate datasets in a way that closely resembles the original platform the data came from. For example, tweets are rendered as interactive HTML cards—with images, names, clickable links, and retweet metrics—making them far more readable than plain rows in Excel.
 
-**Note for admins: Settings for the Explorer can be found at `Control panel`->`Settings`->`Explorer`.**
+To open the Explorer, click the Explore & annotate button on your dataset’s page.
 
-The Explorer shows the first items from your dataset by default. You can also *sort* the dataset via any of its fields by using the dropdown. The example below shows the Explorer view of a dataset collected from Twitter/X via [Zeeschuimer](https://github.com/digitalmethodsinitiative/zeeschuimer), here sorted by the default dataset order.
+    Admin note: Explorer settings can be adjusted via Control panel → Settings → Explorer.
 
-<img src="https://github.com/user-attachments/assets/54392289-3e59-42ed-b64f-485e53ec322f" width="800">
+By default, the Explorer displays the first few items in your dataset. You can re-order the view using the dropdown to sort by any field. The example below shows BlueSky posts mentioning "4CAT".
 
-Not all data sources have Explorer templates; check [this folder](https://github.com/digitalmethodsinitiative/4cat/tree/master/webtool/templates/explorer/datasource-templates/) for supported data sources.  If no template is present, a generic template is used, which shows the `id`, `thread_id`, `timestamp`, `author`, `subject`, and `body` fields of uploaded items.
+<img src="https://github.com/user-attachments/assets/a49e5908-2296-47e9-a431-d13e587a26f7" width="600">
 
-<img src="https://github.com/user-attachments/assets/a579980a-f4dc-434f-a594-986122af1426" width="600">
+Not all data sources have Explorer templates; check [this folder](https://github.com/digitalmethodsinitiative/4cat/tree/master/webtool/templates/explorer/datasource-templates/) for supported data sources.  If no template is present, a generic template is used, which shows the `id`, `thread_id`, `timestamp`, `author`, `subject`, `body`, and `image` fields of uploaded items.
 
-## Anonymisation
-When a dataset is anonymised, the Explorer will also only show anonymised items and removes any links to the original post. This enables ethical research practices while retaining other contextual information. The example below shows an anonymised Tumblr dataset. Note: some fields may still contain personal data.
+<img src="https://github.com/user-attachments/assets/21ba8ccd-7714-4cee-88fb-95d9438cf2ee" width="600">
 
-<img src="https://github.com/user-attachments/assets/2308fa47-9955-4352-8959-2e06802b89b8" width="800">
+### Anonymisation
+When a dataset is anonymised, the Explorer will only display anonymised items and will remove links to the original posts. This supports ethical research practices while preserving valuable contextual information. See the image above.
 
-## Annotate your data
-The Explorer allows adding manual annotations per item. Annotations can range from messy field notes to structured categories. The values are added to the dataset and can function as input for processors.
+    Note: Some fields may still contain personal data—review carefully before sharing or publishing.
 
-To make an annotation, you first need an *annotation field*. On the top of the Explorer page, click `Edit fields` to add, change, and delete annotation fields. You must insert a `Label` and choose the type of annotation. The following types are currently supported:
-- *Text*: a simple text input.
-- *Text (large)*: a larger text input.
-- *Single choice*: a dropdown menu that lets you select one option.
-- *Multiple choice*: checkboxes where you can select multiple options.
+## Annotations
+Annotations are pieces of additional data added to an existing dataset. For example, you might add an `extracted_url` annotation to BlueSky posts. In essence, annotations let you enrich and label your data, whether with informal field notes or structured categories.
 
-Clicking `Apply` will save your annotation fields and apply them to the page.
+Annotation fields are included when downloading a dataset and can also be used as inputs for various processors, making them a useful starting point for deeper analysis.
 
-<img src="https://github.com/user-attachments/assets/fd70945e-b5f3-46e9-883c-2a3b8dd2b73f" width="800">
+In 4CAT, annotations can be generated **manually** and **through processors**:
+ 
+### Manual annotations
+Annotations can be made by yourself in the Explorer. You first need to create an *annotation field*. On the top of the Explorer page, click `Edit fields` to add, change, and delete annotation fields. Click `New field` and insert a `Label`. The dropdown lets you choose the type of manual annotation. The following types are currently supported:
+  - *Text*: a simple text input.
+  - *Text (large)*: a larger text input.
+  - *Single choice*: a dropdown menu that lets you select one option.
+  - *Multiple choice*: checkboxes where you can select multiple options.
 
-After applying, you can click `Show annotations` to show the annotation fields for every item in your dataset. Annotations save automatically after you edited them. You can also use the `Save annotations` button on the top of the page to be sure. Annotations can be made simultaneously by different users, but new changes will override old ones.
+Clicking `Update fields` will apply your changes to the page. You can then start annotating:
 
-Annotations are shown as new columns when you download or preview the dataset on the dataset overview page. You can also use these annotation columns in processors that ask for column values, for instance by using a filtering processor that removes post with a certain annotation value.
+<img src="https://github.com/user-attachments/assets/fc97605a-bbf0-49d0-8333-ee1081dd2969" width="600">
 
-## Let a processor annotate your data
-On top of manual annotations, some processors can also be used to add fields to the collected data. For example, most LLM processors can be used to add annotations to the parent dataset. Processor-made annotations function the same as human-made annotations: you can view and edit them in the Explorer and use them in further processors.
+The `Show annotations` toggle lets you show or hide annotations for all items in the Explorer. You can also hide specific fields using the eye icon in the fields editor. This is especially helpful during intercoder reliability checks, where maintaining coder independence is important.
 
-<img src="https://github.com/user-attachments/assets/a646034f-747d-43e3-b012-d917a8ed66c1" width="600">
+<img src="https://github.com/user-attachments/assets/88cd9858-2c99-4f3b-b97f-ec1d0abd668c" width="600">
+
+Manual annotations save automatically after you edited them, and you can use the `Save annotations` button on the top of the page to be sure. Annotations can be made simultaneously by different users, but new changes will override old ones.
+
+### Processor-made annotations
+Some processors can automatically generate annotations. For instance, most LLM-based processors can add annotations directly to the parent dataset.
+
+These machine-generated annotations work just like human-created ones: you can view them in the Explorer, sort items based on their values, or use them as input for further processors.
+
+If a processor can generate annotations, it will look as follows:
+
+<img src="https://github.com/user-attachments/assets/3d9154d8-e1b8-4e0e-81a0-47cd575ccca6" width="300">
+
+Some processors can generate multiple annotations:
+
+<img src="https://github.com/user-attachments/assets/d7447df9-d638-480b-b58a-e18c487bb3fd" width="600">
+
+When the processor is ran, the annotations will show up in the Explorer. This is an example of a BlueSky post being annotated with the `Extract URLs` processor:
+
+<img src="https://github.com/user-attachments/assets/8c6a7619-b888-46f1-9e89-327cb15d41f9" width="600">
+
+This can get quite elaborate with various post-processors. Below you for instance see a TikTok dataset annotated with audio transcripts, possible through running the processors `Download TikTok videos` -> `Extract audio from videos` -> `Audio to text`.
+
+<img src="https://github.com/user-attachments/assets/528be253-a8e1-4ed2-8cdb-ce76af260a14" width="600">
+
+These processor-made annotations can then form the input for manual coding, or other processors. Why not run text analysis processors on the audio transcripts from TikTok videos?
