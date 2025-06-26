@@ -27,9 +27,9 @@ In 4CAT, annotations can be generated **manually** and **through processors**:
 ### Manual annotations
 Annotations can be made by yourself in the Explorer. You first need to create an *annotation field*. On the top of the Explorer page, click `Edit fields` to add, change, and delete annotation fields.
 
-<img src="https://github.com/user-attachments/assets/fc97605a-bbf0-49d0-8333-ee1081dd2969" width="600">
+<img src="https://github.com/user-attachments/assets/88cd9858-2c99-4f3b-b97f-ec1d0abd668c" width="600">
 
-Click `New field` and insert a `Label`. The dropdown lets you choose the type of manual annotation. The following types are currently supported:
+Click `New field` to add a new annotation field. Give it a `Label` via the left-most text box. The dropdown then lets you choose the type of manual annotation. The following types are currently supported:
   - *Text*: a simple text input.
   - *Text (large)*: a larger text input.
   - *Single choice*: a dropdown menu that lets you select one option.
@@ -39,7 +39,7 @@ Clicking `Update fields` will apply your changes to the page. You can then start
 
 The `Show annotations` toggle lets you show or hide annotations for all items in the Explorer. You can also hide specific fields using the eye icon in the fields editor. This is especially helpful during intercoder reliability checks, where maintaining coder independence is important.
 
-<img src="https://github.com/user-attachments/assets/88cd9858-2c99-4f3b-b97f-ec1d0abd668c" width="600">
+<img src="https://github.com/user-attachments/assets/fc97605a-bbf0-49d0-8333-ee1081dd2969" width="600">
 
 Manual annotations save automatically after you edited them, and you can use the `Save annotations` button on the top of the page to be sure. Annotations can be made simultaneously by different users, but new changes will override old ones.
 
