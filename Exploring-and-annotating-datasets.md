@@ -25,15 +25,17 @@ Annotation fields are included when downloading a dataset and can also be used a
 In 4CAT, annotations can be generated **manually** and **through processors**:
  
 ### Manual annotations
-Annotations can be made by yourself in the Explorer. You first need to create an *annotation field*. On the top of the Explorer page, click `Edit fields` to add, change, and delete annotation fields. Click `New field` and insert a `Label`. The dropdown lets you choose the type of manual annotation. The following types are currently supported:
+Annotations can be made by yourself in the Explorer. You first need to create an *annotation field*. On the top of the Explorer page, click `Edit fields` to add, change, and delete annotation fields.
+
+<img src="https://github.com/user-attachments/assets/fc97605a-bbf0-49d0-8333-ee1081dd2969" width="600">
+
+Click `New field` and insert a `Label`. The dropdown lets you choose the type of manual annotation. The following types are currently supported:
   - *Text*: a simple text input.
   - *Text (large)*: a larger text input.
   - *Single choice*: a dropdown menu that lets you select one option.
   - *Multiple choice*: checkboxes where you can select multiple options.
 
 Clicking `Update fields` will apply your changes to the page. You can then start annotating:
-
-<img src="https://github.com/user-attachments/assets/fc97605a-bbf0-49d0-8333-ee1081dd2969" width="600">
 
 The `Show annotations` toggle lets you show or hide annotations for all items in the Explorer. You can also hide specific fields using the eye icon in the fields editor. This is especially helpful during intercoder reliability checks, where maintaining coder independence is important.
 
