@@ -142,12 +142,13 @@ Optional.
 
 Makes the availability of the option contingent on the value of another option. There is a limited set of other syntaxes to use for the `requires` setting:
 
-* `"requires": "model"`: Enable if the option named `model` is not empty, or (in the case of a boolean/checkbox) not `False`. Equivalent to `"requires": "model!="`.
+* `"requires": "model"`: Enable if the option named `model` is not empty, or (in the case of a boolean/checkbox) not `False`. Equivalent to `"requires": "model!=="`.
 * `"requires": "model=openai"`: Enable if `model` is `openai`.
-* `"requires": "model!=openai"`: Enable if `model` is not `openai`.
 * `"requires": "model~=openai"`: Enable if `model` contains `openai`, or (in the case of a list) if `openai` is a value in the list.
 * `"requires": "model^=openai"`: Enable if `model` starts with `openai`.
 * `"requires": "model$=openai"`: Enable if `model` ends with `openai`.
+
+You can negate any conditional by prefixing the operator with `!`. For example, `model!^=openai` means "`model` does _not_ start with `openai`".
 
 If the `requires` condition is not met, a processor behaves as if the option does not exist at all, i.e. no value is parsed or stored for it.
 
