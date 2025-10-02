@@ -123,7 +123,7 @@ Cast the value to the given type (e.g. `int`) while parsing. If the value cannot
 ### `min` and `max`
 Optional.
 
-If the option has an `int` or `float` value, or is cast to it, clamp the value between `min` and `max`. It is also possible to provide only one of these two.
+If the option has an `int` or `float` value, or is cast to it, clamp the value between `min` and `max` (inclusive). It is also possible to provide only one of these two.
 
 ### `options`
 Optional. Ignored unless `type` is one of `OPTION_CHOICE`, `OPTION_MULTI` or `OPTION_MULTI_SELECT`.
