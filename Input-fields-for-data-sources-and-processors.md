@@ -162,7 +162,7 @@ Indicates that the value is sensitive information (e.g. passwords or API keys) a
 ### `delegated`
 Optional.
 
-Indicates that the option is not part of the processor options by default, but may be added in a later step by raising a `QueryNeedsFurtherInputException`. If it is never explicitly asked for via such an exception, the option is considered to not exist.
+Indicates that the option is not part of the processor options by default, but may be added in a later step by raising a `QueryNeedsFurtherInputException`, or may be defined by a preset using this processor as part of its pipeline. When running the processor directly, this option is not displayed and the default value is assumed, if given.
 
 ### `cache`
 Optional.
