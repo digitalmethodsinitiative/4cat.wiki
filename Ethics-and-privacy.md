@@ -19,7 +19,7 @@ Concretely, the following 4CAT features can be helpful in incorporating it into 
 There are a number of measures that can additionally be taken to secure a 4CAT instance, but that are outside of the scope of the tool itself:
 
 * **Disk encryption**: The drive on which 4CAT stores its data could benefit from using an encrypted filesystem, so that access to the hard drive in itself does not allow one to view a dataset's contents.
-* **Firewalling**: 4CAT is accessible in a browser and, to this end, includes a small web server component. This type of access can further be restricted through system-level firewall rules and other access controls (such as a HTTP password).
+* **Firewalling**: 4CAT is accessible in a browser and, to this end, includes a small web server component. This type of access can be restricted through system-level firewall rules and other access controls (such as using a reverse proxy or requiring HTTP login).
 * **Offline use**: 4CAT does not require an internet connection to run and can be deployed on e.g. a laptop without internet access, which would allow one to use the software's analysis features with no possibility of access from third parties.
 
 We have written more about these issues and aspects of the tool in two research papers, which may be useful as a further reference:
