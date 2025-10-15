@@ -14,7 +14,7 @@ Concretely, the following 4CAT features can be helpful in incorporating it into 
 * **Account management**: On shared 4CAT servers, datasets are only accessible to the user account that created them, and accounts that have been granted access by the creator of the dataset.
 * **Modular analysis workflow**: Each step of the analysis creates a separate, independent dataset. These can be downloaded or shared on their own, without requiring one to also share the underlying data.
 * **Auditable code**: 4CAT is an open source tool. Any dataset created through it contains, as part of its metadata, a reference to the exact version of the code that generated the dataset. This makes it possible to audit the code and verify that it handles the data properly and generates correct results.
-* **Dataset expiration**: It is possible to configure 4CAT so that datasets automatically expire a certain amount of time after they have been created. People can be allowed to opt-out of this or it can be made mandatory. This can be a way to force people to download their datasets to a secure offline location, limiting any risk of illicit access through 4CAT itself.
+* **Dataset expiration**: It is possible to configure 4CAT so that datasets automatically expire a certain amount of time after they have been created. People can be allowed to opt out of this or it can be made mandatory. This can be a way to force people to download their datasets to a secure offline location, limiting any risk of illicit access through 4CAT itself.
 
 There are a number of measures that can additionally be taken to secure a 4CAT instance, but that are outside of the scope of the tool itself:
 
