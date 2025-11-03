@@ -85,12 +85,15 @@ v1.26 migrated configuration settings from `config.py` to the database. Docker w
     - `docker-compose start`
 
 #### Known Issues
-The `helper-scripts/migrate.py` script works based on a `.current-version` file that is created in the main 4CAT directory. This file is not maintained by Docker and is lost on rebuild. Normally this does not matter as Docker creates the environment itself, however, it is possible that necessary changes do not take place (particularly with the database). You can force migrate to run by deleting the `.current-version` file and running `helper-scripts/mirgate.py`. E.g.:
-    - `docker exec -it 4cat_backend /bin/bash`
-    - `python3 4cat-daemon.py stop`
-    - `rm .current-version`
-    - `python3 helper-scripts/migrate.py`
-    - `python3 4cat-daemon.py start`
+The `helper-scripts/migrate.py` script works based on a `.current-version` file that is created in the 'config' directory. This file is not maintained by Docker and is lost on rebuild. Normally this does not matter as Docker creates the environment itself, however, it is possible that necessary changes do not take place (particularly with the database). You can force migrate to run by deleting the `.current-version` file and running `helper-scripts/mirgate.py`. E.g.:
+
+```
+docker exec -it 4cat_backend /bin/bash
+python3 4cat-daemon.py stop
+rm config/.current-version
+python3 helper-scripts/migrate.py
+python3 4cat-daemon.py start
+```
 
 ## How to open a Terminal
 
