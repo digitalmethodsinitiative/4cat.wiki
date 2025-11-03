@@ -28,7 +28,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 
 ## Upgrading with Docker via the command line
 
-If you are running 4CAT via Docker but not using Docker Desktop, or if you need to rebuild (instead of just restart) 4CAT, you can upgrade the following way:
+If you are running 4CAT via Docker but not using Docker Desktop, or if you want to migrate to a specific version of 4CAT, or in case of substantial changes that require a full re-build of 4CAT, use the following method:
 
 1. If you use Docker Desktop, make sure that it is running.
 2. Download the `docker-compose.yml` and the `.env` files associated with your desired version. Put them in the same folder; if you still have older versions of these files, use that folder and overwrite them.
