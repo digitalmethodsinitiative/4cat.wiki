@@ -24,7 +24,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
    ```
    docker compose down && docker compose up --detach
    ```
-5. Wait until the command completes. Once it does, 4CAT will have restarted with the latest version of the software; you can close the terminal window and resume using 4CAT via the web interface.
+5. Wait until the command completes. This can take a while, because it may need to download the updated 4CAT from the internet. Once it completes, 4CAT will have restarted with the latest version of the software; you can close the terminal window and resume using 4CAT via the web interface.
 
 ## Upgrading with Docker via the command line
 
