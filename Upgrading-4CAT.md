@@ -155,3 +155,7 @@ python3 4cat-daemon.py start
 ### On Linux:
 
 * Linux comes in many shapes and sizes. Look for an application with 'Prompt', 'Terminal', or 'Shell' in its name.
+
+### In Docker Desktop:
+
+* Click the 'Terminal' button on the lower right of the Docker Desktop window. When opening the terminal for the first time, you need to click 'Enable' to enable it.
