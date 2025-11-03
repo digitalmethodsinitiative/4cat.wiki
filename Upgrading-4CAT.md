@@ -31,7 +31,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 If you are running 4CAT via Docker but not using Docker Desktop, you can upgrade the following way:
 
 1. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the folder in which the `docker-compose.yml` file you used to build the containers is located
-2. Remove the existing containers (this will not delete your data or settings, which are stored separately)
+2. Remove the existing containers (this will **not** delete your data or settings, which are stored separately)
   -  `docker compose down`
 3. Download the `docker-compose.yml` and the `.env` files associated with your desired version. 
   -  You can find these in the .zip file you download via the [releases](https://github.com/digitalmethodsinitiative/4cat/releases) page or [.env here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) and [docker-compose.yml here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml).
