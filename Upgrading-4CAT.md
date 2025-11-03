@@ -14,7 +14,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 1. In the Docker Desktop sidebar, click 'Images' to open the list of downloaded Docker images
 2. Look for the 'digitalmethodsinitiative/4cat' image in the list. Click the three dots under 'actions' and choose 'Pull' to download the latest version of the image. Once you see the 'Status: Image is up to date for digitalmethodsinitiative/4cat:stable' notice pop up, the image has been upgraded to the latest version.
   <br><p align="center">![Screenshot of the Docker Desktop interface, highlighting the 'pull' option for a Docker Image](https://github.com/digitalmethodsinitiative/4cat/assets/42036349/a91edcfa-5109-4de5-8fad-ec17a348ab68)</p><br>
-3. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the location of your 'docker-compose.yml' file. If you're unsure where this is, click the '4cat' container name in Docker Desktop. The file path is noted at the top of the details screen that opens.
+3. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the location of your 'docker-compose.yml' file. If you're unsure where this is, go to the 'Containers' tab in Docker Desktop and click the '4cat' container name. The file path is noted at the top of the details screen that opens.
    <br><p align="center">![Detail of the Docker Desktop interface, highlighting the path of the Docker Compose file under the container title](https://github.com/digitalmethodsinitiative/4cat/assets/42036349/ea388e7a-1ca8-4e1e-b08c-9eb224b0fab0)</p><br>
    For example, to navigate to the path listed above, use the following terminal command:
    ```
