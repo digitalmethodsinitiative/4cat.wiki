@@ -28,20 +28,67 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 
 ## Upgrading with Docker via the command line
 
-If you are running 4CAT via Docker but not using Docker Desktop, you can upgrade the following way:
+If you are running 4CAT via Docker but not using Docker Desktop, or if you need to rebuild (instead of just restart) 4CAT, you can upgrade the following way:
 
-1. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the folder in which the `docker-compose.yml` file you used to build the containers is located
-2. Remove the existing containers (this will **not** delete your data or settings, which are stored separately)
-  -  `docker compose down`
-3. Download the `docker-compose.yml` and the `.env` files associated with your desired version. 
-  -  You can find these in the .zip file you download via the [releases](https://github.com/digitalmethodsinitiative/4cat/releases) page or [.env here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) and [docker-compose.yml here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml).
-  -  Edit the `.env` as necessary (compare with settings from your old `.env` file); please ensure the Docker Volume names correspond with your previous installation to ensure the installation uses your previous data (this is the likeliest disconnect to verify if you do not have access to your data after upgrading; identify the correct name in Docker and repeat these steps)
-4. Download the latest 4CAT image
-  -  `docker compose pull`  (Docker will download the version designated in the `.env` file set as `DOCKER_TAG`)
-5. Redeploy the containers
-  -  `docker compose up -d`
+1. If you use Docker Desktop, make sure that it is running.
+2. Download the `docker-compose.yml` and the `.env` files associated with your desired version. Put them in the same folder; if you still have older versions of these files, use that folder and overwrite them.
+   -  You can find these in the .zip file you download via the [releases](https://github.com/digitalmethodsinitiative/4cat/releases) page or get the very latest versions of [.env here](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) and [docker-compose.yml](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml). Right-click those links and choose 'Save link as...' to download.
+   - Optionally, edit the `.env` file as necessary (compare with settings from your old `.env` file). This is usually unnecessary if you did not edit it when you first installed 4CAT. Please ensure the Docker Volume names correspond with your previous installation to ensure the installation uses your previous data (this is the likeliest disconnect to verify if you do not have access to your data after upgrading; identify the correct name in Docker and repeat these steps).
 
-See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes) for more information, such as [Postgres database versions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#postgres-versions).
+3. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the folder in which the files you downloaded in step 1 are located. For example, type the following command, then press Enter (adjust the path to the folder as necessary):
+   ```
+   cd /Users/stijn/Documents/4cat
+   ```
+
+4. Remove the existing containers with the following command (this will **not** delete your data or settings, which are stored separately):
+   ```
+   docker compose down
+   ```
+   You should see something like:
+   ```
+   % docker compose down
+   [+] Running 5/5
+    ✔ Container 4cat_frontend   Removed              1.2s 
+    ✔ Container 4cat_backend    Removed              0.6s 
+    ✔ Container 4cat_memcached  Removed              0.0s 
+    ✔ Container 4cat_db         Removed              0.1s 
+    ✔ Network 4cat_default      Removed              0.2s 
+    ```
+
+5. Download the latest 4CAT image - Docker will download the version designated in the `.env` as `DOCKER_TAG`; for example, `DOCKER_TAG=stable` will install the latest released stable 4CAT version.
+   ```
+   docker compose pull
+   ``` 
+   You should see something like (this step might take a while):
+   ```
+   % docker compose pull
+   [+] Pulling 19/19
+    ✔ frontend Skipped - Image is already being pulled by backend                 0.0s 
+    ✔ memcached Pulled                                                            3.2s 
+    ✔ db Pulled                                                                   3.3s 
+    ✔ backend Pulled                                                              153.3s 
+      ✔ b62d650e32c8 Pull complete                                                0.9s 
+      ✔ 9c627570eae0 Pull complete                                                0.6s
+      [...] 
+      ✔ 4f3f963c14fc Pull complete                                                1.4s 
+   ```
+
+6. Restart the containers which will now use the latest version of the 4CAT images. After this step the upgrade is complete.
+   ```
+   docker compose up -d
+   ```
+   You should see something like :
+   ```
+   % docker compose up -d
+   [+] Running 5/5
+    ✔ Network 4cat_default      Created              0.0s 
+    ✔ Container 4cat_db         Healthy              5.9s 
+    ✔ Container 4cat_memcached  Healthy              10.9s 
+    ✔ Container 4cat_backend    Started              11.0s 
+    ✔ Container 4cat_frontend   Started              11.1s 
+   ```
+
+See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes) for more information and troubleshooting, such as when dealing with different [Postgres database versions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#postgres-versions).
 
 ## Upgrading a manual installation via the command line
 
@@ -85,12 +132,12 @@ v1.26 migrated configuration settings from `config.py` to the database. Docker w
     - `docker-compose start`
 
 #### Known Issues
-The `helper-scripts/migrate.py` script works based on a `.current-version` file that is created in the 'config' directory. This file is not maintained by Docker and is lost on rebuild. Normally this does not matter as Docker creates the environment itself, however, it is possible that necessary changes do not take place (particularly with the database). You can force migrate to run by deleting the `.current-version` file and running `helper-scripts/mirgate.py`. E.g.:
+The `helper-scripts/migrate.py` script works based on a `.current-version` file that is created in the 4CAT directory. This file is not maintained by Docker and is lost on rebuild. Normally this does not matter as Docker creates the environment itself, however, it is possible that necessary changes do not take place (particularly with the database). You can force migrate to run by deleting the `.current-version` file and running `helper-scripts/migrate.py`. E.g.:
 
 ```
 docker exec -it 4cat_backend /bin/bash
 python3 4cat-daemon.py stop
-rm config/.current-version
+rm .current-version
 python3 helper-scripts/migrate.py
 python3 4cat-daemon.py start
 ```
