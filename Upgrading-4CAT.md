@@ -43,28 +43,20 @@ If you are running 4CAT via Docker but not using Docker Desktop, or if you want 
    cd /Users/stijn/Documents/4cat
    ```
 
-4. Remove the existing containers with the following command (this will **not** delete your data or settings, which are stored separately):
+4. Run the following command. This will **not** delete your data or settings, which are stored separately. Docker will download the 4CAT version designated in the `.env` as `DOCKER_TAG`; for example, `DOCKER_TAG=stable` will install the latest released stable 4CAT version. This might take a while!
    ```
-   docker compose down
+   docker compose down && docker compose pull && docker compose up --detach
    ```
    You should see something like:
    ```
-   % docker compose down
+   % docker compose down && docker compose pull && docker compose up --detach
    [+] Running 5/5
     ✔ Container 4cat_frontend   Removed              1.2s 
     ✔ Container 4cat_backend    Removed              0.6s 
     ✔ Container 4cat_memcached  Removed              0.0s 
     ✔ Container 4cat_db         Removed              0.1s 
-    ✔ Network 4cat_default      Removed              0.2s 
-    ```
+    ✔ Network 4cat_default      Removed              0.2s
 
-5. Download the latest 4CAT image - Docker will download the version designated in the `.env` as `DOCKER_TAG`; for example, `DOCKER_TAG=stable` will install the latest released stable 4CAT version.
-   ```
-   docker compose pull
-   ``` 
-   You should see something like (this step might take a while):
-   ```
-   % docker compose pull
    [+] Pulling 19/19
     ✔ frontend Skipped - Image is already being pulled by backend                 0.0s 
     ✔ memcached Pulled                                                            3.2s 
@@ -74,15 +66,7 @@ If you are running 4CAT via Docker but not using Docker Desktop, or if you want 
       ✔ 9c627570eae0 Pull complete                                                0.6s
       [...] 
       ✔ 4f3f963c14fc Pull complete                                                1.4s 
-   ```
 
-6. Restart the containers which will now use the latest version of the 4CAT images. After this step the upgrade is complete.
-   ```
-   docker compose up -d
-   ```
-   You should see something like :
-   ```
-   % docker compose up -d
    [+] Running 5/5
     ✔ Network 4cat_default      Created              0.0s 
     ✔ Container 4cat_db         Healthy              5.9s 
@@ -90,6 +74,8 @@ If you are running 4CAT via Docker but not using Docker Desktop, or if you want 
     ✔ Container 4cat_backend    Started              11.0s 
     ✔ Container 4cat_frontend   Started              11.1s 
    ```
+
+5. Wait until the command completes. Once it completes, 4CAT will have restarted with the latest version of the software; you can close the terminal window and resume using 4CAT via the web interface.
 
 See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes) for more information and troubleshooting, such as when dealing with different [Postgres database versions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#postgres-versions).
 
