@@ -11,7 +11,7 @@ If you have already installed 4CAT and want to upgrade to the [latest release](h
 
 If upgrading via the web interface fails, and you're using Docker Desktop to run 4CAT, the following alternative method can be used to upgrade to the latest 4CAT release unless otherwise noted in the release notes:
 
-**🎥 View the steps described below as a video](https://github.com/user-attachments/assets/ce96dc2c-ae05-4bca-b0d3-b1e140757d05)**
+**🎥 [View the steps described below as a video](https://github.com/user-attachments/assets/ce96dc2c-ae05-4bca-b0d3-b1e140757d05)**
 
 
 1. In the Docker Desktop sidebar, click 'Images' to open the list of downloaded Docker images
