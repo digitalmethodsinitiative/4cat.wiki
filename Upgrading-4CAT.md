@@ -7,6 +7,11 @@ If you have already installed 4CAT and want to upgrade to the [latest release](h
 3. Click the 'Restart or Upgrade' button at the top
 4. If a new version is available, click the 'Upgrade' button. Make sure to carefully read the instructions on the page first.
 
+## Upgrading to a development branch
+You can also update 4CAT to test new features or take advantages of bug fixes prior to a full release. Our `master` branch is always our latest development branch where we push any fixes.
+
+To upgrade to a branch, you must enable this feature in the `Control Panel` -> `Settings` under "User privileges". Be sure to first view settings for the desired user or group (i.e. `admin`) at the top where it says "Editing global configuration. View for tag instead: ...". Enable "Can upgrade to development branch". Then navigate to `Control Panel` -> `Restart or Upgrade`, set the desired branch (e.g. `master`) under "Branch" and click "Update to branch". Watch the logs for any issues.
+
 ## Upgrading with Docker Desktop
 
 If upgrading via the web interface fails, and you're using Docker Desktop to run 4CAT, the following alternative method can be used to upgrade to the latest 4CAT release unless otherwise noted in the release notes:
