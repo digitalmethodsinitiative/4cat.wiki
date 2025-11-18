@@ -41,14 +41,14 @@ If you are running 4CAT via Docker but not using Docker Desktop, or if you want 
 1. If you use Docker Desktop, make sure that it is running.
 2. Download the `docker-compose.yml` and the `.env` files associated with your desired version. Put them in the same folder; if you still have older versions of these files, use that folder and overwrite them.
    -  You can find these in the .zip file you download via the [releases](https://github.com/digitalmethodsinitiative/4cat/releases) page or get the very latest versions of [.env](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/.env) and [docker-compose.yml](https://raw.githubusercontent.com/digitalmethodsinitiative/4cat/master/docker-compose.yml). Right-click those links and choose 'Save link as...' to download. Your browser might suggest to save the `.env` file as `Untitled`, `env.env`, `env.txt`, or similar: in that case, manually adjust the filename back to `.env`. Double-check that the file has the correct name afterwards and if not, change it.
-   - _Optionally_, edit the `.env` file as necessary (compare with settings from your old `.env` file). This is usually unnecessary if you did not edit it when you first installed 4CAT. Please ensure the Docker Volume names correspond with your previous installation to ensure the installation uses your previous data (this is the likeliest disconnect to verify if you do not have access to your data after upgrading; identify the correct name in Docker and repeat these steps).
+   - _Optionally_, edit the `.env` file as necessary (compare with settings from your old `.env` file). This is usually unnecessary if you did not edit it when you first installed 4CAT. Please ensure the Docker Volume names correspond with your previous installation to ensure the installation uses your previous data (this is the first thing to verify if you do not have access to your data after upgrading; identify the correct volume name in Docker and make sure it is referenced in the `.env` file).
 
 3. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and navigate to the folder in which the files you downloaded in step 1 are located. For example, type the following command, then press Enter (adjust the path to the folder as necessary):
    ```
    cd /Users/stijn/Documents/4cat
    ```
 
-4. Run the following command. This will **not** delete your data or settings, which are stored separately. Docker will download the 4CAT version designated in the `.env` as `DOCKER_TAG`; for example, `DOCKER_TAG=stable` will install the latest released stable 4CAT version. This might take a while!
+4. Run the following command. This will **not** delete your data or settings, which are stored separately. Docker will download the 4CAT version designated in the `.env` file as `DOCKER_TAG`; for example, `DOCKER_TAG=stable` will install the latest released stable 4CAT version. This might take a while!
    ```
    docker compose down && docker compose pull && docker compose up --detach
    ```
