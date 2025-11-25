@@ -38,6 +38,8 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 
 If you are running 4CAT via Docker but not using Docker Desktop, or if you want to migrate to a specific version of 4CAT, or in case of substantial changes that require a full re-build of 4CAT, use the following method:
 
+**🎥 [View the steps described below as a video, for MacOS and Docker Desktop](https://github.com/user-attachments/assets/36684710-b192-4c84-946e-c0fb6e920d34)**
+
 1. If you use Docker Desktop, make sure that it is running.
 
 2. Find the folder from which you originally built 4CAT. If you don't remember where this is, and you are using Docker Desktop, you can find the path to the folder by clicking the 'Containers' tab in the side bar and then the '4cat' stack. You can then find the path at the top of the screen ([🎥 video](https://github.com/user-attachments/assets/089e8c3f-001f-4335-9313-b24af3fee275)). If you cannot find the path, create an empty folder somewhere to work in.
