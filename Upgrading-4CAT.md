@@ -165,12 +165,12 @@ python3 4cat-daemon.py start
 
 ### On MacOS:
 
-In Finder, press `Command + Shift + .` (dot).
+* In Finder, press `Command + Shift + .` (dot).
 
 ### On Linux:
 
-Linux file explorers comes in many flavours. `Ctrl + H` is a common hotkey combination to toggle the display of hidden files in the file explorer.
+* Linux file explorers comes in many flavours. `Ctrl + H` is a common hotkey combination to toggle the display of hidden files in the file explorer.
 
 ### On Windows:
 
-On Windows, files starting with a dot are not hidden.
+* On Windows, files starting with a dot are not hidden.
