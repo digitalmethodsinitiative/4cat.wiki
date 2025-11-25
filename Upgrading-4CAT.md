@@ -160,3 +160,17 @@ python3 4cat-daemon.py start
 ### In Docker Desktop:
 
 * Click the 'Terminal' button on the lower right of the Docker Desktop window. When opening the terminal for the first time, you need to click 'Enable' to enable it.
+
+## How to make files starting with a dot visible
+
+### On MacOS:
+
+In Finder, press `Command + Shift + .` (dot).
+
+### On Linux:
+
+Linux file explorers comes in many flavours. `Ctrl + H` is a common hotkey combination to toggle the display of hidden files in the file explorer.
+
+### On Windows:
+
+On Windows, files starting with a dot are not hidden.
