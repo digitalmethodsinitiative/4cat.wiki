@@ -16,8 +16,7 @@ To upgrade to a branch, you must enable this feature in the `Control Panel` -> `
 
 If upgrading via the web interface fails, and you're using Docker Desktop to run 4CAT, the following alternative method can be used to upgrade to the latest 4CAT release unless otherwise noted in the release notes:
 
-**🎥 [View the steps described below as a video](https://github.com/user-attachments/assets/ce96dc2c-ae05-4bca-b0d3-b1e140757d05)**
-
+**🎥 [View a video screen cast of the steps below](https://github.com/user-attachments/assets/ce96dc2c-ae05-4bca-b0d3-b1e140757d05)**
 
 1. In the Docker Desktop sidebar, click 'Images' to open the list of downloaded Docker images
 2. Look for the 'digitalmethodsinitiative/4cat' image in the list. Click the three dots under 'actions' and choose 'Pull' to download the latest version of the image. Once you see the 'Status: Image is up to date for digitalmethodsinitiative/4cat:stable' notice pop up, the image has been upgraded to the latest version.
@@ -38,7 +37,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 
 If you are running 4CAT via Docker but not using Docker Desktop, or if you want to migrate to a specific version of 4CAT, or in case of substantial changes that require a full re-build of 4CAT, use the following method:
 
-**🎥 [View the steps described below as a video, for MacOS and Docker Desktop](https://github.com/user-attachments/assets/36684710-b192-4c84-946e-c0fb6e920d34)**
+**🎥 [View a video screen cast of the steps below, for MacOS and Docker Desktop](https://github.com/user-attachments/assets/36684710-b192-4c84-946e-c0fb6e920d34)**
 
 1. If you use Docker Desktop, make sure that it is running.
 
