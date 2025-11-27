@@ -103,6 +103,8 @@ Optionally, you can run the latest development version (i.e. the `master` branch
 
 ## Database Versions
 
+**🎥 [View a video screen cast of the steps below, for MacOS](https://github.com/user-attachments/assets/981cf50a-ac32-400b-ac66-0c52f6a0a7f8)**
+
 When re-building 4CAT's Docker containers, initially 4CAT may fail to run because the new containers use a more recent database version than the one you originally installed 4CAT with. You may see an error message similar to:
 
     The data directory was initialized by PostgreSQL version 14, which is not compatible with this version 15.3 (Debian 15.3-1.pgdg120+1).
