@@ -117,7 +117,7 @@ This does **not** mean your data has been lost. You simply need to make 4CAT use
 
 2. The command (it may take a moment to run) will output a number, e.g. '17'. This is your database version.
 
-3. Open the `.env` file. Look for the line near the top starting with `POSTGRES_TAG=`. Edit it to set the database version you found with the previous command, for example:
+3. Open the `.env` file in a text editor (like Notepad or TextEdit). Look for the line near the top starting with `POSTGRES_TAG=`. Edit it to set the database version you found with the previous command, for example:
    ```
    POSTGRES_TAG=17
    ```
