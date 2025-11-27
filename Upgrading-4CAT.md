@@ -39,7 +39,6 @@ If you are running 4CAT via Docker but not using Docker Desktop, or if you want 
 
 **🎥 [View a video screen cast of the steps below, for MacOS and Docker Desktop](https://github.com/user-attachments/assets/6c5df6d1-b276-4f6b-bc53-49340017965b)**
 
-
 1. If you use Docker Desktop, make sure that it is running.
 
 2. Find the folder from which you originally built 4CAT. If you don't remember where this is, and you are using Docker Desktop, you can find the path to the folder by clicking the 'Containers' tab in the side bar and then the '4cat' stack. You can then find the path at the top of the screen ([🎥 video](https://github.com/user-attachments/assets/089e8c3f-001f-4335-9313-b24af3fee275)). If you cannot find the path, create an empty folder somewhere to work in.
@@ -102,9 +101,8 @@ See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upg
 
 Optionally, you can run the latest development version (i.e. the `master` branch of this repository) by running `python3 helper-scripts/migrate.py --branch master --restart`. Note that this is **UNSUPPORTED** and that this branch may contain more bugs than the regular releases.
 
-## Additional notes
+## Database Versions
 
-### Database Versions
 When re-building 4CAT's Docker containers, initially 4CAT may fail to run because the new containers use a more recent database version than the one you originally installed 4CAT with. You may see an error message similar to:
 
     The data directory was initialized by PostgreSQL version 14, which is not compatible with this version 15.3 (Debian 15.3-1.pgdg120+1).
@@ -124,45 +122,6 @@ This does **not** mean your data has been lost. You simply need to make 4CAT use
    ```
 
 5. Save the file and repeat the [upgrade steps](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line) from the beginning.
-
-### Docker installations
-In Docker, the 4CAT web interface upgrade feature modifies both the volume data (which persists) and the container itself (which persists when stopping and starting containers, but NOT when building or redeploying from an existing 4CAT image). You will thus notice no difference if you keep the existing Docker container and stop and start it as needed. However, if you run 4CAT from the a Docker image, you may experience slowdowns after upgrading. When deploying with an older existing image, 4CAT will read the persistent volume information and upgrade the containers again to the current version. Depending on your setup, it may be faster/more efficient to download the most recent 4CAT image and deploy using that image. I.e., [to follow the command line instructions on updating 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line).
-
-Note: Early Docker V1 used the `docker-compose` command, but V2 version use `docker compose`. [There are differences between the two commands, but they should not effect the following commands to upgrade 4CAT](https://docs.docker.com/compose/migrate/). I.e., older Docker versions can replace `docker compose` with `docker-compose`.
-
-## Upgrading older 4CAT Versions
-
-### Docker 4CAT releases v1.30 to v1.33
-An [issue](https://github.com/digitalmethodsinitiative/4cat/issues/356) was identified that caused the interactive upgrade process to fail in our Docker setup (a GitHub update in the Docker image build process causes 4CAT to not be able to update its own code). In order to upgrade any of these versions, you must upgrade [via the command line instructions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line). The issue was fixed in v1.34.
-
-### Docker PRIOR to v1.26
-v1.26 migrated configuration settings from `config.py` to the database. Docker will lose those settings if you rebuild the image. If you never changed `config.py`, you can update per the instructions above. You may want to copy `config.py` from your 4CAT container prior to recreating it via `docker cp 4cat_backend:/usr/src/app/config.py ./` in case there are issues migrating. A migrate script was developed to move your `config.py` settings to the new database (where they will be permanent and editable via the 4CAT web interface).
-1. Update the 4cat_backend
-    - `docker exec -it 4cat_backend /bin/bash`
-    - `git pull`
-    - optionally: `git checkout COMMIT_ID` or `git checkout BRANCH_NAME`
-    - `python3 4cat-daemon.py stop`
-    - `python3 helper-scripts/migrate.py`
-2. Update the 4cat_frontend
-    - `docker exec -it 4cat_backend /bin/bash`
-    - `git pull`
-    - optionally: `git checkout COMMIT_ID` or `git checkout BRANCH_NAME`
-    - `python3 helper-scripts/migrate.py`
-3. Restart the containers
-    - `cd your/4cat/directory/`
-    - `docker-compose stop`
-    - `docker-compose start`
-
-#### Known Issues
-The `helper-scripts/migrate.py` script works based on a `.current-version` file that is created in the 4CAT directory. This file is not maintained by Docker and is lost on rebuild. Normally this does not matter as Docker creates the environment itself, however, it is possible that necessary changes do not take place (particularly with the database). You can force migrate to run by deleting the `.current-version` file and running `helper-scripts/migrate.py`. E.g.:
-
-```
-docker exec -it 4cat_backend /bin/bash
-python3 4cat-daemon.py stop
-rm .current-version
-python3 helper-scripts/migrate.py
-python3 4cat-daemon.py start
-```
 
 ## How to open a Terminal
 
@@ -195,3 +154,22 @@ python3 4cat-daemon.py start
 ### On Windows:
 
 * On Windows, files starting with a dot are not hidden.
+
+## Additional notes
+
+### Docker installations
+
+In Docker, the 4CAT web interface upgrade feature modifies both the volume data (which persists) and the container itself (which persists when stopping and starting containers, but NOT when building or redeploying from an existing 4CAT image). You will thus notice no difference if you keep the existing Docker container and stop and start it as needed. However, if you run 4CAT from the a Docker image, you may experience slowdowns after upgrading. When deploying with an older existing image, 4CAT will read the persistent volume information and upgrade the containers again to the current version. Depending on your setup, it may be faster/more efficient to download the most recent 4CAT image and deploy using that image. I.e., [to follow the command line instructions on updating 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line).
+
+Note: Early Docker V1 used the `docker-compose` command, but V2 version use `docker compose`. [There are differences between the two commands, but they should not effect the following commands to upgrade 4CAT](https://docs.docker.com/compose/migrate/). I.e., older Docker versions can replace `docker compose` with `docker-compose`.
+
+#### Known Issues
+The `helper-scripts/migrate.py` script works based on a `.current-version` file that is created in the 4CAT directory. This file is not maintained by Docker and is lost on rebuild. Normally this does not matter as Docker creates the environment itself, however, it is possible that necessary changes do not take place (particularly with the database). You can force migrate to run by deleting the `.current-version` file and running `helper-scripts/migrate.py`. E.g.:
+
+```
+docker exec -it 4cat_backend /bin/bash
+python3 4cat-daemon.py stop
+rm .current-version
+python3 helper-scripts/migrate.py
+python3 4cat-daemon.py start
+```
