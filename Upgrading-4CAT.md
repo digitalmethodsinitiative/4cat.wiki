@@ -105,7 +105,8 @@ To upgrade to a branch, you must enable this feature in the `Control Panel` -> `
 
 When re-building 4CAT's Docker containers, initially 4CAT may fail to run because the new containers use a more recent database version than the one you originally installed 4CAT with. You may see an error message similar to:
 
-    The data directory was initialized by PostgreSQL version 14, which is not compatible with this version 15.3 (Debian 15.3-1.pgdg120+1).
+    The data directory was initialized by PostgreSQL version 14, which is not compatible 
+    with this version 15.3 (Debian 15.3-1.pgdg120+1).
 
 This does **not** mean your data has been lost. You simply need to make 4CAT use the correct (older) version instead. You can do so the following way:
 
