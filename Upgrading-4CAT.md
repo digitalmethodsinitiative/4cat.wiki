@@ -123,7 +123,7 @@ This does **not** mean your data has been lost. You simply need to make 4CAT use
    POSTGRES_TAG=17
    ```
 
-5. Save the file and repeat the [upgrade steps](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line) from the beginning.
+5. Save the file and repeat the [upgrade steps](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line) starting at step 5.
 
 ## How to open a Terminal
 
