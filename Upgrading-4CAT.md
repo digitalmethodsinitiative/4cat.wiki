@@ -99,7 +99,7 @@ Optionally, you can run the latest development version (i.e. the `master` branch
 ## Upgrading to a development branch
 You can also update 4CAT to test new features or take advantages of bug fixes prior to a full release. Our `master` branch is always our latest development branch where we push any fixes.
 
-To upgrade to a branch, you must enable this feature in the `Control Panel` -> `Settings` under "User privileges". Be sure to first view settings for the desired user or group (i.e. `admin`) at the top where it says "Editing global configuration. View for tag instead: ...". Enable "Can upgrade to development branch". Then navigate to `Control Panel` -> `Restart or Upgrade`, set the desired branch (e.g. `master`) under "Branch" and click "Update to branch". Watch the logs for any issues.
+To upgrade to a branch, you must enable this feature in the `Control Panel` -> `Settings` under "User privileges". Be sure to first view settings for the desired user or group (i.e. `admin`) at the top where it says "Editing global configuration. View for tag instead: ...". Enable "Can upgrade to development branch". Then navigate to `Control Panel` -> `Restart or Upgrade`, set the desired branch (e.g. `master`) under "Branch" and click "Update to branch". Watch the logs for any issues. Note that this is **UNSUPPORTED** and that this branch may contain more bugs than the regular releases.
 
 ## Database Versions
 
