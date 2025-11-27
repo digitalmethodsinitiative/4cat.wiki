@@ -32,7 +32,7 @@ If upgrading via the web interface fails, and you're using Docker Desktop to run
 
 If you are running 4CAT via Docker but not using Docker Desktop, or if you want to migrate to a specific version of 4CAT, or in case of substantial changes that require a full re-build of 4CAT, use the following method:
 
-**🎥 [View a video screen cast of the steps below, for MacOS and Docker Desktop](https://github.com/user-attachments/assets/6c5df6d1-b276-4f6b-bc53-49340017965b)**
+**🎥 [View a video screen cast of the steps below, with MacOS and Docker Desktop](https://github.com/user-attachments/assets/6c5df6d1-b276-4f6b-bc53-49340017965b)**
 
 1. If you use Docker Desktop, make sure that it is running.
 
@@ -109,7 +109,7 @@ When re-building 4CAT's Docker containers, initially 4CAT may fail to run becaus
 
 This does **not** mean your data has been lost. You simply need to make 4CAT use the correct (older) version instead. You can do so the following way:
 
-**🎥 [View a video screen cast of the steps below, for MacOS](https://github.com/user-attachments/assets/981cf50a-ac32-400b-ac66-0c52f6a0a7f8)**
+**🎥 [View a video screen cast of the steps below, with MacOS](https://github.com/user-attachments/assets/981cf50a-ac32-400b-ac66-0c52f6a0a7f8)**
 
 1. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and run the following command:
    ```
