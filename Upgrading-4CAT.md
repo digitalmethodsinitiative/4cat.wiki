@@ -89,7 +89,9 @@ If you are running 4CAT via Docker but not using Docker Desktop, or if you want 
 
 7. Wait until the command completes. Once it completes, 4CAT will have restarted with the latest version of the software; you can close the terminal window and resume using 4CAT via the web interface.
 
-See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes) for more information and troubleshooting, such as when dealing with different [Postgres database versions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#postgres-versions).
+If afterwards 4CAT refuses to start, you may need to rebuild with a specific database version. See [these](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#database-versions) instructions.
+
+See [Additional Notes](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#additional-notes) for more information and troubleshooting.
 
 ## Upgrading a manual installation via the command line
 
@@ -120,17 +122,17 @@ This does **not** mean your data has been lost. You simply need to make 4CAT use
    POSTGRES_TAG=17
    ```
 
-5. Save the file and repeat the steps 
+5. Save the file and repeat the [upgrade steps](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line) from the beginning.
 
 ### Docker installations
-In Docker, the 4CAT web interface upgrade feature modifies both the volume data (which persists) and the container itself (which persists when stopping and starting containers, but NOT when building or redeploying from an existing 4CAT image). You will thus notice no difference if you keep the existing Docker container and stop and start it as needed. However, if you run 4CAT from the a Docker image, you may experience slowdowns after upgrading. When deploying with an older existing image, 4CAT will read the persistent volume information and upgrade the containers again to the current version. Depending on your setup, it may be faster/more efficient to download the most recent 4CAT image and deploy using that image. I.e., [to follow the command line instructions on updating 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#upgrading-via-the-command-line).
+In Docker, the 4CAT web interface upgrade feature modifies both the volume data (which persists) and the container itself (which persists when stopping and starting containers, but NOT when building or redeploying from an existing 4CAT image). You will thus notice no difference if you keep the existing Docker container and stop and start it as needed. However, if you run 4CAT from the a Docker image, you may experience slowdowns after upgrading. When deploying with an older existing image, 4CAT will read the persistent volume information and upgrade the containers again to the current version. Depending on your setup, it may be faster/more efficient to download the most recent 4CAT image and deploy using that image. I.e., [to follow the command line instructions on updating 4CAT](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line).
 
 Note: Early Docker V1 used the `docker-compose` command, but V2 version use `docker compose`. [There are differences between the two commands, but they should not effect the following commands to upgrade 4CAT](https://docs.docker.com/compose/migrate/). I.e., older Docker versions can replace `docker compose` with `docker-compose`.
 
 ## Upgrading older 4CAT Versions
 
 ### Docker 4CAT releases v1.30 to v1.33
-An [issue](https://github.com/digitalmethodsinitiative/4cat/issues/356) was identified that caused the interactive upgrade process to fail in our Docker setup (a GitHub update in the Docker image build process causes 4CAT to not be able to update its own code). In order to upgrade any of these versions, you must upgrade [via the command line instructions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT/#upgrading-via-the-command-line). The issue was fixed in v1.34.
+An [issue](https://github.com/digitalmethodsinitiative/4cat/issues/356) was identified that caused the interactive upgrade process to fail in our Docker setup (a GitHub update in the Docker image build process causes 4CAT to not be able to update its own code). In order to upgrade any of these versions, you must upgrade [via the command line instructions](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line). The issue was fixed in v1.34.
 
 ### Docker PRIOR to v1.26
 v1.26 migrated configuration settings from `config.py` to the database. Docker will lose those settings if you rebuild the image. If you never changed `config.py`, you can update per the instructions above. You may want to copy `config.py` from your 4CAT container prior to recreating it via `docker cp 4cat_backend:/usr/src/app/config.py ./` in case there are issues migrating. A migrate script was developed to move your `config.py` settings to the new database (where they will be permanent and editable via the 4CAT web interface).
