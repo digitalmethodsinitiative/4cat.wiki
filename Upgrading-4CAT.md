@@ -112,7 +112,7 @@ This does **not** mean your data has been lost. You simply need to make 4CAT use
 
 **🎥 [View a video screen cast of the steps below, with MacOS](https://github.com/user-attachments/assets/981cf50a-ac32-400b-ac66-0c52f6a0a7f8)**
 
-0. (Follow steps 1-4 of "[Upgrading with Docker via the command line](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line)]")
+0. (Follow steps 1-4 of "[Upgrading with Docker via the command line](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#upgrading-with-docker-via-the-command-line)")
 
 1. [Open a terminal](https://github.com/digitalmethodsinitiative/4cat/wiki/Upgrading-4CAT#how-to-open-a-terminal) and run the following command:
    ```
